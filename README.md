@@ -4,7 +4,8 @@
 
 Built for [Teeny CMS](https://github.com/teenycms/teeny), static sites and blogs, as a companion to [TeenyKit](https://github.com/teenycms/teenykit).
 
-**Live demo and playground: [teenycms.github.io/teenyslider](https://teenycms.github.io/teenyslider/)**
+- **Website and playground:** [teenycms.github.io/teenyslider](https://teenycms.github.io/teenyslider/). Pick a style, flip the options and copy the HTML.
+- **Demo page:** [teenycms.github.io/teenyslider/demo](https://teenycms.github.io/teenyslider/demo/). All 20 styles on one page.
 
 ---
 
@@ -35,7 +36,7 @@ Built for [Teeny CMS](https://github.com/teenycms/teeny), static sites and blogs
 
 Or download `dist/teenyslider.min.css` and `dist/teenyslider.min.js` and host them yourself. Each child of the element becomes a slide: an image, a figure, a link or any block of HTML.
 
-Open `demo/index.html` to see all 20 styles on one page.
+See all 20 styles on the [demo page](https://teenycms.github.io/teenyslider/demo/), or open `demo/index.html` from a download.
 
 ## The 20 styles
 
