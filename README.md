@@ -1,1 +1,177 @@
-# teenyslider
+# TeenySlider
+
+**20 sliders, carousels and galleries from one HTML attribute. Zero dependencies, under 10 KB gzipped.**
+
+Built for [Teeny CMS](https://github.com/teenycms/teeny), static sites and blogs, as a companion to [TeenyKit](https://github.com/teenycms/teenykit).
+
+**Live demo and playground: [teenycms.github.io/teenyslider](https://teenycms.github.io/teenyslider/)**
+
+---
+
+## Why TeenySlider
+
+- **One attribute.** `data-teeny-slider="carousel"` and you are done. Every option is another `data-*` attribute, so there is no JavaScript to write.
+- **Native touch.** Swipe styles run on CSS scroll snap, so momentum and rubber banding come from the device. A mouse can drag them too.
+- **Accessible.** Keyboard arrows, labelled controls, a pause button for autoplay, `inert` hidden slides, and `prefers-reduced-motion` is respected.
+- **Container aware.** Breakpoints follow the slider's own width, not the window.
+- **Easy to theme.** Every selector sits in `:where()`, so your theme overrides anything without `!important`.
+- **Tiny.** About 4.4 KB of JS and 4.5 KB of CSS, gzipped.
+
+## Quick start
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/teenycms/teenyslider@1/dist/teenyslider.min.css">
+<script defer src="https://cdn.jsdelivr.net/gh/teenycms/teenyslider@1/dist/teenyslider.min.js"></script>
+
+<div data-teeny-slider="carousel">
+  <img src="a.jpg" alt="...">
+  <img src="b.jpg" alt="...">
+  <figure>
+    <img src="c.jpg" alt="...">
+    <figcaption>Captions animate in</figcaption>
+  </figure>
+</div>
+```
+
+Or download `dist/teenyslider.min.css` and `dist/teenyslider.min.js` and host them yourself. Each child of the element becomes a slide: an image, a figure, a link or any block of HTML.
+
+Open `demo/index.html` to see all 20 styles on one page.
+
+## The 20 styles
+
+| # | `data-teeny-slider` | What it is |
+| --- | --- | --- |
+| 1 | `slide` | One photo at a time, with captions |
+| 2 | `fade` | Cross-fades, good for hero banners |
+| 3 | `carousel` | Several slides per view, responsive (`1 560:2 900:3` by default) |
+| 4 | `filmstrip` | Mixed-width photos on a film strip |
+| 5 | `thumbs` | Main photo with a thumbnail strip below |
+| 6 | `thumbs-vertical` | Thumbnails in a column (`data-thumbs="right"` to swap sides) |
+| 7 | `autoplay` | Plays by itself with a progress bar and a pause button |
+| 8 | `zoom` | Ken Burns push-in and pull-out |
+| 9 | `product` | Photo and product details side by side, text animates in |
+| 10 | `feature` | Tabs beside a picture, each with a progress line |
+| 11 | `coverflow` | 3D album covers, click a side cover to bring it forward |
+| 12 | `stack` | A deck of cards you drag away |
+| 13 | `compare` | Before and after with a drag handle (first two children) |
+| 14 | `ticker` | An endless strip of logos or words |
+| 15 | `gallery` | A photo grid that opens a full-screen slider (`data-masonry` for masonry) |
+| 16 | `flap` | A split-flap departure board spells each slide's title, letter by letter |
+| 17 | `stories` | Social-style stories: tap left or right, segmented bars, hold to pause |
+| 18 | `cube` | Slides turn on the faces of a 3D box |
+| 19 | `accordion` | Panels that open on hover, click or tap |
+| 20 | `polaroid` | Prints scattered on a table, the top one flicks away |
+
+### Product slides
+
+The image is the photo, the next element is the info panel:
+
+```html
+<div data-teeny-slider="product" data-ratio="1">
+  <div>
+    <img src="mug.jpg" alt="Ceramic mug">
+    <div><h3>Ceramic mug</h3><p>Hand thrown, 350 ml.</p><a href="/shop/mug">Buy</a></div>
+  </div>
+</div>
+```
+
+### Feature slides
+
+Tab text comes from `data-title` and `data-text` (or the first heading in the slide):
+
+```html
+<div data-teeny-slider="feature">
+  <img data-title="Fast" data-text="Under 10 KB." src="1.jpg" alt="...">
+  <img data-title="Themeable" data-text="A few CSS variables." src="2.jpg" alt="...">
+</div>
+```
+
+### Split-flap titles
+
+The board spells `data-title`, or else the slide's caption, heading or image alt text (up to 24 letters).
+
+## Options
+
+| Attribute | What it does |
+| --- | --- |
+| `data-autoplay` | Turn on autoplay. A number sets the delay in ms (default 5000). `"false"` turns it off. |
+| `data-loop` | Wrap from the last slide back to the first. `"false"` turns it off. |
+| `data-per-view` | Slides per view, with optional container breakpoints: `"1 560:2 900:3"`. |
+| `data-peek` | Show the neighbouring slides at the edges. |
+| `data-arrows="false"` | Hide the arrows. |
+| `data-dots="false"` | Hide the dots. |
+| `data-counter` | Show a "2 / 8" counter. |
+| `data-progress` | Show the progress bar while autoplay runs (`"false"` hides it). |
+| `data-ratio` | Image shape, for example `"4/3"` or `"1"`. |
+| `data-gap` | Space between slides, in px or any CSS length. |
+| `data-label` | The name screen readers hear for the slider. |
+| `data-thumbs="right"` | Vertical thumbnails on the right. |
+| `data-speed` | Ticker speed in pixels per second (default 60). |
+| `data-reverse` | Run the ticker the other way. |
+| `data-masonry` | Masonry layout for `gallery`. |
+| `data-thumb` | On a slide: a smaller image to use as its thumbnail. |
+
+Autoplay pauses on hover, on keyboard focus, when the slider is off screen, and when the pause button is pressed. With reduced motion turned on, autoplay and drifting effects are off.
+
+## JavaScript API
+
+Sliders start on their own. The API is there if you need it:
+
+```js
+const s = teenyslider.get(document.querySelector('#hero'));
+s.next();
+s.prev();
+s.go(2);
+s.index; // current position
+
+document.querySelector('#hero').addEventListener('teenyslider:change', e => {
+  console.log(e.detail.index, e.detail.slide);
+});
+
+teenyslider.init(container); // set up sliders added to the page later
+```
+
+## Theming
+
+```css
+.ts {
+  --ts-accent: #ff5b2e;  /* active dot, progress, focus ring */
+  --ts-radius: 14px;     /* slide corners */
+  --ts-gap: 16px;        /* space between slides */
+  --ts-ratio: 16 / 9;    /* image shape */
+  --ts-speed: 0.6s;      /* transition speed */
+  --ts-ui: #fff;         /* arrow button background */
+  --ts-ui-fg: #111;      /* arrow button icon */
+  --ts-h: 300px;         /* filmstrip photo, ticker logo and accordion height */
+  --ts-cell: 200px;      /* gallery cell width */
+}
+```
+
+Set them on `.ts` for every slider, or on one slider only.
+
+## Using it in Teeny CMS
+
+Copy the two files from `dist/` into your theme's `assets/` folder and add them to the theme layout:
+
+```html
+<link rel="stylesheet" href="assets/teenyslider.min.css">
+<script defer src="assets/teenyslider.min.js"></script>
+```
+
+Any page can then use every slider style in its HTML.
+
+## Browser support
+
+Current Chrome, Edge, Firefox and Safari. It uses CSS scroll snap, container queries, `:has()`, `inert` and `<dialog>`.
+
+## Building
+
+`src/` holds the readable source. To rebuild `dist/` (needs Node):
+
+```sh
+sh build.sh
+```
+
+## License
+
+Apache-2.0

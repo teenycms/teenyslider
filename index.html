@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeenySlider: 20 sliders, carousels and galleries in under 10 KB</title>
+<meta name="description" content="TeenySlider is a zero-dependency slider, carousel and gallery library. 20 styles from one HTML attribute, accessible, smooth on touch, under 10 KB gzipped.">
+<meta property="og:title" content="TeenySlider">
+<meta property="og:description" content="20 sliders, carousels and galleries from one HTML attribute. Zero dependencies, under 10 KB.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dist/teenyslider.min.css">
+<script src="dist/teenyslider.min.js" defer></script>
+<style>
+  :root {
+    --ink: #111; --paper: #fffdf7; --cream: #fff4dc; --accent: #ff5b2e; --muted: #4b4b4b;
+    --line: 2px solid var(--ink); --shadow: 5px 5px 0 var(--ink);
+    --head: "Space Grotesk", system-ui, sans-serif; --body: "Plus Jakarta Sans", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; font: 16px/1.65 var(--body); color: var(--ink); background: var(--paper); }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--head); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
+  code, pre { font-family: var(--mono); font-size: 0.86em; }
+  :not(pre) > code { background: var(--cream); border: 1px solid #e8d9b5; padding: 1px 6px; border-radius: 4px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border: var(--line); background: #fff;
+    font: 700 15px var(--body); text-decoration: none; color: var(--ink); cursor: pointer; box-shadow: var(--shadow);
+    transition: translate 0.15s, box-shadow 0.15s;
+  }
+  .btn:hover { translate: -2px -2px; box-shadow: 7px 7px 0 var(--ink); }
+  .btn:active { translate: 3px 3px; box-shadow: 2px 2px 0 var(--ink); }
+  .btn--accent { background: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .logo { font: 700 21px var(--head); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo i { display: inline-flex; gap: 3px; }
+  .logo i b { width: 7px; height: 20px; background: var(--ink); border-radius: 2px; }
+  .logo i b:nth-child(2) { background: var(--accent); height: 26px; margin-top: -3px; }
+  .nav nav { display: flex; gap: 22px; font-weight: 600; font-size: 15px; }
+  .nav nav a { text-decoration: none; }
+  .nav nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  @media (max-width: 720px) { .nav nav a:not(:last-child) { display: none; } }
+
+  /* Hero */
+  .hero { padding: 64px 0 72px; border-bottom: var(--line); }
+  .hero .wrap { display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 940px) { .hero .wrap { grid-template-columns: 1fr 1.05fr; } }
+  .tag { display: inline-block; padding: 4px 12px; border: var(--line); background: var(--cream); font: 600 13px var(--mono); margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.2rem); }
+  .hero h1 em { font-style: normal; background: var(--accent); padding: 0 8px; box-shadow: 4px 4px 0 var(--ink); border: var(--line); display: inline-block; rotate: -1.5deg; }
+  .hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 520px; margin: 22px 0 30px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+  .stats span { padding: 6px 12px; border: var(--line); background: #fff; font: 600 14px var(--body); }
+  .stats b { font-family: var(--head); }
+  .hero-slider { border: var(--line); box-shadow: 10px 10px 0 var(--ink); background: #fff; padding: 14px; }
+  .hero-slider .ts { --ts-radius: 4px; }
+
+  /* Sections */
+  section.block { padding: 84px 0; border-bottom: var(--line); }
+  .sec-title { font-size: clamp(1.9rem, 3.8vw, 2.8rem); margin: 0 0 14px; }
+  .sec-lead { color: var(--muted); max-width: 640px; margin: 0 0 40px; font-size: 1.05rem; }
+
+  /* Playground */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .chip { padding: 8px 14px; border: var(--line); background: #fff; font: 600 14px var(--body); cursor: pointer; transition: background 0.15s; }
+  .chip:hover { background: var(--cream); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .chip small { font: 500 11px var(--mono); opacity: 0.6; margin-right: 6px; }
+  .play { display: grid; gap: 22px; }
+  @media (min-width: 980px) { .play { grid-template-columns: minmax(0, 1fr) 300px; } }
+  .play > *, .stage > * { min-width: 0; }
+  .stage { border: var(--line); box-shadow: var(--shadow); background: #fff; padding: clamp(14px, 3vw, 28px); min-height: 380px; display: grid; align-content: center; }
+  .stage-info { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+  .stage-info strong { color: var(--ink); font-family: var(--head); font-size: 1.15rem; display: block; }
+  .panel { border: var(--line); background: var(--cream); padding: 18px; display: grid; gap: 12px; align-content: start; }
+  .panel h3 { font-size: 1rem; }
+  .opt { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 600; }
+  .opt[aria-disabled="true"] { opacity: 0.35; }
+  .opt input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--ink); }
+  .opt select, .opt input[type="number"], .opt input[type="color"] { font: 600 13px var(--mono); border: var(--line); padding: 5px 6px; background: #fff; width: 120px; }
+  .opt input[type="color"] { height: 34px; padding: 2px; }
+  .code { position: relative; margin-top: 22px; }
+  pre { margin: 0; padding: 20px; background: var(--ink); color: #f5efe2; overflow: auto; border: var(--line); line-height: 1.6; }
+  pre .a { color: #ffb199; } pre .s { color: #b8e986; } pre .c { color: #8a8a8a; }
+  .copy { position: absolute; top: 10px; right: 10px; padding: 6px 12px; border: 2px solid #f5efe2; background: var(--ink); color: #f5efe2; font: 600 12px var(--mono); cursor: pointer; }
+  .copy:hover { background: #f5efe2; color: var(--ink); }
+
+  /* Playground demo content */
+  .p-info h3 { font-size: 1.6rem; margin-bottom: 6px; }
+  .p-info p { margin: 0 0 12px; color: var(--muted); }
+  .p-info .price { font: 700 1.3rem var(--head); color: var(--ink); }
+  .p-info a { display: inline-block; padding: 10px 18px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; }
+  .logo-item { font: 700 26px var(--head); letter-spacing: -0.03em; white-space: nowrap; opacity: 0.75; }
+  .logo-item:nth-child(3n) { font-family: Georgia, serif; font-style: italic; }
+  .logo-item:nth-child(4n) { font-family: var(--mono); font-size: 21px; }
+
+  /* Why */
+  .why { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { border: var(--line); background: #fff; padding: 24px; box-shadow: var(--shadow); }
+  .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card .ico { font: 700 26px var(--head); color: var(--accent); margin-bottom: 10px; display: block; }
+
+  /* Usage */
+  .steps { display: grid; gap: 24px; }
+  @media (min-width: 900px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .step h3 { font-size: 1.15rem; margin: 0 0 10px; display: flex; gap: 10px; align-items: center; }
+  .step h3 span { display: grid; place-items: center; width: 30px; height: 30px; background: var(--accent); border: var(--line); font-size: 15px; }
+  .step p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+  .step pre { font-size: 12.5px; padding: 16px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: var(--line); font-size: 14.5px; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid #e6dcc6; vertical-align: top; }
+  th { background: var(--ink); color: #fff; font-family: var(--head); }
+  .table-wrap { overflow-x: auto; margin-top: 44px; box-shadow: var(--shadow); }
+
+  /* Teeny CMS band */
+  .band { background: var(--ink); color: #f5efe2; }
+  .band .sec-title { color: #fff; }
+  .band .sec-lead { color: #cfc7b6; }
+  .band pre { border-color: #f5efe2; background: #1d1d1d; }
+  .band .btn { border-color: #f5efe2; box-shadow: 5px 5px 0 var(--accent); }
+
+  footer { padding: 40px 0 56px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="TeenySlider home"><i aria-hidden="true"><b></b><b></b><b></b></i>TeenySlider</a>
+    <nav aria-label="Primary">
+      <a href="#playground">Playground</a>
+      <a href="#usage">Usage</a>
+      <a href="#theming">Theming</a>
+      <a href="https://github.com/teenycms/teenyslider">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">v1.0.0 &middot; Apache-2.0</span>
+      <h1>20 sliders.<br>One <em>attribute.</em></h1>
+      <p class="lead">Carousels, filmstrips, coverflow, a 3D cube, social stories, a split-flap departure board, polaroids and full-screen galleries. Pick a style with <code>data-teeny-slider</code> and you are done. No dependencies, no build step.</p>
+      <div class="cta">
+        <a class="btn btn--accent" href="#playground">Try the playground</a>
+        <a class="btn" href="https://github.com/teenycms/teenyslider">View on GitHub</a>
+      </div>
+      <div class="stats">
+        <span><b>8.9 KB</b> gzipped</span>
+        <span><b>0</b> dependencies</span>
+        <span><b>20</b> styles</span>
+        <span>Keyboard &amp; screen readers</span>
+      </div>
+    </div>
+    <div class="hero-slider">
+      <div data-teeny-slider="coverflow" data-ratio="4/5" data-loop data-label="Featured photos">
+        <img src="https://picsum.photos/seed/teeny-h1/640/800" alt="Mountain lake at dawn">
+        <img src="https://picsum.photos/seed/teeny-h2/640/800" alt="City street at night">
+        <img src="https://picsum.photos/seed/teeny-h3/640/800" alt="Forest path">
+        <img src="https://picsum.photos/seed/teeny-h4/640/800" alt="Ocean waves">
+        <img src="https://picsum.photos/seed/teeny-h5/640/800" alt="Desert dunes">
+        <img src="https://picsum.photos/seed/teeny-h6/640/800" alt="Coffee on a table">
+        <img src="https://picsum.photos/seed/teeny-h7/640/800" alt="Old bicycle">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="playground">
+  <div class="wrap">
+    <h2 class="sec-title">Change one word. Get a different slider.</h2>
+    <p class="sec-lead">Pick a style, flip the options, then copy the HTML. What you see here is exactly what the snippet gives you.</p>
+
+    <div class="chips" role="group" aria-label="Slider style" id="chips"></div>
+
+    <div class="play">
+      <div>
+        <div class="stage">
+          <p class="stage-info" id="info"></p>
+          <div id="stage"></div>
+        </div>
+        <div class="code">
+          <button class="copy" type="button" id="copy">Copy</button>
+          <pre id="code" aria-label="HTML for this slider"></pre>
+        </div>
+      </div>
+      <div class="panel" id="panel">
+        <h3>Options</h3>
+        <label class="opt" data-k="arrows">Arrows <input type="checkbox" checked></label>
+        <label class="opt" data-k="dots">Dots <input type="checkbox" checked></label>
+        <label class="opt" data-k="loop">Loop <input type="checkbox"></label>
+        <label class="opt" data-k="counter">Counter <input type="checkbox"></label>
+        <label class="opt" data-k="peek">Peek <input type="checkbox"></label>
+        <label class="opt" data-k="autoplay">Autoplay
+          <select><option value="">Off</option><option value="3000">3 s</option><option value="5000">5 s</option><option value="8000">8 s</option></select></label>
+        <label class="opt" data-k="progress">Progress bar <input type="checkbox" checked></label>
+        <label class="opt" data-k="ratio">Shape
+          <select><option value="">Default</option><option value="16/9">16 : 9</option><option value="4/3">4 : 3</option><option value="1">Square</option><option value="3/4">Portrait</option></select></label>
+        <label class="opt" data-k="perView">Per view
+          <select><option value="">Auto</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+        <label class="opt" data-k="masonry">Masonry <input type="checkbox"></label>
+        <label class="opt" data-k="reverse">Reverse <input type="checkbox"></label>
+        <hr style="width:100%;border:0;border-top:2px solid var(--ink);margin:4px 0">
+        <h3>Theme</h3>
+        <label class="opt">Accent <input type="color" id="accent" value="#ff5b2e"></label>
+        <label class="opt">Corners
+          <select id="radius"><option value="14px">Round</option><option value="4px">Soft</option><option value="0px">Square</option><option value="28px">Pill</option></select></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="why" style="background:var(--cream)">
+  <div class="wrap">
+    <h2 class="sec-title">Small on the wire. Big on feel.</h2>
+    <p class="sec-lead">Most slider libraries ship a physics engine. TeenySlider lets the browser do the heavy lifting, so it stays tiny and feels native on every phone.</p>
+    <div class="why">
+      <div class="card"><span class="ico">01</span><h3>Native touch</h3><p>Swipe styles run on CSS scroll snap, so momentum and rubber banding come from the device itself.</p></div>
+      <div class="card"><span class="ico">02</span><h3>Zero JavaScript to write</h3><p>Every option is a <code>data-*</code> attribute. Paste the HTML and it works, even from a page builder or CMS.</p></div>
+      <div class="card"><span class="ico">03</span><h3>Accessible by default</h3><p>Keyboard arrows, labelled controls, a pause button for autoplay, and reduced motion is respected everywhere.</p></div>
+      <div class="card"><span class="ico">04</span><h3>Container aware</h3><p>Breakpoints follow the slider's own width, not the window, so it fits sidebars, columns and full-width heroes alike.</p></div>
+      <div class="card"><span class="ico">05</span><h3>Easy to theme</h3><p>All selectors use <code>:where()</code>. Change a few CSS variables or override anything without <code>!important</code>.</p></div>
+      <div class="card"><span class="ico">06</span><h3>Pairs with TeenyKit</h3><p>Built by the <a href="https://github.com/teenycms">Teeny CMS</a> team, in the same spirit as <a href="https://teenycms.github.io/teenykit/">TeenyKit</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="usage">
+  <div class="wrap">
+    <h2 class="sec-title">Three steps. No build.</h2>
+    <p class="sec-lead">Download the two files from <code>dist/</code>, or load them from jsDelivr.</p>
+    <div class="steps">
+      <div class="step">
+        <h3><span>1</span>Add the files</h3>
+        <p>One stylesheet and one deferred script.</p>
+<pre>&lt;link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/teenycms/teenyslider@1/dist/teenyslider.min.css"&gt;
+&lt;script defer
+  src="https://cdn.jsdelivr.net/gh/teenycms/teenyslider@1/dist/teenyslider.min.js"&gt;&lt;/script&gt;</pre>
+      </div>
+      <div class="step">
+        <h3><span>2</span>Write plain HTML</h3>
+        <p>Each child becomes a slide: an image, a figure, a link or any block.</p>
+<pre>&lt;div data-teeny-slider="carousel"&gt;
+  &lt;img src="a.jpg" alt="..."&gt;
+  &lt;img src="b.jpg" alt="..."&gt;
+  &lt;figure&gt;
+    &lt;img src="c.jpg" alt="..."&gt;
+    &lt;figcaption&gt;Caption&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;</pre>
+      </div>
+      <div class="step">
+        <h3><span>3</span>Tune with attributes</h3>
+        <p>Add options right on the element. That is the whole API for most sites.</p>
+<pre>&lt;div data-teeny-slider="carousel"
+     data-per-view="1 560:2 900:3"
+     data-autoplay="4000"
+     data-loop data-peek&gt;
+  ...
+&lt;/div&gt;</pre>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Attribute</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>data-teeny-slider</code></td><td>The style: <code>slide</code>, <code>fade</code>, <code>carousel</code>, <code>filmstrip</code>, <code>thumbs</code>, <code>thumbs-vertical</code>, <code>autoplay</code>, <code>zoom</code>, <code>product</code>, <code>feature</code>, <code>coverflow</code>, <code>stack</code>, <code>compare</code>, <code>ticker</code>, <code>gallery</code>, <code>flap</code>, <code>stories</code>, <code>cube</code>, <code>accordion</code>, <code>polaroid</code></td></tr>
+          <tr><td><code>data-autoplay</code></td><td>Turn on autoplay. A number sets the delay in ms. <code>"false"</code> turns it off.</td></tr>
+          <tr><td><code>data-loop</code></td><td>Wrap from the last slide back to the first.</td></tr>
+          <tr><td><code>data-per-view</code></td><td>Slides per view, with optional container breakpoints: <code>"1 560:2 900:3"</code>.</td></tr>
+          <tr><td><code>data-peek</code></td><td>Show the neighbouring slides at the edges.</td></tr>
+          <tr><td><code>data-arrows</code>, <code>data-dots</code></td><td>Set to <code>"false"</code> to hide them.</td></tr>
+          <tr><td><code>data-counter</code>, <code>data-progress</code></td><td>Show a "2 / 8" counter, or a progress bar while autoplay runs.</td></tr>
+          <tr><td><code>data-ratio</code>, <code>data-gap</code></td><td>Image shape (<code>"4/3"</code>) and the space between slides (<code>"24"</code>).</td></tr>
+          <tr><td><code>data-label</code></td><td>The name screen readers hear for the slider.</td></tr>
+          <tr><td><code>data-thumbs="right"</code></td><td>Vertical thumbnails on the right.</td></tr>
+          <tr><td><code>data-speed</code>, <code>data-reverse</code></td><td>Ticker speed in pixels per second, and direction.</td></tr>
+          <tr><td><code>data-masonry</code></td><td>Masonry layout for the gallery.</td></tr>
+          <tr><td><code>data-title</code>, <code>data-text</code>, <code>data-thumb</code></td><td>On a slide: the feature tab text, or a smaller thumbnail image.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:48px 0 12px;font-size:1.3rem">JavaScript, if you want it</h3>
+<pre>const s = teenyslider.get(document.querySelector('#hero'));
+s.next(); s.prev(); s.go(2);
+el.addEventListener('teenyslider:change', e =&gt; console.log(e.detail.index));
+teenyslider.init(container); // set up sliders added later</pre>
+  </div>
+</section>
+
+<section class="block" id="theming" style="background:var(--cream)">
+  <div class="wrap">
+    <h2 class="sec-title">Your brand in five lines.</h2>
+    <p class="sec-lead">Set the variables on <code>.ts</code> or on a single slider. Try the Theme controls in the playground to see them live.</p>
+<pre>.ts {
+  --ts-accent: #ff5b2e;   /* active dot, progress, focus ring */
+  --ts-radius: 14px;      /* slide corners */
+  --ts-gap: 16px;         /* space between slides */
+  --ts-ratio: 16 / 9;     /* image shape */
+  --ts-speed: 0.6s;       /* transition speed */
+}</pre>
+  </div>
+</section>
+
+<section class="block band" id="teeny-cms">
+  <div class="wrap">
+    <h2 class="sec-title">Made to sit inside Teeny CMS themes.</h2>
+    <p class="sec-lead">TeenySlider is a companion to <a href="https://github.com/teenycms/teeny">Teeny CMS</a>, the tiny flat-file CMS. Add the two files to your theme and any page can use every slider style.</p>
+<pre>&lt;!-- in your theme's layout --&gt;
+&lt;link rel="stylesheet" href="assets/teenyslider.min.css"&gt;
+&lt;script defer src="assets/teenyslider.min.js"&gt;&lt;/script&gt;</pre>
+    <p style="margin-top:28px"><a class="btn" href="https://github.com/teenycms/teeny">Meet Teeny CMS</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>TeenySlider v1.0.0 &middot; Apache-2.0 &middot; Photos from <a href="https://picsum.photos">Lorem Picsum</a> / Unsplash</span>
+    <span><a href="https://github.com/teenycms/teenyslider">GitHub</a> &middot; <a href="https://teenycms.github.io/teenykit/">TeenyKit</a> &middot; <a href="https://github.com/teenycms/teeny">Teeny CMS</a></span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const pic = (n, w = 1200, h = 675, extra = '') => `https://picsum.photos/seed/tsp${n}/${w}/${h}${extra}`;
+  const imgs = (from, count, w, h) => Array.from({ length: count }, (_, i) => `<img src="${pic(from + i, w, h)}" alt="Sample photo ${i + 1}">`);
+
+  // Each style: name, one-line pitch, which options apply, and its sample slides.
+  const STYLES = {
+    slide: ['Slide', 'The classic. One photo at a time with captions.', 'arrows dots loop counter peek autoplay progress ratio',
+      () => ['Golden hour', 'Quiet streets', 'By the water', 'Into the hills'].map((c, i) => `<figure><img src="${pic(i + 1)}" alt="${c}"><figcaption>${c}</figcaption></figure>`)],
+    fade: ['Fade', 'Soft cross-fades between photos. Great for hero banners.', 'arrows dots loop counter autoplay progress ratio', () => imgs(5, 4)],
+    carousel: ['Carousel', 'Several slides per view, responsive to its own width.', 'arrows dots loop counter peek autoplay progress ratio perView', () => imgs(9, 8, 800, 600)],
+    filmstrip: ['Filmstrip', 'A strip of mixed-width photos. Drag it with the mouse.', 'arrows loop', () => [[600, 400], [400, 600], [700, 420], [500, 500], [620, 400], [420, 600], [700, 420]].map(([w, h], i) => `<img src="${pic(20 + i, w, h)}" alt="Film frame ${i + 1}">`)],
+    thumbs: ['Thumbnails', 'Main photo with a thumbnail strip that follows along.', 'arrows loop counter autoplay progress ratio', () => imgs(30, 8)],
+    'thumbs-vertical': ['Vertical thumbnails', 'Thumbnails in a column beside the photo.', 'arrows loop counter autoplay progress ratio', () => imgs(40, 7)],
+    autoplay: ['Autoplay', 'Plays by itself with a progress bar and a pause button.', 'arrows dots counter autoplay progress ratio', () => imgs(50, 5)],
+    zoom: ['Zoom', 'A slow push-in, pull-out Ken Burns effect.', 'arrows dots counter autoplay progress ratio',
+      () => ['Push in', 'Pull out', 'Push in again', 'And out'].map((c, i) => `<figure><img src="${pic(56 + i)}" alt="${c}"><figcaption>${c}</figcaption></figure>`)],
+    product: ['Product info', 'Photo and details side by side. The text animates in.', 'arrows dots loop counter autoplay progress ratio',
+      () => [['Ceramic mug', 'Hand thrown, 350 ml, dishwasher safe.', 'RM 49'], ['Linen tote', 'Washed linen with a leather strap.', 'RM 89'], ['Desk lamp', 'Warm light with a brass finish.', 'RM 159']]
+        .map(([t, d, p], i) => `<div><img src="${pic(61 + i, 800, 800)}" alt="${t}"><div class="p-info"><h3>${t}</h3><p>${d}</p><p class="price">${p}</p><a href="#playground">Add to cart</a></div></div>`)],
+    feature: ['Feature', 'Tabs beside a picture, each with its own progress line.', 'loop autoplay progress ratio',
+      () => [['Fast to load', 'Under 10 KB with no dependencies.'], ['Easy to theme', 'Change a few CSS variables.'], ['Accessible', 'Keyboard, screen readers, reduced motion.'], ['Works anywhere', 'Static sites, blogs and Teeny CMS.']]
+        .map(([t, d], i) => `<img data-title="${t}" data-text="${d}" src="${pic(65 + i)}" alt="${t}">`)],
+    coverflow: ['Coverflow', 'Album-style 3D covers. Click a side cover to bring it forward.', 'arrows dots loop counter autoplay progress ratio', () => imgs(70, 7, 600, 760)],
+    stack: ['Card stack', 'A deck of cards. Drag the top one away.', 'arrows dots counter autoplay progress ratio', () => imgs(78, 6, 800, 600)],
+    compare: ['Before / after', 'Drag the handle, or use the arrow keys.', 'ratio', () => [`<img src="${pic(85, 1200, 675, '?grayscale&blur=1')}" alt="Before">`, `<img src="${pic(85)}" alt="After">`]],
+    ticker: ['Ticker', 'An endless strip of logos or words that never stops.', 'reverse',
+      () => ['Northwind', 'Kopi&amp;Co', 'Lumen', 'Batik Lab', 'Orbit', 'Seri Studio', 'Pixel Pantry', 'Rumah'].map(n => `<span class="logo-item">${n}</span>`)],
+    gallery: ['Gallery', 'A photo grid that opens into a full-screen slider.', 'ratio masonry', () => imgs(90, 9, 900, 700)],
+    flap: ['Split-flap', 'A departure board spells out each title, letter by letter.', 'arrows dots loop counter autoplay progress ratio',
+      () => ['Kuala Lumpur', 'Penang', 'Kota Kinabalu', 'Melaka', 'Ipoh'].map((c, i) => `<img data-title="${c}" src="${pic(100 + i)}" alt="${c}">`)],
+    stories: ['Stories', 'Tap through like social stories. Hold to pause.', 'loop autoplay', () => imgs(106, 5, 540, 960)],
+    cube: ['Cube', 'Slides turn on the faces of a 3D box.', 'arrows dots loop counter autoplay progress ratio', () => imgs(112, 5)],
+    accordion: ['Accordion', 'Panels open on hover, click or tap.', 'dots autoplay',
+      () => ['Studio', 'Garden', 'Kitchen', 'Library', 'Terrace'].map((c, i) => `<figure><img src="${pic(118 + i, 900, 700)}" alt="${c}"><figcaption>${c}</figcaption></figure>`)],
+    polaroid: ['Polaroid', 'Prints scattered on a table. Flick the top one away.', 'arrows dots counter autoplay progress',
+      () => ['Beach day', 'Road trip', 'Night market', 'Old town', 'Sunset'].map((c, i) => `<figure><img src="${pic(124 + i, 700, 700)}" alt="${c}"><figcaption>${c}</figcaption></figure>`)]
+  };
+
+  const chips = document.getElementById('chips');
+  const stage = document.getElementById('stage');
+  const info = document.getElementById('info');
+  const code = document.getElementById('code');
+  const opts = [...document.querySelectorAll('#panel .opt[data-k]')];
+  let current = 'slide';
+
+  Object.entries(STYLES).forEach(([key, [name]], i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.innerHTML = `<small>${String(i + 1).padStart(2, '0')}</small>${name}`;
+    b.onclick = () => { current = key; render(); };
+    b.dataset.style = key;
+    chips.append(b);
+  });
+
+  const value = o => {
+    const f = o.querySelector('input,select');
+    return f.type === 'checkbox' ? f.checked : f.value;
+  };
+
+  // Turn the panel into data-* attributes. Only options that differ from the style's default are written.
+  const attrs = () => {
+    const used = STYLES[current][2].split(' ');
+    const out = [];
+    opts.forEach(o => {
+      const k = o.dataset.k, on = used.includes(k), v = value(o);
+      o.setAttribute('aria-disabled', !on);
+      o.querySelector('input,select').disabled = !on;
+      if (!on) return;
+      const name = 'data-' + k.replace(/[A-Z]/g, c => '-' + c.toLowerCase());
+      if (k === 'arrows' || k === 'dots' || k === 'progress') { if (!v) out.push([name, 'false']); }
+      else if (v === true) out.push([name, '']);
+      else if (v) out.push([name, v]);
+    });
+    return out;
+  };
+
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function render() {
+    const [name, pitch, , slides] = STYLES[current];
+    [...chips.children].forEach(c => c.setAttribute('aria-pressed', c.dataset.style === current));
+    info.innerHTML = `<strong>${name}</strong>${pitch}`;
+    const a = attrs();
+    const el = document.createElement('div');
+    el.dataset.teenySlider = current;
+    a.forEach(([k, v]) => el.setAttribute(k, v));
+    el.setAttribute('data-label', name + ' demo');
+    const list = slides();
+    el.innerHTML = list.join('');
+    // Hold the stage height while the new photos load, so the page does not jump.
+    stage.style.minHeight = stage.offsetHeight + 'px';
+    setTimeout(() => (stage.style.minHeight = ''), 900);
+    stage.replaceChildren(el);
+    teenyslider.init(el);
+
+    const attrText = a.map(([k, v]) => v === '' ? ` <span class="a">${k}</span>` : ` <span class="a">${k}</span>=<span class="s">"${v}"</span>`).join('');
+    const sample = list.slice(0, 2).map(s => '  ' + esc(s).replace(/https:\/\/picsum\.photos\/seed\/\w+\/\d+\/\d+/g, 'photo.jpg')).join('\n');
+    code.innerHTML = `&lt;div <span class="a">data-teeny-slider</span>=<span class="s">"${current}"</span>${attrText}&gt;\n${sample}\n  <span class="c">&lt;!-- more slides --&gt;</span>\n&lt;/div&gt;`;
+  }
+
+  opts.forEach(o => o.querySelector('input,select').addEventListener('change', render));
+  document.getElementById('copy').onclick = e => {
+    navigator.clipboard?.writeText(code.textContent).then(() => {
+      e.target.textContent = 'Copied!';
+      setTimeout(() => (e.target.textContent = 'Copy'), 1600);
+    });
+  };
+  const theme = () => {
+    stage.style.setProperty('--ts-accent', document.getElementById('accent').value);
+    stage.style.setProperty('--ts-radius', document.getElementById('radius').value);
+  };
+  document.getElementById('accent').addEventListener('input', theme);
+  document.getElementById('radius').addEventListener('change', theme);
+
+  // The script tag is deferred, so wait for TeenySlider before the first render.
+  addEventListener('DOMContentLoaded', render);
+})();
+</script>
+</body>
+</html>
