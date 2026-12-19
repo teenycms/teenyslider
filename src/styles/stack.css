@@ -1,0 +1,8 @@
+/* Card stack: a deck of cards you drag away */
+:where(.ts--stack .ts__view) { padding-bottom: 44px; }
+:where(.ts--stack .ts__slide) {
+  width: min(100%, 620px); justify-self: center; opacity: calc(3.5 - var(--o));
+  transform: translateY(calc(min(var(--o), 3) * 14px)) scale(calc(1 - min(var(--o), 3) * 0.05));
+  transform-origin: 50% 100%; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+}
+:where(.ts--stack .ts__slide.is-active) { transform: translateX(calc(var(--ts-drag, 0) * 1px)) rotate(calc(var(--ts-drag, 0) * 0.04deg)); }

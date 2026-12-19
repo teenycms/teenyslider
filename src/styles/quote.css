@@ -1,0 +1,21 @@
+/* Quote: testimonials that fade up one at a time */
+:where(.ts--quote .ts__slide) {
+  display: grid; align-content: center; justify-items: center; gap: 14px; padding: 4px clamp(56px, 9cqi, 96px);
+  border-radius: 0; overflow: visible; text-align: center; transform: translateY(calc(var(--a) * 14px));
+}
+:where(.ts--quote .ts__slide)::before {
+  content: "\201C"; content: "\201C" / ""; height: 0.5em; font: 700 4.5rem/1 Georgia, serif; color: var(--ts-accent);
+}
+:where(.ts--quote :is(blockquote, p, figure)) { margin: 0; }
+:where(.ts--quote :is(blockquote, .ts__slide) > p:first-child) { font-size: clamp(1.1rem, 3.2cqi, 1.55rem); line-height: 1.45; text-wrap: balance; }
+:where(.ts--quote :is(footer, figcaption)) {
+  position: static; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px;
+  margin-top: 16px; padding: 0; background: none; color: inherit; opacity: 1; translate: 0; font-size: 0.95em;
+}
+:where(.ts--quote cite) { font-style: normal; font-weight: 700; }
+:where(.ts--quote .ts__slide img) { width: 52px; height: 52px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
+:where(.ts--quote .ts__arrow) { --ts-ui: transparent; box-shadow: inset 0 0 0 2px color-mix(in srgb, currentColor 20%, transparent); color: inherit; }
+@container (max-width: 420px) {
+  :where(.ts--quote .ts__slide) { padding-inline: 8px; padding-bottom: 60px; }
+  :where(.ts--quote .ts__arrow) { top: auto; bottom: 0; translate: 0; }
+}

@@ -1,0 +1,5 @@
+/* Zoom (Ken Burns): odd slides push in, even slides pull out */
+:where(.ts--zoom .ts__slide img) { transform-origin: 30% 40%; }
+:where(.ts--zoom .ts__slide.is-active img) { animation: ts-zoom calc(var(--ts-time, 6s) + var(--ts-speed)) linear both; }
+:where(.ts--zoom .ts__slide:nth-child(even).is-active img) { animation-direction: reverse; transform-origin: 70% 60%; }
+@keyframes ts-zoom { from { scale: 1; } to { scale: 1.16; } }

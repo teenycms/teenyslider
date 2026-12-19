@@ -1,0 +1,13 @@
+/* Stories: tap through, segmented bars on top */
+:where(.ts--stories) { --ts-ratio: 9 / 16; max-width: 400px; margin-inline: auto; }
+:where(.ts--stories .ts__view) { cursor: pointer; user-select: none; }
+:where(.ts__nav--seg) { position: absolute; top: 4px; inset-inline: 10px; z-index: 6; display: flex; gap: 4px; margin: 0; }
+:where(.ts__seg) {
+  position: relative; flex: 1; height: 19px; padding: 8px 0; border: 0; cursor: pointer;
+  background: rgba(255, 255, 255, 0.35); background-clip: content-box;
+}
+:where(.ts__seg i) { position: absolute; inset: 8px 0; background: #fff; transform: scaleX(0); transform-origin: 0 0; }
+:where(.ts__seg:has(~ [aria-current="true"]) i) { transform: none; }
+:where(.ts__seg[aria-current="true"] i) { transform: none; animation: ts-fill var(--ts-time) linear both; }
+:where(.ts--stories:not(:has(.ts__bar)) .ts__seg i) { animation: none; }
+:where(.ts--stories .ts__pause) { top: 26px; bottom: auto; inset-inline: auto 12px; }

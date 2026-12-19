@@ -1,0 +1,38 @@
+/* Device: a browser window, phone or laptop frame around the slider */
+:where(.ts--device) { --ts-radius: 0px; --ts-ratio: 16 / 10; }
+:where(.ts--device .ts__view) {
+  padding-top: 36px; border-radius: 12px; overflow: hidden; background: #ececef;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+:where(.ts--device .ts__view)::before {
+  content: attr(data-url); position: absolute; top: 8px; left: 72px; right: 14px; height: 20px; padding-inline: 12px; border-radius: 10px;
+  overflow: hidden; background: #fff; color: #666; font: 12px/20px system-ui, sans-serif; text-overflow: ellipsis; white-space: nowrap;
+}
+:where(.ts--device .ts__view)::after {
+  content: ""; position: absolute; top: 13px; left: 14px; width: 10px; height: 10px; border-radius: 50%;
+  background: #ff5f57; box-shadow: 16px 0 #febc2e, 32px 0 #28c840;
+}
+/* Phone */
+:where(.ts--device[data-device="phone"]) { --ts-ratio: 9 / 19; max-width: 300px; margin-inline: auto; }
+:where(.ts--device[data-device="phone"] .ts__view) {
+  padding: 11px; border-radius: 46px; background: #111; box-shadow: inset 0 0 0 2px #3a3a3a, 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+:where(.ts--device[data-device="phone"] .ts__track) { border-radius: 36px; }
+:where(.ts--device[data-device="phone"] .ts__view)::before {
+  content: ""; top: 22px; left: 50%; right: auto; z-index: 6; width: 30%; height: 24px; padding: 0; border-radius: 12px; translate: -50% 0; background: #111;
+}
+:where(.ts--device[data-device="phone"] .ts__view)::after { content: none; }
+:where(.ts--device[data-device="phone"] .ts__arrow) { width: 36px; height: 36px; }
+/* Laptop */
+:where(.ts--device[data-device="laptop"]) { padding-inline: 8%; }
+:where(.ts--device[data-device="laptop"] .ts__view) {
+  margin-bottom: 22px; padding: 16px 14px 14px; border-radius: 14px 14px 0 0; overflow: visible; background: #1c1c1e;
+  box-shadow: inset 0 0 0 2px #3a3a3c;
+}
+:where(.ts--device[data-device="laptop"] .ts__view)::before {
+  content: ""; top: 6px; left: 50%; right: auto; width: 5px; height: 5px; padding: 0; border-radius: 50%; translate: -50% 0; background: #444;
+}
+:where(.ts--device[data-device="laptop"] .ts__view)::after {
+  top: 100%; left: -9%; width: 118%; height: 16px; border-radius: 0 0 16px 16px / 0 0 12px 12px;
+  background: linear-gradient(#e6e6ea, #b4b4ba); box-shadow: 0 12px 22px rgba(0, 0, 0, 0.18);
+}

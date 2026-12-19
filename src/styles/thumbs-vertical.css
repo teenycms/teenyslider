@@ -1,0 +1,11 @@
+/* Vertical thumbnails: a column beside the photo (data-thumbs="right" swaps sides) */
+:where(.ts--thumbs-vertical) { display: grid; grid-template-columns: clamp(64px, 16%, 120px) minmax(0, 1fr); gap: 10px; }
+:where(.ts--thumbs-vertical[data-thumbs="right"]) { grid-template-columns: minmax(0, 1fr) clamp(64px, 16%, 120px); }
+:where(.ts--thumbs-vertical .ts__nav) { order: -1; flex-direction: column; height: 0; min-height: 100%; margin: 0; }
+:where(.ts--thumbs-vertical[data-thumbs="right"] .ts__nav) { order: 1; }
+:where(.ts--thumbs-vertical .ts__thumb) { width: 100%; }
+@media (max-width: 600px) {
+  :where(.ts--thumbs-vertical) { display: block; }
+  :where(.ts--thumbs-vertical .ts__nav) { flex-direction: row; height: auto; min-height: 0; margin-top: 10px; }
+  :where(.ts--thumbs-vertical .ts__thumb) { width: 72px; }
+}

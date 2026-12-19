@@ -1,0 +1,8 @@
+/* Accordion: panels that open on hover, click or tap */
+:where(.ts--accordion .ts__track) { display: flex; gap: 8px; height: var(--ts-h, 420px); }
+:where(.ts--accordion .ts__slide) { flex: 1; cursor: pointer; transition: flex-grow var(--ts-speed) var(--ts-ease); }
+:where(.ts--accordion .ts__slide.is-active) { flex-grow: 5; cursor: auto; }
+:where(.ts--accordion .ts__slide > img) { height: 100%; aspect-ratio: auto; }
+@container (max-width: 560px) {
+  :where(.ts--accordion .ts__track) { flex-direction: column; height: var(--ts-h, 520px); }
+}

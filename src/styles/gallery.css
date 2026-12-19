@@ -1,0 +1,25 @@
+/* Gallery: a photo grid that opens a full-screen slider */
+:where(.ts--gallery) {
+  --ts-ratio: 1; --ts-gap: 10px; --ts-radius: 10px;
+  display: grid; gap: var(--ts-gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--ts-cell, 180px)), 1fr));
+}
+:where(.ts--gallery[data-masonry]) { display: block; columns: var(--ts-cell, 220px); }
+:where(.ts--gallery[data-masonry] .ts__slide) { margin-bottom: var(--ts-gap); break-inside: avoid; }
+:where(.ts--gallery[data-masonry] .ts__slide img) { aspect-ratio: auto; }
+:where(.ts--gallery .ts__slide) { cursor: zoom-in; }
+:where(.ts--gallery .ts__slide img) { transition: scale 0.5s var(--ts-ease), filter 0.5s; }
+:where(.ts--gallery .ts__slide:hover img) { scale: 1.04; filter: brightness(1.06); }
+:where(.ts-dialog[open]) {
+  display: grid; place-items: center; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0;
+  padding: clamp(12px, 4vw, 56px); border: 0; background: rgba(12, 12, 12, 0.95); color: #fff;
+  animation: ts-in 0.3s var(--ts-ease);
+}
+:where(.ts-dialog)::backdrop { background: transparent; }
+:where(.ts-dialog > .ts) { width: min(100%, 1200px); --ts-radius: 8px; }
+:where(.ts-dialog .ts__slide img) { aspect-ratio: auto; height: min(80dvh, 760px); object-fit: contain; }
+:where(.ts-dialog figcaption) { background: none; text-align: center; position: static; }
+:where(.ts-dialog__close) {
+  position: fixed; top: 14px; right: 14px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%; cursor: pointer; background: rgba(255, 255, 255, 0.12); color: #fff;
+}
+@keyframes ts-in { from { opacity: 0; } }

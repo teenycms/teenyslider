@@ -1,0 +1,10 @@
+/* Stats: number cards that count up */
+:where(.ts--stats .ts__slide) {
+  display: grid; align-content: center; gap: 4px; box-sizing: border-box; padding: clamp(20px, 4cqi, 30px) 18px;
+  background: var(--ts-surface); text-align: center;
+}
+:where(.ts--stats .ts__slide > *) { margin: 0; }
+:where(.ts--stats .ts__slide > :first-child) {
+  font-size: clamp(2rem, 7cqi, 3.2rem); font-weight: 800; line-height: 1.1; color: var(--ts-accent); font-variant-numeric: tabular-nums;
+}
+:where(.ts--stats .ts__arrow:disabled) { visibility: hidden; }

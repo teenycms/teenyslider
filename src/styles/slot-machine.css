@@ -1,0 +1,20 @@
+/* Slot machine: a reel in a cabinet window, with a Spin button */
+:where(.ts--slot-machine .ts__view) {
+  overflow: hidden; border: 10px solid #8c1c13; border-radius: calc(var(--ts-radius) + 10px); background: #111;
+  box-shadow: 0 0 0 4px #d8a93a, 0 16px 34px rgba(0, 0, 0, 0.3);
+}
+:where(.ts--slot-machine .ts__slide) {
+  border-radius: 0; transform: translateY(calc(var(--o) * -100%)); transition-timing-function: cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+:where(.ts--slot-machine .ts__view)::after {
+  content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), transparent 22%, transparent 78%, rgba(0, 0, 0, 0.5));
+}
+:where(.ts--slot-machine.is-spinning) { --ts-speed: 0.09s; }
+:where(.ts--slot-machine.is-spinning .ts__slide) { transition-timing-function: linear; filter: blur(2px); }
+:where(.ts__spin) {
+  display: block; margin: 16px auto 0; padding: 10px 30px; border: 3px solid #d8a93a; border-radius: 40px; cursor: pointer;
+  background: #c4271b; color: #fff; font: 700 15px/1.2 system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase;
+  box-shadow: 0 4px 0 #7a140d; transition: translate 0.1s, box-shadow 0.1s;
+}
+:where(.ts__spin:active) { translate: 0 3px; box-shadow: 0 1px 0 #7a140d; }

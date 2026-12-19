@@ -1,0 +1,26 @@
+/* Pinboard: prints pinned to a cork board; the chosen one lifts off */
+:where(.ts--pinboard) { --ts-ratio: 1; }
+:where(.ts--pinboard .ts__view) {
+  padding: clamp(22px, 5cqi, 48px); border-radius: var(--ts-radius);
+  background: radial-gradient(rgba(90, 50, 20, 0.35) 1px, transparent 1.5px) 0 0 / 9px 9px,
+    radial-gradient(rgba(255, 240, 210, 0.3) 1px, transparent 1.5px) 4px 5px / 11px 11px, #c49a68;
+  box-shadow: inset 0 0 0 10px #7b5030, inset 0 0 40px rgba(60, 30, 10, 0.45);
+}
+:where(.ts--pinboard .ts__track) { grid-template-columns: repeat(auto-fill, minmax(min(38%, 170px), 1fr)); gap: clamp(16px, 4cqi, 34px); }
+:where(.ts--pinboard .ts__slide) {
+  --r: -3; grid-area: auto; padding: 8px 8px 26px; border-radius: 2px; background: #fff; color: #2b2b2b; overflow: visible; cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3); transform: rotate(calc(var(--r) * 1deg));
+}
+:where(.ts--pinboard .ts__slide:nth-child(4n + 2)) { --r: 3.5; }
+:where(.ts--pinboard .ts__slide:nth-child(4n + 3)) { --r: -1.5; }
+:where(.ts--pinboard .ts__slide:nth-child(4n)) { --r: 2; }
+:where(.ts--pinboard .ts__slide)::before {
+  content: ""; position: absolute; top: -7px; left: 50%; z-index: 2; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff9a8f, #d6362c 55%, #8e1b1b); box-shadow: 0 3px 4px rgba(0, 0, 0, 0.35);
+}
+:where(.ts--pinboard .ts__slide.is-active) { transform: scale(1.12); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4); cursor: auto; }
+:where(.ts--pinboard .ts__slide:has(figcaption)) { padding-bottom: 0; }
+:where(.ts--pinboard figcaption) {
+  position: static; padding: 8px 2px 10px; background: none; color: inherit; text-align: center; opacity: 1; translate: 0;
+  font: 0.95rem/1.3 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+}

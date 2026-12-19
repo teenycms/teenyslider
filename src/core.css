@@ -1,0 +1,139 @@
+/*!
+ * TeenySlider v1.1.0 | Zero-dependency sliders, carousels and galleries
+ * Every selector sits in :where(), so any theme rule overrides it without !important.
+ * License: Apache-2.0
+ */
+
+:where(.ts) {
+  --ts-accent: #ff5b2e;
+  --ts-gap: 16px;
+  --ts-pv: 1;
+  --ts-ratio: 16 / 9;
+  --ts-radius: 14px;
+  --ts-speed: 0.6s;
+  --ts-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ts-ui: rgba(255, 255, 255, 0.9);
+  --ts-ui-fg: #111;
+  --ts-surface: color-mix(in srgb, currentColor 6%, transparent);
+  position: relative;
+  container-type: inline-size;
+}
+
+/* ---------- Base pieces ---------- */
+:where(.ts__view) { position: relative; }
+:where(.ts__slide) { position: relative; min-width: 0; margin: 0; border-radius: var(--ts-radius); overflow: hidden; }
+:where(.ts__slide > img, .ts__slide > :is(a, picture) img) {
+  display: block; width: 100%; height: auto; aspect-ratio: var(--ts-ratio); object-fit: cover;
+  -webkit-user-drag: none; user-select: none;
+}
+:where(.ts figcaption, .ts .ts-caption) {
+  position: absolute; inset: auto 0 0; padding: 48px 20px 18px; color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.66));
+  translate: 0 8px; opacity: 0; transition: 0.5s var(--ts-ease) 0.15s;
+}
+:where(.ts .is-active :is(figcaption, .ts-caption)) { translate: 0; opacity: 1; }
+/* Text only screen readers hear. */
+:where(.ts-sr) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Scroll engine ---------- */
+:where(.ts:not(.ts--fx) .ts__track) {
+  display: flex; gap: var(--ts-gap); overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+:where(.ts__track)::-webkit-scrollbar { display: none; }
+:where(.ts:not(.ts--fx) .ts__slide) {
+  flex: 0 0 calc((100% - (var(--ts-pv) - 1) * var(--ts-gap)) / var(--ts-pv));
+  scroll-snap-align: start;
+}
+:where(.ts.is-dragging .ts__track) { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+
+/* Peek: neighbours show at the edges and the active slide stands forward. */
+:where(.ts[data-peek] .ts__track) { padding-inline: var(--ts-peek, 12%); scroll-padding-inline: var(--ts-peek, 12%); }
+:where(.ts[data-peek] .ts__slide) { transition: scale var(--ts-speed) var(--ts-ease), opacity var(--ts-speed); }
+:where(.ts[data-peek] .ts__slide:not(.is-active)) { scale: 0.92; opacity: 0.55; }
+
+/* ---------- Stacked engine ---------- */
+:where(.ts--fx .ts__view) { touch-action: pan-y; }
+:where(.ts--fx .ts__track) { display: grid; isolation: isolate; } /* slide z-index stays below the controls */
+:where(.ts--fx .ts__slide) { grid-area: 1 / 1; transition: opacity var(--ts-speed) var(--ts-ease), transform var(--ts-speed) var(--ts-ease); }
+:where(.ts--hide .ts__slide:not(.is-active)) { opacity: 0; }
+
+/* Decks (stack, polaroid): drag the top card; going forward throws it off the pile. */
+:where(.ts--pile .ts__slide.is-active) { cursor: grab; }
+:where(.ts--pile.is-dragging .ts__slide.is-active) { transition: none; cursor: grabbing; }
+:where(.ts__slide.is-thrown) { animation: ts-throw 0.55s var(--ts-ease); }
+@keyframes ts-throw {
+  from { z-index: 99; }
+  to { z-index: 99; opacity: 0; transform: translate(-125%, -8%) rotate(-24deg); }
+}
+
+/* ---------- Arrows ---------- */
+:where(.ts__arrow) {
+  position: absolute; top: 50%; inset-inline-start: 12px; z-index: 5; display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--ts-ui); color: var(--ts-ui-fg); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  translate: 0 -50%; transition: scale 0.2s var(--ts-ease), opacity 0.2s;
+}
+:where(.ts__arrow--next) { inset-inline: auto 12px; }
+:where(.ts__arrow svg, .ts__handle svg, .ts-dialog__close svg) { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+:where(.ts__arrow--next svg) { rotate: 180deg; }
+:where(.ts:dir(rtl) .ts__arrow svg) { scale: -1 1; }
+:where(.ts__arrow:hover:not(:disabled)) { scale: 1.08; }
+:where(.ts__arrow:disabled) { opacity: 0.35; cursor: default; }
+:where(.ts button:focus-visible, .ts__slide:focus-visible, .ts-dialog button:focus-visible) { outline: 3px solid var(--ts-accent); outline-offset: 2px; }
+
+/* ---------- Dots: the active one stretches, and fills while autoplay runs ---------- */
+:where(.ts__nav--dot) { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+:where(.ts__dot) {
+  position: relative; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 8px; cursor: pointer; overflow: hidden;
+  background: color-mix(in srgb, currentColor 25%, transparent); transition: width 0.4s var(--ts-ease), background 0.4s;
+}
+:where(.ts__dot[aria-current="true"]) { width: 30px; background: var(--ts-accent); }
+:where(.ts:has(.ts__bar) .ts__dot[aria-current="true"]) { background: color-mix(in srgb, var(--ts-accent) 35%, transparent); }
+:where(.ts:has(.ts__bar) .ts__dot[aria-current="true"])::after {
+  content: ""; position: absolute; inset: 0; background: var(--ts-accent); transform-origin: 0 0;
+  animation: ts-fill var(--ts-time) linear both;
+}
+
+/* ---------- Thumbnails (thumbs, thumbs-vertical, contact-sheet) ---------- */
+:where(.ts__nav--thumb) { display: flex; gap: 8px; margin-top: 10px; padding: 3px; overflow: auto; scrollbar-width: none; }
+:where(.ts__thumb) {
+  flex: 0 0 auto; width: clamp(56px, 15cqi, 112px); aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 8px;
+  overflow: hidden; cursor: pointer; background: var(--ts-surface); opacity: 0.5; transition: opacity 0.3s, outline-color 0.3s;
+  outline: 2px solid transparent; outline-offset: 1px;
+}
+:where(.ts__thumb img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+:where(.ts__thumb:hover, .ts__thumb[aria-current="true"]) { opacity: 1; }
+:where(.ts__thumb[aria-current="true"]) { outline-color: var(--ts-accent); }
+
+/* ---------- Counter, progress bar, pause ---------- */
+:where(.ts__count) {
+  position: absolute; top: 12px; inset-inline-end: 12px; z-index: 5; padding: 4px 10px; border-radius: 20px;
+  background: rgba(0, 0, 0, 0.55); color: #fff; font: 600 13px/1.4 system-ui, sans-serif; font-variant-numeric: tabular-nums;
+}
+:where(.ts__bar) { position: absolute; inset: auto 0 0; z-index: 5; height: 4px; background: rgba(255, 255, 255, 0.25); }
+:where(.ts__bar i) { position: absolute; inset: 0; background: var(--ts-accent); transform-origin: 0 0; animation: ts-fill var(--ts-time) linear both; }
+:where(.ts__bar--hidden) { visibility: hidden; }
+:where(.ts:dir(rtl) .ts__bar i), :where(.ts:dir(rtl) .ts__dot)::after { transform-origin: 100% 0; }
+@keyframes ts-fill { from { transform: scaleX(0); } }
+:where(.ts.is-stopped, .ts.is-away, .ts:focus-within, .ts--stories:active) :is(.ts__bar i, .ts__tab i, .ts__seg i),
+:where(.ts.is-stopped, .ts.is-away, .ts:focus-within, .ts--stories:active) .ts__dot::after { animation-play-state: paused; }
+@media (hover: hover) {
+  :where(.ts:hover) :is(.ts__bar i, .ts__tab i, .ts__seg i), :where(.ts:hover) .ts__dot::after { animation-play-state: paused; }
+}
+:where(.ts__pause) {
+  position: absolute; bottom: 16px; inset-inline-start: 16px; z-index: 5; width: 32px; height: 32px; padding: 0; border: 0;
+  border-radius: 50%; cursor: pointer; background: rgba(0, 0, 0, 0.55); color: #fff;
+}
+:where(.ts__pause)::before {
+  content: ""; position: absolute; inset: 11px 12px; border-inline: 3px solid;
+}
+:where(.ts.is-stopped .ts__pause)::before {
+  inset: 10px 10px 10px 13px; border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* ---------- Reduced motion: no autoplay (handled in JS), no drifting, instant changes ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :where(.ts) { --ts-speed: 0s; }
+  :where(.ts *, .ts-dialog) { animation: none !important; }
+}

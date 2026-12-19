@@ -1,0 +1,10 @@
+/* Ticker: an endless strip of logos or words */
+:where(.ts--ticker) { --ts-gap: 56px; }
+:where(.ts--ticker .ts__view) { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+:where(.ts--ticker .ts__track) { display: flex; align-items: center; width: max-content; animation: ts-tick var(--ts-time, 30s) linear infinite; }
+:where(.ts--ticker[data-reverse] .ts__track) { animation-direction: reverse; }
+:where(.ts--ticker .ts__slide) { flex: none; margin-inline-end: var(--ts-gap); border-radius: 0; overflow: visible; }
+:where(.ts--ticker .ts__slide img) { width: auto; height: var(--ts-h, 40px); aspect-ratio: auto; object-fit: contain; }
+@keyframes ts-tick { to { transform: translateX(-50%); } }
+@media (hover: hover) { :where(.ts--ticker:hover .ts__track) { animation-play-state: paused; } }
+@media (prefers-reduced-motion: reduce) { :where(.ts--ticker .ts__view) { overflow-x: auto; } }

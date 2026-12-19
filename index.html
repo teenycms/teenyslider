@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TeenySlider: 20 sliders, carousels and galleries in under 10 KB</title>
-<meta name="description" content="TeenySlider is a zero-dependency slider, carousel and gallery library. 20 styles from one HTML attribute, accessible, smooth on touch, under 10 KB gzipped.">
+<title>TeenySlider: 30 sliders, carousels and galleries from one attribute</title>
+<meta name="description" content="TeenySlider is a zero-dependency slider, carousel and gallery library. 30 styles from one HTML attribute, accessible and smooth on touch. The 20 core styles are under 10 KB gzipped.">
 <meta property="og:title" content="TeenySlider">
-<meta property="og:description" content="20 sliders, carousels and galleries from one HTML attribute. Zero dependencies, under 10 KB.">
+<meta property="og:description" content="30 sliders, carousels and galleries from one HTML attribute. Zero dependencies, core under 10 KB.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -103,6 +103,8 @@
   .logo-item { font: 700 26px var(--head); letter-spacing: -0.03em; white-space: nowrap; opacity: 0.75; }
   .logo-item:nth-child(3n) { font-family: Georgia, serif; font-style: italic; }
   .logo-item:nth-child(4n) { font-family: var(--mono); font-size: 21px; }
+  .stage .ts--typewriter { display: block; font: 700 clamp(2rem, 5vw, 3.2rem)/1.2 var(--head); }
+  .p-stat { font: 700 1em var(--head); } .p-stat + span { color: var(--muted); }
 
   /* Why */
   .why { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
@@ -152,17 +154,17 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="tag">v1.0.0 &middot; Apache-2.0</span>
-      <h1>20 sliders.<br>One <em>attribute.</em></h1>
-      <p class="lead">Carousels, filmstrips, coverflow, a 3D cube, social stories, a split-flap departure board, polaroids and full-screen galleries. Pick a style with <code>data-teeny-slider</code> and you are done. No dependencies, no build step.</p>
+      <span class="tag">v1.1.0 &middot; Apache-2.0</span>
+      <h1>30 sliders.<br>One <em>attribute.</em></h1>
+      <p class="lead">Carousels, coverflow, a 3D cube, social stories, a split-flap board, a page-turning book, a slot machine, product swatches, testimonials and full-screen galleries. Pick a style with <code>data-teeny-slider</code> and you are done. No dependencies, no build step.</p>
       <div class="cta">
         <a class="btn btn--accent" href="#playground">Try the playground</a>
         <a class="btn" href="https://github.com/teenycms/teenyslider">View on GitHub</a>
       </div>
       <div class="stats">
-        <span><b>8.9 KB</b> gzipped</span>
+        <span><b>9.2 KB</b> core, gzipped</span>
         <span><b>0</b> dependencies</span>
-        <span><b>20</b> styles</span>
+        <span><b>30</b> styles</span>
         <span>Keyboard &amp; screen readers</span>
       </div>
     </div>
@@ -214,6 +216,8 @@
           <select><option value="">Auto</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
         <label class="opt" data-k="masonry">Masonry <input type="checkbox"></label>
         <label class="opt" data-k="reverse">Reverse <input type="checkbox"></label>
+        <label class="opt" data-k="device">Device
+          <select><option value="">Browser</option><option value="phone">Phone</option><option value="laptop">Laptop</option></select></label>
         <hr style="width:100%;border:0;border-top:2px solid var(--ink);margin:4px 0">
         <h3>Theme</h3>
         <label class="opt">Accent <input type="color" id="accent" value="#ff5b2e"></label>
@@ -242,7 +246,7 @@
 <section class="block" id="usage">
   <div class="wrap">
     <h2 class="sec-title">Three steps. No build.</h2>
-    <p class="sec-lead">Download the two files from <code>dist/</code>, or load them from jsDelivr.</p>
+    <p class="sec-lead">Download the two files from <code>dist/</code>, or load them from jsDelivr. Only need the 20 core styles? Use <code>teenyslider.core.min.css</code> and <code>teenyslider.core.min.js</code> instead, 9.2 KB together.</p>
     <div class="steps">
       <div class="step">
         <h3><span>1</span>Add the files</h3>
@@ -280,7 +284,7 @@
       <table>
         <thead><tr><th>Attribute</th><th>What it does</th></tr></thead>
         <tbody>
-          <tr><td><code>data-teeny-slider</code></td><td>The style: <code>slide</code>, <code>fade</code>, <code>carousel</code>, <code>filmstrip</code>, <code>thumbs</code>, <code>thumbs-vertical</code>, <code>autoplay</code>, <code>zoom</code>, <code>product</code>, <code>feature</code>, <code>coverflow</code>, <code>stack</code>, <code>compare</code>, <code>ticker</code>, <code>gallery</code>, <code>flap</code>, <code>stories</code>, <code>cube</code>, <code>accordion</code>, <code>polaroid</code></td></tr>
+          <tr><td><code>data-teeny-slider</code></td><td>The style: <code>slide</code>, <code>fade</code>, <code>carousel</code>, <code>filmstrip</code>, <code>thumbs</code>, <code>thumbs-vertical</code>, <code>autoplay</code>, <code>zoom</code>, <code>product</code>, <code>feature</code>, <code>coverflow</code>, <code>stack</code>, <code>compare</code>, <code>ticker</code>, <code>gallery</code>, <code>flap</code>, <code>stories</code>, <code>cube</code>, <code>accordion</code>, <code>polaroid</code>, <code>product-overlay</code>, <code>product-swatch</code>, <code>quote</code>, <code>typewriter</code>, <code>stats</code>, <code>pinboard</code>, <code>contact-sheet</code>, <code>device</code>, <code>page-flip</code>, <code>slot-machine</code></td></tr>
           <tr><td><code>data-autoplay</code></td><td>Turn on autoplay. A number sets the delay in ms. <code>"false"</code> turns it off.</td></tr>
           <tr><td><code>data-loop</code></td><td>Wrap from the last slide back to the first.</td></tr>
           <tr><td><code>data-per-view</code></td><td>Slides per view, with optional container breakpoints: <code>"1 560:2 900:3"</code>.</td></tr>
@@ -292,7 +296,9 @@
           <tr><td><code>data-thumbs="right"</code></td><td>Vertical thumbnails on the right.</td></tr>
           <tr><td><code>data-speed</code>, <code>data-reverse</code></td><td>Ticker speed in pixels per second, and direction.</td></tr>
           <tr><td><code>data-masonry</code></td><td>Masonry layout for the gallery.</td></tr>
-          <tr><td><code>data-title</code>, <code>data-text</code>, <code>data-thumb</code></td><td>On a slide: the feature tab text, or a smaller thumbnail image.</td></tr>
+          <tr><td><code>data-device</code>, <code>data-url</code></td><td>The device frame: <code>"phone"</code> or <code>"laptop"</code> (a browser window if left out), and the browser's address bar text.</td></tr>
+          <tr><td><code>data-color</code></td><td>On a <code>product-swatch</code> slide: the colour of its swatch button.</td></tr>
+          <tr><td><code>data-title</code>, <code>data-text</code>, <code>data-thumb</code></td><td>On a slide: the feature tab text or swatch name, or a smaller thumbnail image.</td></tr>
         </tbody>
       </table>
     </div>
@@ -333,7 +339,7 @@ teenyslider.init(container); // set up sliders added later</pre>
 
 <footer>
   <div class="wrap">
-    <span>TeenySlider v1.0.0 &middot; Apache-2.0 &middot; Photos from <a href="https://picsum.photos">Lorem Picsum</a> / Unsplash</span>
+    <span>TeenySlider v1.1.0 &middot; Apache-2.0 &middot; Photos from <a href="https://picsum.photos">Lorem Picsum</a> / Unsplash</span>
     <span><a href="https://github.com/teenycms/teenyslider">GitHub</a> &middot; <a href="https://teenycms.github.io/teenykit/">TeenyKit</a> &middot; <a href="https://github.com/teenycms/teeny">Teeny CMS</a></span>
   </div>
 </footer>
@@ -374,7 +380,27 @@ teenyslider.init(container); // set up sliders added later</pre>
     accordion: ['Accordion', 'Panels open on hover, click or tap.', 'dots autoplay',
       () => ['Studio', 'Garden', 'Kitchen', 'Library', 'Terrace'].map((c, i) => `<figure><img src="${pic(118 + i, 900, 700)}" alt="${c}"><figcaption>${c}</figcaption></figure>`)],
     polaroid: ['Polaroid', 'Prints scattered on a table. Flick the top one away.', 'arrows dots counter autoplay progress',
-      () => ['Beach day', 'Road trip', 'Night market', 'Old town', 'Sunset'].map((c, i) => `<figure><img src="${pic(124 + i, 700, 700)}" alt="${c}"><figcaption>${c}</figcaption></figure>`)]
+      () => ['Beach day', 'Road trip', 'Night market', 'Old town', 'Sunset'].map((c, i) => `<figure><img src="${pic(124 + i, 700, 700)}" alt="${c}"><figcaption>${c}</figcaption></figure>`)],
+    'product-overlay': ['Product overlay', 'Product details float on a frosted card over the photo.', 'arrows dots loop counter autoplay progress ratio',
+      () => [['Rattan chair', 'Hand woven in Johor.', 'RM 420'], ['Clay vase', 'Matte glaze, 30 cm tall.', 'RM 75'], ['Wool throw', 'Soft and warm, 130 by 170 cm.', 'RM 199']]
+        .map(([t, d, p], i) => `<div><img src="${pic(130 + i, 1200, 900)}" alt="${t}"><div class="p-info"><h3>${t}</h3><p>${d}</p><p class="price">${p}</p><a href="#playground">Add to cart</a></div></div>`)],
+    'product-swatch': ['Product swatch', 'Round colour buttons switch the photo, like a shop page.', 'arrows loop ratio',
+      () => [['#2f3a4a', 'Navy'], ['#b8442f', 'Rust'], ['#7a9a7e', 'Sage'], ['#ece6da', 'Chalk']]
+        .map(([c, t], i) => `<img data-color="${c}" data-title="${t}" src="${pic(134 + i, 800, 800)}" alt="Sneaker in ${t.toLowerCase()}">`)],
+    quote: ['Quote', 'Testimonials that fade up one at a time.', 'arrows dots loop autoplay progress',
+      () => [['Set up my bakery site in an afternoon. The sliders just work.', 'Aisyah Rahman', 'Kek Mama'], ['Under ten kilobytes and it still feels smoother than the big libraries.', 'Daniel Tan', 'Web developer'], ['Our photo gallery finally loads fast on phones.', 'Priya Nair', 'Travel blogger']]
+        .map(([q, n, r], i) => `<blockquote><p>${q}</p><footer><img src="${pic(140 + i, 120, 120)}" alt=""><cite>${n}</cite><span>${r}</span></footer></blockquote>`)],
+    typewriter: ['Typewriter', 'Types each word, then the next. Put it inside a heading.', 'loop',
+      () => ['websites.', 'online shops.', 'blogs.', 'portfolios.'].map(w => `<span>${w}</span>`)],
+    stats: ['Stats', 'Number cards that count up when they come into view.', 'arrows',
+      () => [['12,500+', 'Sites built'], ['9.2 KB', 'Core size'], ['30', 'Slider styles'], ['99.9%', 'Uptime']].map(([n, t]) => `<div><strong class="p-stat">${n}</strong><span>${t}</span></div>`)],
+    pinboard: ['Pinboard', 'Prints pinned to a cork board. Click one to lift it.', 'arrows loop ratio',
+      () => ['Market', 'Harbour', 'Rooftops', 'Tea farm', 'Night bus', 'Waterfall'].map((c, i) => `<figure><img src="${pic(144 + i, 600, 600)}" alt="${c}"><figcaption>${c}</figcaption></figure>`)],
+    'contact-sheet': ['Contact sheet', 'Numbered film frames, the chosen one circled in red pencil.', 'arrows loop counter autoplay progress ratio', () => imgs(150, 6)],
+    device: ['Device', 'The slider inside a browser window, a phone or a laptop.', 'arrows dots loop counter autoplay progress device',
+      () => imgs(156, 4, 1200, 760)],
+    'page-flip': ['Page flip', 'Pages turn over like a book.', 'arrows dots loop counter autoplay progress ratio', () => imgs(160, 5, 1200, 800)],
+    'slot-machine': ['Slot machine', 'A reel that rolls down. Press Spin for a random slide.', 'arrows dots loop counter autoplay progress ratio', () => imgs(165, 6)]
   };
 
   const chips = document.getElementById('chips');
@@ -423,6 +449,7 @@ teenyslider.init(container); // set up sliders added later</pre>
     [...chips.children].forEach(c => c.setAttribute('aria-pressed', c.dataset.style === current));
     info.innerHTML = `<strong>${name}</strong>${pitch}`;
     const a = attrs();
+    if (current === 'device') a.push(['data-url', 'example.com']); // fills the address bar
     const el = document.createElement('div');
     el.dataset.teenySlider = current;
     a.forEach(([k, v]) => el.setAttribute(k, v));

@@ -1,0 +1,12 @@
+/* Product: photo and details side by side, the text animates in */
+:where(.ts--product .ts__slide) { display: grid; background: var(--ts-surface); }
+:where(.ts--product .ts__slide > :not(img)) { padding: clamp(18px, 4cqi, 44px); }
+:where(.ts--product .ts__slide > :not(img) > *) { opacity: 0; translate: 0 14px; transition: 0.6s var(--ts-ease); }
+:where(.ts--product .ts__slide.is-active > :not(img) > *) { opacity: 1; translate: 0; }
+:where(.ts--product .is-active > :not(img) > :nth-child(2)) { transition-delay: 0.08s; }
+:where(.ts--product .is-active > :not(img) > :nth-child(3)) { transition-delay: 0.16s; }
+:where(.ts--product .is-active > :not(img) > :nth-child(n + 4)) { transition-delay: 0.24s; }
+@container (min-width: 640px) {
+  :where(.ts--product .ts__slide) { grid-template-columns: 1.15fr 1fr; align-items: center; }
+  :where(.ts--product .ts__slide > img) { height: 100%; }
+}

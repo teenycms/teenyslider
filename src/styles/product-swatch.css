@@ -1,0 +1,10 @@
+/* Product swatch: colour buttons switch the photo */
+:where(.ts--product-swatch) { --ts-ratio: 1; }
+:where(.ts__nav--swatch) { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
+:where(.ts__swatch) {
+  width: 32px; height: 32px; padding: 0; border: 2px solid rgba(0, 0, 0, 0.15); border-radius: 50%; cursor: pointer;
+  background: var(--c); outline: 2px solid transparent; outline-offset: 3px; transition: scale 0.2s var(--ts-ease), outline-color 0.2s;
+}
+:where(.ts__swatch:hover) { scale: 1.1; }
+:where(.ts__swatch[aria-current="true"]) { outline-color: currentColor; }
+:where(.ts__name) { margin: 10px 0 0; text-align: center; font-size: 0.9em; opacity: 0.75; }

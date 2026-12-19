@@ -1,0 +1,13 @@
+/* Filmstrip: mixed-width photos on a strip of film */
+:where(.ts--filmstrip .ts__view) {
+  padding-block: 26px; border-radius: 6px; background: #141414;
+  --hole: repeating-linear-gradient(90deg, transparent 0 10px, #f2f2f2 10px 22px, transparent 22px 32px);
+}
+:where(.ts--filmstrip .ts__view)::before, :where(.ts--filmstrip .ts__view)::after {
+  content: ""; position: absolute; inset-inline: 0; height: 8px; opacity: 0.85; background: var(--hole); border-radius: 2px;
+}
+:where(.ts--filmstrip .ts__view)::before { top: 9px; }
+:where(.ts--filmstrip .ts__view)::after { bottom: 9px; }
+:where(.ts--filmstrip .ts__track) { --ts-gap: 10px; scroll-snap-type: x proximity; padding-inline: 10px; scroll-padding-inline: 10px; }
+:where(.ts--filmstrip .ts__slide) { flex: 0 0 auto; border-radius: 3px; }
+:where(.ts--filmstrip .ts__slide img) { width: auto; height: var(--ts-h, clamp(160px, 34cqi, 300px)); aspect-ratio: auto; }

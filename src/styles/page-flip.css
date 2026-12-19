@@ -1,0 +1,12 @@
+/* Page flip: each page turns over on its left edge */
+:where(.ts--page-flip .ts__track) { perspective: 2200px; }
+:where(.ts--page-flip .ts__slide) {
+  background: var(--ts-page, #fff); transform-origin: 0 50%; backface-visibility: hidden;
+  transform: rotateY(calc(clamp(-1, var(--o), 0) * 180deg));
+  transition-duration: calc(var(--ts-speed) * 1.8); transition-timing-function: cubic-bezier(0.55, 0, 0.35, 1);
+}
+:where(.ts--page-flip:dir(rtl) .ts__slide) { transform-origin: 100% 50%; transform: rotateY(calc(clamp(-1, var(--o), 0) * -180deg)); }
+:where(.ts--page-flip .ts__slide)::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.2), transparent 7%, transparent 94%, rgba(0, 0, 0, 0.06));
+}

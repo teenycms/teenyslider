@@ -1,0 +1,9 @@
+/* Typewriter: a headline that types its words */
+:where(.ts--typewriter) { container-type: normal; }
+:where(.ts__type) { white-space: pre; }
+:where(.ts__type)::after {
+  content: ""; display: inline-block; width: 0.08em; height: 1em; margin-inline-start: 0.06em; vertical-align: -0.12em;
+  background: var(--ts-accent); animation: ts-blink 1s steps(1) infinite;
+}
+@keyframes ts-blink { 50% { opacity: 0; } }
+:where(.ts--typewriter .ts__pause) { position: relative; inset: auto; display: inline-block; vertical-align: middle; margin-inline-start: 0.4em; }

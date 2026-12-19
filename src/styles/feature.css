@@ -1,0 +1,24 @@
+/* Feature: tabs beside the picture, each with a progress line */
+:where(.ts--feature) { display: grid; gap: 14px; }
+:where(.ts--feature .ts__view) { overflow: clip; border-radius: var(--ts-radius); } /* next slides wait just off to the side */
+:where(.ts--feature .ts__slide) { transform: translateX(calc(var(--o) * 4%)); }
+:where(.ts__nav--tab) { display: grid; gap: 6px; align-content: center; }
+:where(.ts__tab) {
+  position: relative; display: grid; gap: 3px; padding: 14px 16px 14px 20px; border: 0; border-radius: 10px;
+  text-align: start; font: inherit; color: inherit; cursor: pointer; background: none; overflow: hidden; opacity: 0.6;
+  transition: opacity 0.3s, background 0.3s;
+}
+:where(.ts__tab span:empty) { display: none; }
+:where(.ts__tab span) { font-size: 0.9em; opacity: 0.8; }
+:where(.ts__tab i) {
+  position: absolute; inset: auto 16px 6px 20px; height: 2px; border-radius: 2px; background: var(--ts-accent);
+  transform: scaleX(0); transform-origin: 0 0;
+}
+:where(.ts__tab[aria-current="true"] i) { transform: none; animation: ts-fill var(--ts-time) linear both; }
+:where(.ts__tab:hover, .ts__tab[aria-current="true"]) { opacity: 1; }
+:where(.ts__tab[aria-current="true"]) { background: var(--ts-surface); }
+:where(.ts--feature:not(:has(.ts__bar)) .ts__tab[aria-current="true"] i) { animation: none; }
+@media (min-width: 760px) {
+  :where(.ts--feature) { grid-template-columns: minmax(200px, 1fr) 2fr; }
+  :where(.ts--feature .ts__nav) { order: -1; }
+}

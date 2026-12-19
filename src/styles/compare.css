@@ -1,0 +1,22 @@
+/* Compare: before and after with a drag handle */
+:where(.ts--compare) { --ts-pos: 50%; }
+:where(.ts--compare .ts__view) { display: grid; border-radius: var(--ts-radius); overflow: hidden; user-select: none; }
+:where(.ts--compare .ts__slide) { grid-area: 1 / 1; border-radius: 0; }
+:where(.ts--compare .ts__slide:nth-of-type(2)) { clip-path: inset(0 0 0 var(--ts-pos)); }
+:where(.ts__range) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+:where(.ts__handle) {
+  position: absolute; inset-block: 0; left: var(--ts-pos); width: 3px; translate: -50% 0; background: #fff; pointer-events: none;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+}
+:where(.ts__handle)::before {
+  content: ""; position: absolute; width: 46px; height: 46px; border-radius: 50%; background: var(--ts-ui);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+:where(.ts__handle svg) { position: relative; width: 16px; color: var(--ts-ui-fg); }
+:where(.ts__handle svg + svg) { rotate: 180deg; }
+:where(.ts__range:focus-visible + .ts__handle)::before { outline: 3px solid var(--ts-accent); outline-offset: 2px; }
+:where(.ts__label) {
+  position: absolute; top: 14px; inset-inline-start: 14px; padding: 4px 10px; border-radius: 20px; pointer-events: none;
+  background: rgba(0, 0, 0, 0.55); color: #fff; font: 600 12px/1.4 system-ui, sans-serif; letter-spacing: 0.04em; text-transform: uppercase;
+}
+:where(.ts__label--1) { inset-inline: auto 14px; }

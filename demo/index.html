@@ -3,27 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TeenySlider demo: all 20 styles</title>
+<title>TeenySlider demo: all 30 styles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../dist/teenyslider.min.css">
 <script src="../dist/teenyslider.min.js" defer></script>
 <style>
-  body { margin: 0; font: 16px/1.6 system-ui, sans-serif; color: #1b1b1b; background: #faf8f5; }
+  body { margin: 0; font: 16px/1.6 "Work Sans", system-ui, sans-serif; color: #1b1b1b; background: #faf8f5; }
   main { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
-  h1 { margin: 0 0 4px; }
-  h2 { margin: 56px 0 4px; font-size: 1.25rem; }
+  h1, h2, .tw, .info h3 { font-family: Fraunces, Georgia, serif; letter-spacing: -0.01em; }
+  h1 { margin: 0 0 4px; font-size: 2.2rem; }
+  .tabs { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px; margin: 24px -20px 0; padding: 12px 20px; background: #faf8f5; border-bottom: 1px solid #e7e2da; }
+  .tabs button { padding: 8px 16px; border: 1px solid #d8d2c8; border-radius: 40px; background: #fff; color: inherit; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.2; cursor: pointer; }
+  .tabs button:hover { border-color: #1b1b1b; }
+  .tabs button[aria-selected="true"] { background: #1b1b1b; border-color: #1b1b1b; color: #fff; }
+  .tabs small { margin-left: 4px; font-weight: 500; opacity: .6; }
+  .tabs button:focus-visible { outline: 3px solid #ff5b2e; outline-offset: 2px; }
+  .panel > .lead { margin: 24px 0 0; color: #666; }
+  .panel > h2:first-of-type { margin-top: 28px; }
+  h2 { margin: 56px 0 4px; font-size: 1.4rem; font-weight: 600; }
   h2 + p { margin: 0 0 16px; color: #666; }
   code { font: 13px ui-monospace, monospace; background: #eee; padding: 2px 6px; border-radius: 4px; }
   .logo { font: 700 22px/1 Georgia, serif; letter-spacing: -0.02em; opacity: .7; white-space: nowrap; }
   .info h3 { margin: 0 0 6px; font-size: 1.5rem; } .info p { margin: 0 0 14px; } .price { font-weight: 700; font-size: 1.25rem; }
+  .q { max-width: 760px; margin: auto; }
+  .tw { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 700; line-height: 1.2; margin: 0; }
+  .stat span { opacity: .7; }
   .info a { display: inline-block; padding: 10px 18px; background: #1b1b1b; color: #fff; border-radius: 8px; text-decoration: none; }
 </style>
 </head>
 <body>
 <main>
 <h1>TeenySlider demo</h1>
-<p>All 20 styles. Every one is a single <code>data-teeny-slider</code> attribute.</p>
+<p>All 30 styles in 5 groups. Every one is a single <code>data-teeny-slider</code> attribute.</p>
 
-<h2>1. Slide</h2><p><code>data-teeny-slider="slide"</code> with <code>data-counter</code></p>
+<div class="tabs" role="tablist" aria-label="Style groups">
+  <button type="button" role="tab" id="tab-basics" aria-controls="basics" aria-selected="true">Basics <small>6</small></button>
+  <button type="button" role="tab" id="tab-photo" aria-controls="photo" aria-selected="false" tabindex="-1">Photo <small>8</small></button>
+  <button type="button" role="tab" id="tab-shop" aria-controls="shop" aria-selected="false" tabindex="-1">Shop <small>5</small></button>
+  <button type="button" role="tab" id="tab-text" aria-controls="text" aria-selected="false" tabindex="-1">Text <small>5</small></button>
+  <button type="button" role="tab" id="tab-fun" aria-controls="fun" aria-selected="false" tabindex="-1">3D and fun <small>6</small></button>
+</div>
+
+<section class="panel" id="basics" role="tabpanel" aria-labelledby="tab-basics">
+<p class="lead">The everyday sliders.</p>
+<h2>Slide</h2><p><code>data-teeny-slider="slide"</code> with <code>data-counter</code></p>
 <div data-teeny-slider="slide" data-counter>
   <figure><img src="https://picsum.photos/seed/ts1/1200/675" alt="Photo 1"><figcaption>Morning light over the hills</figcaption></figure>
   <figure><img src="https://picsum.photos/seed/ts2/1200/675" alt="Photo 2"><figcaption>A quiet street</figcaption></figure>
@@ -31,14 +56,14 @@
   <figure><img src="https://picsum.photos/seed/ts4/1200/675" alt="Photo 4"><figcaption>Late afternoon</figcaption></figure>
 </div>
 
-<h2>2. Fade</h2><p><code>data-teeny-slider="fade" data-loop</code></p>
+<h2>Fade</h2><p><code>data-teeny-slider="fade" data-loop</code></p>
 <div data-teeny-slider="fade" data-loop>
   <img src="https://picsum.photos/seed/ts5/1200/675" alt="Photo 5">
   <img src="https://picsum.photos/seed/ts6/1200/675" alt="Photo 6">
   <img src="https://picsum.photos/seed/ts7/1200/675" alt="Photo 7">
 </div>
 
-<h2>3. Carousel</h2><p><code>data-teeny-slider="carousel" data-ratio="4/3"</code>, then with <code>data-peek</code></p>
+<h2>Carousel</h2><p><code>data-teeny-slider="carousel" data-ratio="4/3"</code>, then with <code>data-peek</code></p>
 <div data-teeny-slider="carousel" data-ratio="4/3">
   <img src="https://picsum.photos/seed/ts8/800/600" alt="8"><img src="https://picsum.photos/seed/ts9/800/600" alt="9">
   <img src="https://picsum.photos/seed/ts10/800/600" alt="10"><img src="https://picsum.photos/seed/ts11/800/600" alt="11">
@@ -51,15 +76,13 @@
   <img src="https://picsum.photos/seed/ts17/1200/675" alt="17"><img src="https://picsum.photos/seed/ts18/1200/675" alt="18">
 </div>
 
-<h2>4. Filmstrip</h2><p><code>data-teeny-slider="filmstrip"</code>: mixed widths, drag with the mouse</p>
-<div data-teeny-slider="filmstrip">
-  <img src="https://picsum.photos/seed/ts19/600/400" alt="19"><img src="https://picsum.photos/seed/ts20/400/600" alt="20">
-  <img src="https://picsum.photos/seed/ts21/700/400" alt="21"><img src="https://picsum.photos/seed/ts22/500/500" alt="22">
-  <img src="https://picsum.photos/seed/ts23/600/400" alt="23"><img src="https://picsum.photos/seed/ts24/400/600" alt="24">
-  <img src="https://picsum.photos/seed/ts25/700/400" alt="25">
+<h2>Autoplay</h2><p><code>data-teeny-slider="autoplay"</code>: progress bar, pause button, pauses on hover</p>
+<div data-teeny-slider="autoplay" data-autoplay="3500">
+  <img src="https://picsum.photos/seed/ts40/1200/675" alt="40"><img src="https://picsum.photos/seed/ts41/1200/675" alt="41">
+  <img src="https://picsum.photos/seed/ts42/1200/675" alt="42"><img src="https://picsum.photos/seed/ts43/1200/675" alt="43">
 </div>
 
-<h2>5. Thumbnails</h2><p><code>data-teeny-slider="thumbs"</code></p>
+<h2>Thumbnails</h2><p><code>data-teeny-slider="thumbs"</code></p>
 <div data-teeny-slider="thumbs">
   <img src="https://picsum.photos/seed/ts26/1200/675" alt="26"><img src="https://picsum.photos/seed/ts27/1200/675" alt="27">
   <img src="https://picsum.photos/seed/ts28/1200/675" alt="28"><img src="https://picsum.photos/seed/ts29/1200/675" alt="29">
@@ -67,27 +90,81 @@
   <img src="https://picsum.photos/seed/ts32/1200/675" alt="32"><img src="https://picsum.photos/seed/ts33/1200/675" alt="33">
 </div>
 
-<h2>6. Vertical thumbnails</h2><p><code>data-teeny-slider="thumbs-vertical"</code> (add <code>data-thumbs="right"</code> to swap sides)</p>
+<h2>Vertical thumbnails</h2><p><code>data-teeny-slider="thumbs-vertical"</code> (add <code>data-thumbs="right"</code> to swap sides)</p>
 <div data-teeny-slider="thumbs-vertical">
   <img src="https://picsum.photos/seed/ts34/1200/675" alt="34"><img src="https://picsum.photos/seed/ts35/1200/675" alt="35">
   <img src="https://picsum.photos/seed/ts36/1200/675" alt="36"><img src="https://picsum.photos/seed/ts37/1200/675" alt="37">
   <img src="https://picsum.photos/seed/ts38/1200/675" alt="38"><img src="https://picsum.photos/seed/ts39/1200/675" alt="39">
 </div>
+</section>
 
-<h2>7. Autoplay</h2><p><code>data-teeny-slider="autoplay"</code>: progress bar, pause button, pauses on hover</p>
-<div data-teeny-slider="autoplay" data-autoplay="3500">
-  <img src="https://picsum.photos/seed/ts40/1200/675" alt="40"><img src="https://picsum.photos/seed/ts41/1200/675" alt="41">
-  <img src="https://picsum.photos/seed/ts42/1200/675" alt="42"><img src="https://picsum.photos/seed/ts43/1200/675" alt="43">
+<section class="panel" id="photo" role="tabpanel" aria-labelledby="tab-photo" hidden>
+<p class="lead">Ways to show off pictures.</p>
+<h2>Filmstrip</h2><p><code>data-teeny-slider="filmstrip"</code>: mixed widths, drag with the mouse</p>
+<div data-teeny-slider="filmstrip">
+  <img src="https://picsum.photos/seed/ts19/600/400" alt="19"><img src="https://picsum.photos/seed/ts20/400/600" alt="20">
+  <img src="https://picsum.photos/seed/ts21/700/400" alt="21"><img src="https://picsum.photos/seed/ts22/500/500" alt="22">
+  <img src="https://picsum.photos/seed/ts23/600/400" alt="23"><img src="https://picsum.photos/seed/ts24/400/600" alt="24">
+  <img src="https://picsum.photos/seed/ts25/700/400" alt="25">
 </div>
 
-<h2>8. Zoom</h2><p><code>data-teeny-slider="zoom"</code>: slow push-in and pull-out</p>
+<h2>Zoom</h2><p><code>data-teeny-slider="zoom"</code>: slow push-in and pull-out</p>
 <div data-teeny-slider="zoom">
   <figure><img src="https://picsum.photos/seed/ts44/1200/675" alt="44"><figcaption>Push in</figcaption></figure>
   <figure><img src="https://picsum.photos/seed/ts45/1200/675" alt="45"><figcaption>Pull out</figcaption></figure>
   <figure><img src="https://picsum.photos/seed/ts46/1200/675" alt="46"><figcaption>Push in again</figcaption></figure>
 </div>
 
-<h2>9. Product info</h2><p><code>data-teeny-slider="product" data-ratio="1"</code></p>
+<h2>Gallery</h2><p><code>data-teeny-slider="gallery"</code>: click a photo for a full-screen slider (add <code>data-masonry</code> for a masonry grid)</p>
+<div data-teeny-slider="gallery" data-label="Trip photos">
+  <img src="https://picsum.photos/seed/ts65/1200/900" alt="65"><img src="https://picsum.photos/seed/ts66/1200/900" alt="66">
+  <img src="https://picsum.photos/seed/ts67/1200/900" alt="67"><img src="https://picsum.photos/seed/ts68/1200/900" alt="68">
+  <img src="https://picsum.photos/seed/ts69/1200/900" alt="69"><img src="https://picsum.photos/seed/ts70/1200/900" alt="70">
+  <img src="https://picsum.photos/seed/ts71/1200/900" alt="71"><img src="https://picsum.photos/seed/ts72/1200/900" alt="72">
+</div>
+
+<h2>Before / after</h2><p><code>data-teeny-slider="compare"</code>: two images, drag or use arrow keys</p>
+<div data-teeny-slider="compare" data-label="Colour restore">
+  <img src="https://picsum.photos/seed/ts64/1200/675?grayscale&amp;blur=1" alt="Before">
+  <img src="https://picsum.photos/seed/ts64/1200/675" alt="After">
+</div>
+
+<h2>Polaroid</h2><p><code>data-teeny-slider="polaroid"</code>: prints on a table, flick the top one away</p>
+<div data-teeny-slider="polaroid">
+  <figure><img src="https://picsum.photos/seed/ts89/700/700" alt="Beach day"><figcaption>Beach day</figcaption></figure>
+  <figure><img src="https://picsum.photos/seed/ts90/700/700" alt="Road trip"><figcaption>Road trip</figcaption></figure>
+  <figure><img src="https://picsum.photos/seed/ts91/700/700" alt="Night market"><figcaption>Night market</figcaption></figure>
+  <figure><img src="https://picsum.photos/seed/ts92/700/700" alt="Old town"><figcaption>Old town</figcaption></figure>
+  <figure><img src="https://picsum.photos/seed/ts93/700/700" alt="Sunset"><figcaption>Sunset</figcaption></figure>
+</div>
+
+<h2>Pinboard</h2><p><code>data-teeny-slider="pinboard"</code>: prints pinned to cork, click one to lift it</p>
+<div data-teeny-slider="pinboard">
+  <figure><img src="https://picsum.photos/seed/ts101/600/600" alt="Market"><figcaption>Market</figcaption></figure>
+  <figure><img src="https://picsum.photos/seed/ts102/600/600" alt="Harbour"><figcaption>Harbour</figcaption></figure>
+  <figure><img src="https://picsum.photos/seed/ts103/600/600" alt="Rooftops"><figcaption>Rooftops</figcaption></figure>
+  <figure><img src="https://picsum.photos/seed/ts104/600/600" alt="Tea farm"><figcaption>Tea farm</figcaption></figure>
+  <figure><img src="https://picsum.photos/seed/ts105/600/600" alt="Night bus"><figcaption>Night bus</figcaption></figure>
+  <figure><img src="https://picsum.photos/seed/ts106/600/600" alt="Waterfall"><figcaption>Waterfall</figcaption></figure>
+</div>
+
+<h2>Contact sheet</h2><p><code>data-teeny-slider="contact-sheet"</code>: numbered frames, the chosen one circled in red</p>
+<div data-teeny-slider="contact-sheet">
+  <img src="https://picsum.photos/seed/ts107/1200/675" alt="107"><img src="https://picsum.photos/seed/ts108/1200/675" alt="108">
+  <img src="https://picsum.photos/seed/ts109/1200/675" alt="109"><img src="https://picsum.photos/seed/ts110/1200/675" alt="110">
+  <img src="https://picsum.photos/seed/ts111/1200/675" alt="111"><img src="https://picsum.photos/seed/ts112/1200/675" alt="112">
+</div>
+
+<h2>Stories</h2><p><code>data-teeny-slider="stories"</code>: tap the right side for next, the left side for back, hold to pause</p>
+<div data-teeny-slider="stories">
+  <img src="https://picsum.photos/seed/ts76/540/960" alt="Story 1"><img src="https://picsum.photos/seed/ts77/540/960" alt="Story 2">
+  <img src="https://picsum.photos/seed/ts78/540/960" alt="Story 3"><img src="https://picsum.photos/seed/ts79/540/960" alt="Story 4">
+</div>
+</section>
+
+<section class="panel" id="shop" role="tabpanel" aria-labelledby="tab-shop" hidden>
+<p class="lead">Products, features and screenshots.</p>
+<h2>Product info</h2><p><code>data-teeny-slider="product" data-ratio="1"</code></p>
 <div data-teeny-slider="product" data-ratio="1">
   <div><img src="https://picsum.photos/seed/ts47/800/800" alt="Ceramic mug">
     <div class="info"><h3>Ceramic mug</h3><p>Hand thrown, 350 ml, dishwasher safe.</p><p class="price">RM 49</p><a href="#">Add to cart</a></div></div>
@@ -97,67 +174,102 @@
     <div class="info"><h3>Desk lamp</h3><p>Warm light, brass finish.</p><p class="price">RM 159</p><a href="#">Add to cart</a></div></div>
 </div>
 
-<h2>10. Feature</h2><p><code>data-teeny-slider="feature"</code>: tabs come from <code>data-title</code> and <code>data-text</code></p>
+<h2>Product overlay</h2><p><code>data-teeny-slider="product-overlay"</code>: the details float on a frosted card over the photo</p>
+<div data-teeny-slider="product-overlay">
+  <div><img src="https://picsum.photos/seed/ts94/1200/900" alt="Rattan chair">
+    <div class="info"><h3>Rattan chair</h3><p>Hand woven in Johor.</p><p class="price">RM 420</p><a href="#">Add to cart</a></div></div>
+  <div><img src="https://picsum.photos/seed/ts95/1200/900" alt="Clay vase">
+    <div class="info"><h3>Clay vase</h3><p>Matte glaze, 30 cm tall.</p><p class="price">RM 75</p><a href="#">Add to cart</a></div></div>
+  <div><img src="https://picsum.photos/seed/ts96/1200/900" alt="Wool throw">
+    <div class="info"><h3>Wool throw</h3><p>Soft and warm, 130 by 170 cm.</p><p class="price">RM 199</p><a href="#">Add to cart</a></div></div>
+</div>
+
+<h2>Product swatch</h2><p><code>data-teeny-slider="product-swatch"</code>: colour buttons from <code>data-color</code> and <code>data-title</code></p>
+<div data-teeny-slider="product-swatch" style="max-width:460px;margin:auto">
+  <img data-color="#2f3a4a" data-title="Navy" src="https://picsum.photos/seed/ts97/800/800" alt="Sneaker in navy">
+  <img data-color="#b8442f" data-title="Rust" src="https://picsum.photos/seed/ts98/800/800" alt="Sneaker in rust">
+  <img data-color="#7a9a7e" data-title="Sage" src="https://picsum.photos/seed/ts99/800/800" alt="Sneaker in sage">
+  <img data-color="#ece6da" data-title="Chalk" src="https://picsum.photos/seed/ts100/800/800" alt="Sneaker in chalk">
+</div>
+
+<h2>Feature</h2><p><code>data-teeny-slider="feature"</code>: tabs come from <code>data-title</code> and <code>data-text</code></p>
 <div data-teeny-slider="feature">
   <img data-title="Fast to load" data-text="Under 8 KB, no dependencies." src="https://picsum.photos/seed/ts50/1200/675" alt="50">
   <img data-title="Easy to theme" data-text="Change a few CSS variables." src="https://picsum.photos/seed/ts51/1200/675" alt="51">
   <img data-title="Accessible" data-text="Keyboard, screen readers, reduced motion." src="https://picsum.photos/seed/ts52/1200/675" alt="52">
 </div>
 
-<h2>11. Coverflow</h2><p><code>data-teeny-slider="coverflow" data-ratio="3/4"</code>: click a side cover</p>
+<h2>Device</h2><p><code>data-teeny-slider="device"</code> with <code>data-url</code>, then <code>data-device="phone"</code> and <code>data-device="laptop"</code></p>
+<div data-teeny-slider="device" data-url="teenycms.github.io">
+  <img src="https://picsum.photos/seed/ts113/1200/750" alt="113"><img src="https://picsum.photos/seed/ts114/1200/750" alt="114"><img src="https://picsum.photos/seed/ts115/1200/750" alt="115">
+</div>
+<br>
+<div data-teeny-slider="device" data-device="phone">
+  <img src="https://picsum.photos/seed/ts116/540/1140" alt="116"><img src="https://picsum.photos/seed/ts117/540/1140" alt="117"><img src="https://picsum.photos/seed/ts118/540/1140" alt="118">
+</div>
+<br>
+<div data-teeny-slider="device" data-device="laptop">
+  <img src="https://picsum.photos/seed/ts119/1200/750" alt="119"><img src="https://picsum.photos/seed/ts120/1200/750" alt="120"><img src="https://picsum.photos/seed/ts121/1200/750" alt="121">
+</div>
+</section>
+
+<section class="panel" id="text" role="tabpanel" aria-labelledby="tab-text" hidden>
+<p class="lead">Words and numbers that move.</p>
+<h2>Quote</h2><p><code>data-teeny-slider="quote"</code>: testimonials</p>
+<div data-teeny-slider="quote" data-label="What readers say" class="q">
+  <blockquote><p>Set up my bakery site in an afternoon. The sliders just work.</p><footer><img src="https://picsum.photos/seed/tsa1/120/120" alt=""><cite>Aisyah Rahman</cite><span>Kek Mama</span></footer></blockquote>
+  <blockquote><p>Under ten kilobytes and it still feels smoother than the big libraries.</p><footer><img src="https://picsum.photos/seed/tsa2/120/120" alt=""><cite>Daniel Tan</cite><span>Web developer</span></footer></blockquote>
+  <blockquote><p>Our photo gallery finally loads fast on phones.</p><footer><img src="https://picsum.photos/seed/tsa3/120/120" alt=""><cite>Priya Nair</cite><span>Travel blogger</span></footer></blockquote>
+</div>
+
+<h2>Typewriter</h2><p><code>data-teeny-slider="typewriter" data-loop</code>: types each word, add <code>data-loop</code> to repeat</p>
+<p class="tw">We build <span data-teeny-slider="typewriter" data-loop><span>websites.</span><span>online shops.</span><span>blogs.</span><span>portfolios.</span></span></p>
+
+<h2>Stats</h2><p><code>data-teeny-slider="stats"</code>: numbers count up when they come into view</p>
+<div data-teeny-slider="stats" data-label="Teeny in numbers">
+  <div class="stat"><strong>12,500+</strong><span>Sites built</span></div>
+  <div class="stat"><strong>9.2 KB</strong><span>Core size</span></div>
+  <div class="stat"><strong>30</strong><span>Slider styles</span></div>
+  <div class="stat"><strong>99.9%</strong><span>Uptime</span></div>
+</div>
+
+<h2>Ticker</h2><p><code>data-teeny-slider="ticker"</code>: endless logo strip (<code>data-speed</code>, <code>data-reverse</code>)</p>
+<div data-teeny-slider="ticker" data-label="Our clients">
+  <span class="logo">Northwind</span><span class="logo">Kopi&amp;Co</span><span class="logo">Lumen</span>
+  <span class="logo">Batik Lab</span><span class="logo">Orbit</span><span class="logo">Seri Studio</span>
+</div>
+
+<h2>Split-flap</h2><p><code>data-teeny-slider="flap"</code>: a departure board spells each title (<code>data-title</code>, caption or alt)</p>
+<div data-teeny-slider="flap" data-autoplay="4500">
+  <img data-title="Kuala Lumpur" src="https://picsum.photos/seed/ts73/1200/675" alt="Kuala Lumpur">
+  <img data-title="Penang" src="https://picsum.photos/seed/ts74/1200/675" alt="Penang">
+  <img data-title="Kota Kinabalu" src="https://picsum.photos/seed/ts75/1200/675" alt="Kota Kinabalu">
+</div>
+</section>
+
+<section class="panel" id="fun" role="tabpanel" aria-labelledby="tab-fun" hidden>
+<p class="lead">Show-offs with depth and play.</p>
+<h2>Coverflow</h2><p><code>data-teeny-slider="coverflow" data-ratio="3/4"</code>: click a side cover</p>
 <div data-teeny-slider="coverflow" data-ratio="3/4" style="max-width:720px;margin:auto">
   <img src="https://picsum.photos/seed/ts53/600/800" alt="53"><img src="https://picsum.photos/seed/ts54/600/800" alt="54">
   <img src="https://picsum.photos/seed/ts55/600/800" alt="55"><img src="https://picsum.photos/seed/ts56/600/800" alt="56">
   <img src="https://picsum.photos/seed/ts57/600/800" alt="57"><img src="https://picsum.photos/seed/ts58/600/800" alt="58">
 </div>
 
-<h2>12. Card stack</h2><p><code>data-teeny-slider="stack"</code>: drag the top card away</p>
+<h2>Card stack</h2><p><code>data-teeny-slider="stack"</code>: drag the top card away</p>
 <div data-teeny-slider="stack" data-ratio="4/3">
   <img src="https://picsum.photos/seed/ts59/800/600" alt="59"><img src="https://picsum.photos/seed/ts60/800/600" alt="60">
   <img src="https://picsum.photos/seed/ts61/800/600" alt="61"><img src="https://picsum.photos/seed/ts62/800/600" alt="62">
   <img src="https://picsum.photos/seed/ts63/800/600" alt="63">
 </div>
 
-<h2>13. Before / after</h2><p><code>data-teeny-slider="compare"</code>: two images, drag or use arrow keys</p>
-<div data-teeny-slider="compare" data-label="Colour restore">
-  <img src="https://picsum.photos/seed/ts64/1200/675?grayscale&amp;blur=1" alt="Before">
-  <img src="https://picsum.photos/seed/ts64/1200/675" alt="After">
-</div>
-
-<h2>14. Ticker</h2><p><code>data-teeny-slider="ticker"</code>: endless logo strip (<code>data-speed</code>, <code>data-reverse</code>)</p>
-<div data-teeny-slider="ticker" data-label="Our clients">
-  <span class="logo">Northwind</span><span class="logo">Kopi&amp;Co</span><span class="logo">Lumen</span>
-  <span class="logo">Batik Lab</span><span class="logo">Orbit</span><span class="logo">Seri Studio</span>
-</div>
-
-<h2>15. Gallery</h2><p><code>data-teeny-slider="gallery"</code>: click a photo for a full-screen slider (add <code>data-masonry</code> for a masonry grid)</p>
-<div data-teeny-slider="gallery" data-label="Trip photos">
-  <img src="https://picsum.photos/seed/ts65/1200/900" alt="65"><img src="https://picsum.photos/seed/ts66/1200/900" alt="66">
-  <img src="https://picsum.photos/seed/ts67/1200/900" alt="67"><img src="https://picsum.photos/seed/ts68/1200/900" alt="68">
-  <img src="https://picsum.photos/seed/ts69/1200/900" alt="69"><img src="https://picsum.photos/seed/ts70/1200/900" alt="70">
-  <img src="https://picsum.photos/seed/ts71/1200/900" alt="71"><img src="https://picsum.photos/seed/ts72/1200/900" alt="72">
-</div>
-
-<h2>16. Split-flap</h2><p><code>data-teeny-slider="flap"</code>: a departure board spells each title (<code>data-title</code>, caption or alt)</p>
-<div data-teeny-slider="flap" data-autoplay="4500">
-  <img data-title="Kuala Lumpur" src="https://picsum.photos/seed/ts73/1200/675" alt="Kuala Lumpur">
-  <img data-title="Penang" src="https://picsum.photos/seed/ts74/1200/675" alt="Penang">
-  <img data-title="Kota Kinabalu" src="https://picsum.photos/seed/ts75/1200/675" alt="Kota Kinabalu">
-</div>
-
-<h2>17. Stories</h2><p><code>data-teeny-slider="stories"</code>: tap the right side for next, the left side for back, hold to pause</p>
-<div data-teeny-slider="stories">
-  <img src="https://picsum.photos/seed/ts76/540/960" alt="Story 1"><img src="https://picsum.photos/seed/ts77/540/960" alt="Story 2">
-  <img src="https://picsum.photos/seed/ts78/540/960" alt="Story 3"><img src="https://picsum.photos/seed/ts79/540/960" alt="Story 4">
-</div>
-
-<h2>18. Cube</h2><p><code>data-teeny-slider="cube"</code></p>
+<h2>Cube</h2><p><code>data-teeny-slider="cube"</code></p>
 <div data-teeny-slider="cube">
   <img src="https://picsum.photos/seed/ts80/1200/675" alt="80"><img src="https://picsum.photos/seed/ts81/1200/675" alt="81">
   <img src="https://picsum.photos/seed/ts82/1200/675" alt="82"><img src="https://picsum.photos/seed/ts83/1200/675" alt="83">
 </div>
 
-<h2>19. Accordion</h2><p><code>data-teeny-slider="accordion"</code>: hover, click or tap a panel</p>
+<h2>Accordion</h2><p><code>data-teeny-slider="accordion"</code>: hover, click or tap a panel</p>
 <div data-teeny-slider="accordion">
   <figure><img src="https://picsum.photos/seed/ts84/900/700" alt="Studio"><figcaption>Studio</figcaption></figure>
   <figure><img src="https://picsum.photos/seed/ts85/900/700" alt="Garden"><figcaption>Garden</figcaption></figure>
@@ -166,14 +278,46 @@
   <figure><img src="https://picsum.photos/seed/ts88/900/700" alt="Terrace"><figcaption>Terrace</figcaption></figure>
 </div>
 
-<h2>20. Polaroid</h2><p><code>data-teeny-slider="polaroid"</code>: prints on a table, flick the top one away</p>
-<div data-teeny-slider="polaroid">
-  <figure><img src="https://picsum.photos/seed/ts89/700/700" alt="Beach day"><figcaption>Beach day</figcaption></figure>
-  <figure><img src="https://picsum.photos/seed/ts90/700/700" alt="Road trip"><figcaption>Road trip</figcaption></figure>
-  <figure><img src="https://picsum.photos/seed/ts91/700/700" alt="Night market"><figcaption>Night market</figcaption></figure>
-  <figure><img src="https://picsum.photos/seed/ts92/700/700" alt="Old town"><figcaption>Old town</figcaption></figure>
-  <figure><img src="https://picsum.photos/seed/ts93/700/700" alt="Sunset"><figcaption>Sunset</figcaption></figure>
+<h2>Page flip</h2><p><code>data-teeny-slider="page-flip"</code>: pages turn like a book</p>
+<div data-teeny-slider="page-flip" data-ratio="4/3" style="max-width:640px;margin:auto">
+  <img src="https://picsum.photos/seed/ts122/800/600" alt="122"><img src="https://picsum.photos/seed/ts123/800/600" alt="123">
+  <img src="https://picsum.photos/seed/ts124/800/600" alt="124"><img src="https://picsum.photos/seed/ts125/800/600" alt="125">
 </div>
+
+<h2>Slot machine</h2><p><code>data-teeny-slider="slot-machine"</code>: the reel rolls, press Spin for a random slide</p>
+<div data-teeny-slider="slot-machine" style="max-width:640px;margin:auto">
+  <img src="https://picsum.photos/seed/ts126/1200/675" alt="126"><img src="https://picsum.photos/seed/ts127/1200/675" alt="127">
+  <img src="https://picsum.photos/seed/ts128/1200/675" alt="128"><img src="https://picsum.photos/seed/ts129/1200/675" alt="129">
+  <img src="https://picsum.photos/seed/ts130/1200/675" alt="130"><img src="https://picsum.photos/seed/ts131/1200/675" alt="131">
+</div>
+</section>
 </main>
+<script>
+// Tabs: one group at a time. Arrow keys move between tabs, and #photo style links open a group.
+(() => {
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const show = (tab, focus) => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+    history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
+  };
+  tabs.forEach((t, i) => {
+    t.onclick = () => show(t);
+    t.onkeydown = e => {
+      const k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (k == null) return;
+      e.preventDefault();
+      show(tabs[(k + tabs.length) % tabs.length], 1);
+    };
+  });
+  const start = tabs.find(t => '#' + t.getAttribute('aria-controls') === location.hash);
+  if (start) show(start);
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,1 @@
+add('thumbs', { nav: 'thumb' });

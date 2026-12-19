@@ -1,0 +1,6 @@
+/* Cube: slides are the faces of a turning box */
+:where(.ts--cube .ts__track) { perspective: 1600px; }
+:where(.ts--cube .ts__slide) {
+  transform-origin: 50% 50% -50cqi; transform: rotateY(calc(var(--o) * 90deg));
+  backface-visibility: hidden; opacity: calc(2 - var(--a)); transition-duration: calc(var(--ts-speed) * 1.4);
+}
