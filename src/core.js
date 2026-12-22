@@ -1,5 +1,5 @@
 /*!
- * TeenySlider v1.1.0 | Zero-dependency sliders, carousels and galleries
+ * TeenySlider v1.1.1 | Zero-dependency sliders, carousels and galleries
  * https://teenycms.github.io/teenyslider/ | License: Apache-2.0
  */
 // Core: both engines, arrows, dots, thumbnails, counter and autoplay.
@@ -19,6 +19,7 @@ const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 
 //   role    aria-roledescription instead of "carousel"
 //   nav, dots, arrows, loop, autoplay, progress, perView: defaults for the data-* options
 // Hooks, each called with the slider:
+//   pre(s)           before the children become slides (to take one out, for example)
 //   make(s)          builds the style instead of the shared build()
 //   init(s)          after the shared build, before the first layout
 //   set(s, i, old)   after every change of position (and after layout)
@@ -60,6 +61,7 @@ class Slider {
     if (o.autoplay === true) o.autoplay = 5000;
     this.root = root;
     this.index = 0;
+    p.pre?.(this);
     // A bare <img> slide gets a wrapper, so every slide is a box (data-* moves with it).
     this.slides = [...root.children].map(c => {
       if (c.tagName !== 'IMG') return c;
@@ -69,6 +71,7 @@ class Slider {
       w.append(c);
       return w;
     });
+    if (!this.slides.length) return; // nothing to show yet; init() can try again later
     root.teenySlider = this;
     root.classList.add('ts', 'ts--' + type);
     ['fx', 'hide', 'pile'].forEach(f => p[f] && root.classList.add('ts--' + f));

@@ -1,0 +1,17 @@
+/* News: one line of headlines that rolls upwards. data-tag="News" adds a label in front */
+:where(.ts--news) { display: flex; align-items: stretch; border-radius: var(--ts-radius); overflow: hidden; background: var(--ts-surface); }
+:where(.ts--news[data-tag])::before {
+  content: attr(data-tag); display: grid; place-items: center; padding: 0 16px; background: var(--ts-accent); color: #111; font-weight: 700; font-size: 0.9em;
+}
+:where(.ts--news .ts__view) { flex: 1; min-width: 0; padding-inline-end: 112px; overflow: hidden; }
+:where(.ts--news .ts__slide) { align-self: center; padding: 14px 16px; border-radius: 0; transform: translateY(calc(var(--o) * 100%)); }
+:where(.ts--news .ts__arrow) { width: 28px; height: 28px; background: none; color: inherit; box-shadow: none; }
+:where(.ts--news .ts__arrow--prev) { inset-inline: auto 74px; }
+:where(.ts--news .ts__arrow--next) { inset-inline: auto 42px; }
+:where(.ts--news .ts__arrow svg) { width: 16px; height: 16px; rotate: 90deg; }
+:where(.ts--news .ts__arrow--next svg) { rotate: -90deg; }
+:where(.ts--news .ts__pause) { top: 50%; bottom: auto; inset-inline: auto 8px; width: 28px; height: 28px; translate: 0 -50%; background: none; color: inherit; }
+:where(.ts--news .ts__pause)::before { inset: 9px 10px; }
+@container (max-width: 480px) {
+  :where(.ts--news .ts__slide) { padding-inline: 12px; font-size: 0.95em; }
+}

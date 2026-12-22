@@ -1,0 +1,14 @@
+/* Product thumbs: side thumbnails, photo and a details column */
+:where(.ts--product-thumbs) { --ts-ratio: 1; display: flex; flex-wrap: wrap; gap: 20px clamp(20px, 4%, 44px); align-items: center; }
+:where(.ts--product-thumbs .ts__view) { flex: 3 1 300px; min-width: 0; }
+:where(.ts--product-thumbs > [data-info]) { flex: 2 1 220px; }
+:where(.ts--product-thumbs .ts__view:has(.ts__nav)) { padding-inline-start: 84px; }
+:where(.ts--product-thumbs .ts__nav) { position: absolute; inset-block: 0; inset-inline-start: 0; flex-direction: column; box-sizing: border-box; width: 74px; margin: 0; }
+:where(.ts--product-thumbs .ts__thumb) { width: 100%; aspect-ratio: 1; }
+:where(.ts--product-thumbs .ts__arrow--prev) { inset-inline-start: 96px; }
+@container (max-width: 480px) {
+  :where(.ts--product-thumbs .ts__view:has(.ts__nav)) { padding: 0; }
+  :where(.ts--product-thumbs .ts__nav) { position: relative; flex-direction: row; width: auto; margin-top: 10px; }
+  :where(.ts--product-thumbs .ts__thumb) { width: 64px; }
+  :where(.ts--product-thumbs .ts__arrow--prev) { inset-inline-start: 12px; }
+}

@@ -1,0 +1,14 @@
+/* Headline: words that roll up into a sentence */
+:where(.ts--headline) { container-type: normal; }
+:where(.ts__roll) {
+  display: inline-grid; max-width: 100%; overflow: clip; overflow-clip-margin: 0.1em; vertical-align: bottom;
+  transition: width var(--ts-speed) var(--ts-ease);
+}
+:where(.ts__roll .ts__slide) {
+  grid-area: 1 / 1; justify-self: start; white-space: nowrap; overflow: visible; color: var(--ts-accent);
+  transform: translateY(100%); opacity: 0;
+}
+:where(.ts__roll .ts__slide:is(.is-active, .is-past)) { transition: transform var(--ts-speed) var(--ts-ease), opacity var(--ts-speed) var(--ts-ease); }
+:where(.ts__roll .ts__slide.is-active) { transform: none; opacity: 1; }
+:where(.ts__roll .ts__slide.is-past) { transform: translateY(-100%); }
+:where(.ts--headline .ts__pause) { position: relative; inset: auto; display: inline-block; vertical-align: middle; margin-inline-start: 0.4em; }

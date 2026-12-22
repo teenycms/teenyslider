@@ -1,0 +1,10 @@
+/* Hand of cards: a fan you pick from; the chosen card stands up */
+:where(.ts--card-hand) { --ts-ratio: 5 / 7; --ts-radius: 12px; }
+:where(.ts--card-hand .ts__view) { overflow: clip; padding: 44px 0 26px; }
+:where(.ts--card-hand .ts__slide) {
+  box-sizing: border-box; width: clamp(130px, 34cqi, 260px); justify-self: center; border: 7px solid #fff; background: #fff; color: #222; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28); transform-origin: 50% 150%; opacity: calc(5 - var(--a)); transform: rotate(calc(var(--o) * 11deg));
+}
+:where(.ts--card-hand .ts__slide > img) { border-radius: 6px; }
+:where(.ts--card-hand .ts__slide:not(.is-active):hover) { transform: rotate(calc(var(--o) * 11deg)) translateY(-10px); }
+:where(.ts--card-hand .ts__slide.is-active) { transform: translateY(-24px); cursor: auto; }

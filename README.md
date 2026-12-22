@@ -1,11 +1,11 @@
 # TeenySlider
 
-**30 sliders, carousels and galleries from one HTML attribute. Zero dependencies. The 20 core styles are under 10 KB gzipped.**
+**42 sliders, carousels and galleries from one HTML attribute. Zero dependencies. The 20 core styles are under 10 KB gzipped.**
 
 Built for [Teeny CMS](https://github.com/teenycms/teeny), static sites and blogs, as a companion to [TeenyKit](https://github.com/teenycms/teenykit).
 
 - **Website and playground:** [teenycms.github.io/teenyslider](https://teenycms.github.io/teenyslider/). Pick a style, flip the options and copy the HTML.
-- **Demo page:** [teenycms.github.io/teenyslider/demo](https://teenycms.github.io/teenyslider/demo/). All 30 styles on one page.
+- **Demo page:** [teenycms.github.io/teenyslider/demo](https://teenycms.github.io/teenyslider/demo/). All 42 styles, sorted into tabs.
 
 ---
 
@@ -16,7 +16,7 @@ Built for [Teeny CMS](https://github.com/teenycms/teeny), static sites and blogs
 - **Accessible.** Keyboard arrows, labelled controls, a pause button for autoplay, `inert` hidden slides, and `prefers-reduced-motion` is respected.
 - **Container aware.** Breakpoints follow the slider's own width, not the window.
 - **Easy to theme.** Every selector sits in `:where()`, so your theme overrides anything without `!important`.
-- **Tiny.** Core (the 20 styles from v1.0) is 9.2 KB gzipped, JS and CSS together. All 30 styles are 12.4 KB.
+- **Tiny.** Core (the 20 styles from v1.0) is 9.3 KB gzipped, JS and CSS together. All 42 styles are 16.9 KB.
 
 ## Quick start
 
@@ -34,11 +34,32 @@ Built for [Teeny CMS](https://github.com/teenycms/teeny), static sites and blogs
 </div>
 ```
 
-Or download `dist/teenyslider.min.css` and `dist/teenyslider.min.js` and host them yourself. Only need the 20 core styles? Use `teenyslider.core.min.css` and `teenyslider.core.min.js` instead. Each child of the element becomes a slide: an image, a figure, a link or any block of HTML.
+Or download `dist/teenyslider.min.css` and `dist/teenyslider.min.js` and host them yourself. To load less, see [Core and packs](#core-and-packs). Each child of the element becomes a slide: an image, a figure, a link or any block of HTML.
 
-See all 30 styles on the [demo page](https://teenycms.github.io/teenyslider/demo/), or open `demo/index.html` from a download.
+See all 42 styles on the [demo page](https://teenycms.github.io/teenyslider/demo/), or open `demo/index.html` from a download.
 
-## The 30 styles
+## Core and packs
+
+`teenyslider.min.*` has every style. If you only use a few, load Core and add the packs you need after it, in this order:
+
+```html
+<link rel="stylesheet" href="teenyslider.core.min.css">
+<link rel="stylesheet" href="teenyslider.shop.min.css">
+<script defer src="teenyslider.core.min.js"></script>
+<script defer src="teenyslider.shop.min.js"></script>
+```
+
+| File | Styles | JS + CSS, gzipped |
+| --- | --- | --- |
+| `teenyslider.core` | The 20 styles from v1.0, and the engine every pack needs | 9.3 KB |
+| `teenyslider.shop` | `product-overlay`, `product-swatch`, `product-card`, `product-hotspot`, `product-thumbs`, `device` | 2.8 KB |
+| `teenyslider.text` | `quote`, `typewriter`, `stats`, `headline`, `news`, `timeline` | 3.2 KB |
+| `teenyslider.photo` | `pinboard`, `contact-sheet`, `postcard`, `projector`, `magnifier` | 3.3 KB |
+| `teenyslider.fun` | `page-flip`, `slot-machine`, `retro-tv`, `scratch-card`, `card-hand` | 3.2 KB |
+
+Don't load a pack next to the full `teenyslider.min.*`: it already has them all.
+
+## The 42 styles
 
 | # | `data-teeny-slider` | What it is |
 | --- | --- | --- |
@@ -72,8 +93,18 @@ See all 30 styles on the [demo page](https://teenycms.github.io/teenyslider/demo
 | 28 | `device` | Inside a browser window, a phone or a laptop (`data-device`) |
 | 29 | `page-flip` | Pages turn over like a book |
 | 30 | `slot-machine` | A reel that rolls down, with a Spin button for a random slide |
-
-Styles 1 to 20 are **Core** and ship in both bundles. Styles 21 to 30 are in the full bundle.
+| 31 | `product-card` | A row of shop cards, with an optional corner badge |
+| 32 | `product-hotspot` | Pins on the photo open a short note |
+| 33 | `product-thumbs` | Side thumbnails, the photo and a details column |
+| 34 | `headline` | Whole words roll into a sentence (`data-loop` repeats them) |
+| 35 | `news` | One line of headlines that rolls upwards |
+| 36 | `timeline` | Dates on a line, each with its own slide |
+| 37 | `postcard` | Photo on the front, a message on the back |
+| 38 | `projector` | Photos on a dark wall, with mounted slides below |
+| 39 | `magnifier` | A round lens over the photo |
+| 40 | `retro-tv` | A wooden TV with static between channels |
+| 41 | `scratch-card` | Rub the silver off to see each slide |
+| 42 | `card-hand` | A fan of cards to pick from |
 
 ### Product slides
 
@@ -109,6 +140,54 @@ Tab text comes from `data-title` and `data-text` (or the first heading in the sl
   <img data-color="#b8442f" data-title="Rust" src="rust.jpg" alt="Sneaker in rust">
 </div>
 ```
+
+### Product hotspot
+
+`data-pin="left top"` places an element on the photo, in percent. `data-title` names the pin for screen readers.
+
+```html
+<div data-teeny-slider="product-hotspot">
+  <div>
+    <img src="room.jpg" alt="Living room">
+    <p data-pin="28 35" data-title="Lamp">Reading lamp, RM 159</p>
+  </div>
+</div>
+```
+
+### Product thumbs
+
+One child with `data-info` becomes the details column. The rest are photos.
+
+```html
+<div data-teeny-slider="product-thumbs">
+  <img src="front.jpg" alt="Backpack, front">
+  <img src="side.jpg" alt="Backpack, side">
+  <div data-info><h3>Canvas backpack</h3><p>RM 239</p></div>
+</div>
+```
+
+### Timeline
+
+```html
+<div data-teeny-slider="timeline">
+  <div data-title="2014"><h3>A stall at the night market</h3></div>
+  <div data-title="2017"><h3>The first shop</h3></div>
+</div>
+```
+
+### Postcard
+
+Each slide holds the photo, then the message for the back.
+
+```html
+<div data-teeny-slider="postcard">
+  <div><img src="beach.jpg" alt="Beach at sunset"><div><p>Wish you were here!</p></div></div>
+</div>
+```
+
+### Magnifier
+
+A mouse shows the lens on hover. The Magnify button keeps it on for touch and the keyboard: drag the lens or use the arrow keys, and press Escape to put it away.
 
 ### Quote
 
@@ -170,6 +249,11 @@ The board spells `data-title`, or else the slide's caption, heading or image alt
 | `data-thumb` | On a slide: a smaller image to use as its thumbnail. |
 | `data-device` | `device` frame: `"phone"` or `"laptop"`. |
 | `data-url` | Address bar text for the `device` browser frame. |
+| `data-badge` | On a `product-card` slide: a corner label such as "Sale". |
+| `data-tag` | The label in front of `news`. |
+| `data-cover` | The words on the `scratch-card` silver. |
+| `data-zoom` | `magnifier` strength (default 2.5). |
+| `data-large` | On a `magnifier` slide: a bigger photo for the lens. |
 | `data-color` | On a `product-swatch` slide: the colour of its button. |
 
 Autoplay pauses on hover, on keyboard focus, when the slider is off screen, and when the pause button is pressed. With reduced motion turned on, autoplay and drifting effects are off.
@@ -233,7 +317,7 @@ Current Chrome, Edge, Firefox and Safari. It uses CSS scroll snap, container que
 sh build.sh
 ```
 
-The style modules are not standalone scripts: they share the core's scope, so always use a built bundle.
+The style modules are not standalone scripts: they share the core's scope, so always use a built bundle. The style lists at the top of `build.sh` decide which pack each one goes in.
 
 ## License
 

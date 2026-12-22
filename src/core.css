@@ -1,5 +1,5 @@
 /*!
- * TeenySlider v1.1.0 | Zero-dependency sliders, carousels and galleries
+ * TeenySlider v1.1.1 | Zero-dependency sliders, carousels and galleries
  * Every selector sits in :where(), so any theme rule overrides it without !important.
  * License: Apache-2.0
  */
@@ -135,5 +135,5 @@
 /* ---------- Reduced motion: no autoplay (handled in JS), no drifting, instant changes ---------- */
 @media (prefers-reduced-motion: reduce) {
   :where(.ts) { --ts-speed: 0s; }
-  :where(.ts *, .ts-dialog) { animation: none !important; }
+  :where(.ts *, .ts-dialog), :where(.ts *)::before, :where(.ts *)::after { animation: none !important; transition: none !important; }
 }

@@ -1,26 +1,49 @@
 #!/bin/sh
 # Build dist/ from src/ (needs Node). Usage: sh build.sh
-#   teenyslider.min.js/css       every style
-#   teenyslider.core.min.js/css  Core: the 20 styles from v1.0
+#   teenyslider.min.js/css          every style
+#   teenyslider.core.min.js/css     Core: the engine and the 20 styles from v1.0
+#   teenyslider.<pack>.min.js/css   add-on packs, loaded after Core
 # A bundle is core + the chosen style modules + boot, minified inside one closure.
+# A pack is only its style modules, handed to teenyslider.use().
 set -e
 cd "$(dirname "$0")"
+VERSION=$(sed -n 's/.*TeenySlider v\([0-9.]*\).*/\1/p' src/core.js | head -1)
 CORE="slide fade carousel filmstrip thumbs thumbs-vertical autoplay zoom product feature coverflow stack compare ticker gallery flap stories cube accordion polaroid"
-ALL=$(ls src/styles/*.js | sed 's|.*/||; s|\.js$||')
-tmp=$(mktemp -d)
+SHOP="product-overlay product-swatch product-card product-hotspot product-thumbs device"
+TEXT="quote typewriter stats headline news timeline"
+PHOTO="pinboard contact-sheet postcard projector magnifier"
+FUN="page-flip slot-machine retro-tv scratch-card card-hand"
+ALL="$CORE $SHOP $TEXT $PHOTO $FUN"
 
+# Every module must be in exactly one list.
+listed=$(printf '%s\n' $ALL | sort)
+found=$(ls src/styles/*.js | sed 's|.*/||; s|\.js$||' | sort)
+[ "$listed" = "$found" ] || { echo "Style lists in build.sh do not match src/styles/" >&2; exit 1; }
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+js() { for s in "$@"; do cat "src/styles/$s.js"; done; }
+css() { for s in "$@"; do [ ! -f "src/styles/$s.css" ] || cat "src/styles/$s.css"; done; }
 bundle() { # bundle <name> <styles...>
   name=$1; shift
-  { cat src/core.js; for s in "$@"; do cat "src/styles/$s.js"; done; cat src/boot.js; } > "$tmp/$name.js"
-  { cat src/core.css; for s in "$@"; do [ -f "src/styles/$s.css" ] && cat "src/styles/$s.css"; done; true; } > "$tmp/$name.css"
-  npx -y esbuild@0.28 "$tmp/$name.js" --minify --format=iife --target=es2020 --legal-comments=inline --log-level=warning --outfile="dist/$name.min.js"
-  npx -y esbuild@0.28 "$tmp/$name.css" --minify --legal-comments=inline --log-level=warning --outfile="dist/$name.min.css"
+  { cat src/core.js; js "$@"; cat src/boot.js; } > "$tmp/$name.js"
+  { cat src/core.css; css "$@"; } > "$tmp/$name.css"
+}
+pack() { # pack <name> <styles...>
+  name=teenyslider.$1; head="/*! TeenySlider $1 pack v$VERSION | Load after teenyslider.core | License: Apache-2.0 */"; shift
+  { echo "$head"; echo 'teenyslider.use(({ add, el, button, reduce }) => {'; js "$@"; echo '});'; } > "$tmp/$name.js"
+  { echo "$head"; css "$@"; } > "$tmp/$name.css"
 }
 
-# shellcheck disable=SC2086
 bundle teenyslider $ALL
-# shellcheck disable=SC2086
 bundle teenyslider.core $CORE
-rm -rf "$tmp"
+pack shop $SHOP
+pack text $TEXT
+pack photo $PHOTO
+pack fun $FUN
+
+npx -y esbuild@0.28 "$tmp"/*.js "$tmp"/*.css --minify --format=iife --target=es2020 --legal-comments=inline --log-level=warning \
+  --outdir=dist --out-extension:.js=.min.js --out-extension:.css=.min.css
 
 for f in dist/*; do echo "$f: $(gzip -9c "$f" | wc -c) bytes gzipped"; done

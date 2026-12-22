@@ -1,0 +1,16 @@
+/* Product hotspot: info pins on the photo */
+:where(.ts__pin) { position: absolute; width: 0; height: 0; }
+:where(.ts__pin:has([aria-expanded="true"])) { z-index: 2; }
+:where(.ts__pin button) {
+  position: absolute; width: 32px; height: 32px; margin: -16px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--ts-ui); color: var(--ts-ui-fg); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); transition: rotate 0.25s var(--ts-ease);
+}
+:where(.ts__pin button)::before, :where(.ts__pin button)::after { content: ""; position: absolute; inset: 15px 10px; background: currentColor; }
+:where(.ts__pin button)::after { rotate: 90deg; }
+:where(.ts__pin button[aria-expanded="true"]) { rotate: 45deg; }
+:where(.ts__note) {
+  position: absolute; top: 24px; left: -16px; box-sizing: border-box; width: max-content; max-width: min(240px, 46cqi); margin: 0; padding: 10px 14px;
+  border-radius: 10px; background: #fff; color: #111; font-size: 14px; line-height: 1.45; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+:where(.ts__pin.is-end .ts__note) { left: auto; right: -16px; }
+:where(.ts__pin.is-low .ts__note) { top: auto; bottom: 24px; }

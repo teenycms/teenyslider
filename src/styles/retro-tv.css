@@ -1,0 +1,24 @@
+/* Retro TV: a wooden set with a curved screen, channel buttons and static */
+:where(.ts--retro-tv) { --ts-ratio: 4 / 3; --ts-speed: 0s; }
+:where(.ts--retro-tv .ts__view) {
+  box-sizing: border-box; padding: clamp(14px, 3cqi, 26px); padding-inline-end: clamp(76px, 15cqi, 124px); border-radius: 22px;
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.07) 0 2px, transparent 2px 9px), linear-gradient(#8a5a35, #6b4224);
+  box-shadow: inset 0 0 0 4px #4d2e18, 0 16px 34px rgba(0, 0, 0, 0.28);
+}
+:where(.ts--retro-tv .ts__track) { position: relative; overflow: hidden; border: 8px solid #1d1a17; border-radius: 9% / 11%; background: #111; }
+:where(.ts--retro-tv .ts__slide) { border-radius: 0; }
+:where(.ts--retro-tv .ts__slide > img) { filter: saturate(0.85) contrast(1.05); }
+:where(.ts--retro-tv .ts__track)::after {
+  content: ""; position: absolute; inset: 0; z-index: 100; pointer-events: none;
+  background: repeating-linear-gradient(rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px), radial-gradient(transparent 60%, rgba(0, 0, 0, 0.45));
+}
+:where(.ts__static) {
+  position: absolute; inset: 0; z-index: 99; opacity: 0; pointer-events: none;
+  background: #777 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:where(.ts__channel) { position: absolute; top: 7%; right: 7%; z-index: 98; color: #7dff8a; font: 700 clamp(14px, 3cqi, 24px)/1 ui-monospace, Menlo, monospace; text-shadow: 0 1px 2px #000; }
+:where(.ts--retro-tv .ts__arrow) { inset-inline: auto clamp(16px, 5cqi, 40px); background: #e9dcc0; color: #3b2413; box-shadow: 0 3px 0 #3b2413; }
+:where(.ts--retro-tv .ts__arrow--prev) { top: calc(50% + 28px); }
+:where(.ts--retro-tv .ts__arrow--next) { top: calc(50% - 28px); }
+:where(.ts--retro-tv .ts__arrow svg) { rotate: -90deg; }
+:where(.ts--retro-tv .ts__arrow--next svg) { rotate: 90deg; }

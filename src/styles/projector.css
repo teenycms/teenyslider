@@ -1,0 +1,15 @@
+/* Projector: photos thrown on a dark wall, with mounted slides as thumbnails */
+:where(.ts--projector) { --ts-radius: 3px; --ts-ratio: 3 / 2; padding: clamp(16px, 5cqi, 40px) clamp(16px, 7%, 72px) 18px; border-radius: 14px; background: #1b1917; color: #eee; }
+:where(.ts--projector .ts__slide) { transition: none; box-shadow: 0 0 60px rgba(255, 240, 214, 0.22); }
+:where(.ts--projector .ts__slide.is-active) { animation: ts-project calc(var(--ts-speed) * 1.1) ease-out; }
+:where(.ts--projector .ts__slide)::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(rgba(255, 238, 205, 0.12), rgba(0, 0, 0, 0.3)); }
+@keyframes ts-project {
+  0% { opacity: 0; transform: translateY(-14%); filter: blur(7px); }
+  45% { opacity: 0.75; transform: translateY(3%); filter: blur(5px); }
+  70% { transform: none; }
+}
+:where(.ts--projector .ts__nav) { gap: 10px; margin-top: 22px; justify-content: safe center; }
+:where(.ts--projector .ts__thumb) {
+  box-sizing: border-box; width: 66px; aspect-ratio: 1; padding: 15px 9px; border-radius: 5px; background: #efebe2; opacity: 0.6;
+}
+:where(.ts--projector .ts__thumb:is(:hover, [aria-current="true"])) { opacity: 1; }

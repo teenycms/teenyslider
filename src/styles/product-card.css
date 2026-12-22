@@ -1,0 +1,14 @@
+/* Product card: a row of shop cards. data-badge="Sale" on a slide adds a corner badge */
+:where(.ts--product-card) { --ts-ratio: 1; }
+:where(.ts--product-card .ts__slide) {
+  display: flex; flex-direction: column; box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent); transition: border-color 0.2s;
+}
+:where(.ts--product-card .ts__slide:is(:hover, :focus-within)) { border-color: currentColor; }
+:where(.ts--product-card .ts__slide > :not(img)) { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px; }
+:where(.ts--product-card .ts__slide > :not(img) > *) { margin: 0; }
+:where(.ts--product-card .ts__slide > :not(img) > :last-child) { margin-top: auto; }
+:where(.ts--product-card [data-badge])::after {
+  content: attr(data-badge); position: absolute; top: 12px; inset-inline-start: 12px; padding: 4px 10px; border-radius: 20px;
+  background: #111; color: #fff; font: 600 12px/1.4 system-ui, sans-serif;
+}
