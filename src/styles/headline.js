@@ -29,6 +29,7 @@ add('headline', {
     const play = () => {
       stop();
       t = setInterval(() => {
+        if (!root.isConnected) return stop(); // taken off the page
         show(i < last ? i + 1 : 0);
         if (!o.loop && i === last) stop();
       }, o.autoplay || 2200);

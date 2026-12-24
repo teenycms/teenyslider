@@ -5,6 +5,7 @@
 #   teenyslider.<pack>.min.js/css   add-on packs, loaded after Core
 # A bundle is core + the chosen style modules + boot, minified inside one closure.
 # A pack is only its style modules, handed to teenyslider.use().
+#   builder/pieces.json             every style on its own, for the website's bundle builder
 set -e
 cd "$(dirname "$0")"
 VERSION=$(sed -n 's/.*TeenySlider v\([0-9.]*\).*/\1/p' src/core.js | head -1)
@@ -30,9 +31,16 @@ bundle() { # bundle <name> <styles...>
   { cat src/core.js; js "$@"; cat src/boot.js; } > "$tmp/$name.js"
   { cat src/core.css; css "$@"; } > "$tmp/$name.css"
 }
+# Styles that can run before or after the core: they queue up until it is there.
+QUEUE='if (!window.teenyslider?.use) window.teenyslider = { q: [], use(pack) { this.q.push(pack); } };'
+use() { # use <styles...>: the modules inside teenyslider.use(), asking only for the helpers they need
+  need=""
+  for h in add el button reduce ICON Slider; do if js "$@" | grep -v '^//' | grep -qw "$h"; then need="$need $h,"; fi; done
+  echo "teenyslider.use(({$need }) => {"; js "$@"; echo '});'
+}
 pack() { # pack <name> <styles...>
-  name=teenyslider.$1; head="/*! TeenySlider $1 pack v$VERSION | Load after teenyslider.core | License: Apache-2.0 */"; shift
-  { echo "$head"; echo 'teenyslider.use(({ add, el, button, reduce }) => {'; js "$@"; echo '});'; } > "$tmp/$name.js"
+  name=teenyslider.$1; head="/*! TeenySlider $1 pack v$VERSION | Needs teenyslider.core | License: Apache-2.0 */"; shift
+  { echo "$head"; echo "$QUEUE"; use "$@"; } > "$tmp/$name.js"
   { echo "$head"; css "$@"; } > "$tmp/$name.css"
 }
 
@@ -43,7 +51,15 @@ pack text $TEXT
 pack photo $PHOTO
 pack fun $FUN
 
-npx -y esbuild@0.28 "$tmp"/*.js "$tmp"/*.css --minify --format=iife --target=es2020 --legal-comments=inline --log-level=warning \
-  --outdir=dist --out-extension:.js=.min.js --out-extension:.css=.min.css
+# Pieces for the bundle builder on the website: the engine alone, then each style alone.
+mkdir "$tmp/parts"
+bundle parts/_engine
+echo "$QUEUE" > "$tmp/parts/_queue.js"
+for s in $ALL; do use "$s" > "$tmp/parts/$s.js"; css "$s" > "$tmp/parts/$s.css"; done
 
-for f in dist/*; do echo "$f: $(gzip -9c "$f" | wc -c) bytes gzipped"; done
+npx -y esbuild@0.28.2 "$tmp"/*.js "$tmp"/*.css "$tmp"/parts/*.js "$tmp"/parts/*.css --minify --format=iife --target=es2020 \
+  --legal-comments=inline --log-level=warning --outbase="$tmp" --outdir="$tmp/out" --out-extension:.js=.min.js --out-extension:.css=.min.css
+cp "$tmp"/out/*.min.js "$tmp"/out/*.min.css dist/
+node builder/pieces.mjs "$tmp/out" "$VERSION" "$CORE" "$ALL"
+
+for f in dist/* builder/pieces.json; do echo "$f: $(gzip -9c "$f" | wc -c) bytes gzipped"; done

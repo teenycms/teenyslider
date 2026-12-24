@@ -1,5 +1,5 @@
 /*!
- * TeenySlider v1.1.1 | Zero-dependency sliders, carousels and galleries
+ * TeenySlider v1.1.2 | Zero-dependency sliders, carousels and galleries
  * https://teenycms.github.io/teenyslider/ | License: Apache-2.0
  */
 // Core: both engines, arrows, dots, thumbnails, counter and autoplay.

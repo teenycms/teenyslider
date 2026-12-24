@@ -16,7 +16,7 @@ Built for [Teeny CMS](https://github.com/teenycms/teeny), static sites and blogs
 - **Accessible.** Keyboard arrows, labelled controls, a pause button for autoplay, `inert` hidden slides, and `prefers-reduced-motion` is respected.
 - **Container aware.** Breakpoints follow the slider's own width, not the window.
 - **Easy to theme.** Every selector sits in `:where()`, so your theme overrides anything without `!important`.
-- **Tiny.** Core (the 20 styles from v1.0) is 9.3 KB gzipped, JS and CSS together. All 42 styles are 16.9 KB.
+- **Tiny.** Core (the 20 styles from v1.0) is 9.3 KB gzipped, JS and CSS together. All 42 styles are 17 KB.
 
 ## Quick start
 
@@ -40,7 +40,7 @@ See all 42 styles on the [demo page](https://teenycms.github.io/teenyslider/demo
 
 ## Core and packs
 
-`teenyslider.min.*` has every style. If you only use a few, load Core and add the packs you need after it, in this order:
+`teenyslider.min.*` has every style. If you only use a few, load Core and add the packs you need. Keep the CSS files in this order:
 
 ```html
 <link rel="stylesheet" href="teenyslider.core.min.css">
@@ -52,12 +52,16 @@ See all 42 styles on the [demo page](https://teenycms.github.io/teenyslider/demo
 | File | Styles | JS + CSS, gzipped |
 | --- | --- | --- |
 | `teenyslider.core` | The 20 styles from v1.0, and the engine every pack needs | 9.3 KB |
-| `teenyslider.shop` | `product-overlay`, `product-swatch`, `product-card`, `product-hotspot`, `product-thumbs`, `device` | 2.8 KB |
-| `teenyslider.text` | `quote`, `typewriter`, `stats`, `headline`, `news`, `timeline` | 3.2 KB |
-| `teenyslider.photo` | `pinboard`, `contact-sheet`, `postcard`, `projector`, `magnifier` | 3.3 KB |
+| `teenyslider.shop` | `product-overlay`, `product-swatch`, `product-card`, `product-hotspot`, `product-thumbs`, `device` | 2.9 KB |
+| `teenyslider.text` | `quote`, `typewriter`, `stats`, `headline`, `news`, `timeline` | 3.3 KB |
+| `teenyslider.photo` | `pinboard`, `contact-sheet`, `postcard`, `projector`, `magnifier` | 3.4 KB |
 | `teenyslider.fun` | `page-flip`, `slot-machine`, `retro-tv`, `scratch-card`, `card-hand` | 3.2 KB |
 
 Don't load a pack next to the full `teenyslider.min.*`: it already has them all.
+
+### Only the styles you pick
+
+The [bundle builder](https://teenycms.github.io/teenyslider/#builder) makes one JS file and one CSS file with just the styles you tick. Carousel alone is 5.6 KB gzipped. The top of both files has a link that brings your picks back, so you can add a style later.
 
 ## The 42 styles
 
@@ -317,7 +321,7 @@ Current Chrome, Edge, Firefox and Safari. It uses CSS scroll snap, container que
 sh build.sh
 ```
 
-The style modules are not standalone scripts: they share the core's scope, so always use a built bundle. The style lists at the top of `build.sh` decide which pack each one goes in.
+The style modules are not standalone scripts: they share the core's scope, so always use a built bundle. The style lists at the top of `build.sh` decide which pack each one goes in. The build also writes `builder/pieces.json`, which the website's bundle builder reads.
 
 ## License
 

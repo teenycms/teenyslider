@@ -5,7 +5,10 @@ add('product-hotspot', {
   init(s) {
     s.pins = [];
     s.slides.forEach(x => x.querySelectorAll('[data-pin]').forEach((note, k) => {
-      const [left, top] = note.dataset.pin.split(/[\s,]+/).map(Number);
+      const [left, top] = note.dataset.pin.split(/[\s,]+/).map(parseFloat);
+      if (!(left >= 0 && left <= 100 && top >= 0 && top <= 100)) {
+        return console.warn('TeenySlider: data-pin needs two numbers from 0 to 100, like "30 45"', note);
+      }
       const pin = el('div', 'ts__pin'), b = button('', note.dataset.title || 'Detail ' + (k + 1));
       pin.style.left = left + '%';
       pin.style.top = top + '%';

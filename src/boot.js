@@ -11,11 +11,15 @@ const start = () => { if (document.readyState !== 'loading') init(); };
 const late = () => { ready = true; init(); };
 
 // use() is how a pack adds its styles: it gets the core's helpers and registers with add().
+// A pack that loads before the core leaves its styles in a small queue (q), picked up here.
+const kit = { add, el, button, reduce, ICON, Slider };
+const queue = window.teenyslider?.q || [];
 window.teenyslider = {
   init,
   get: r => r.teenySlider,
-  use(pack) { pack({ add, el, button, reduce }); start(); }
+  use(pack) { pack(kit); start(); }
 };
+queue.forEach(pack => pack(kit));
 start();
 document.addEventListener('DOMContentLoaded', late);
 addEventListener('load', late); // for a script that arrives after DOMContentLoaded

@@ -16,6 +16,7 @@ add('typewriter', {
     const hold = o.autoplay || 1800;
     let w = 0, c = 0, del = 0, t, paused;
     const tick = () => {
+      if (!root.isConnected) return; // taken off the page
       const word = words[w];
       if (!del) {
         out.textContent = word.slice(0, ++c);

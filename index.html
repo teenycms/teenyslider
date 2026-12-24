@@ -114,7 +114,7 @@
   .card .ico { font: 700 26px var(--head); color: var(--accent); margin-bottom: 10px; display: block; }
 
   /* Usage */
-  .steps { display: grid; gap: 24px; }
+  .steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
   @media (min-width: 900px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .step h3 { font-size: 1.15rem; margin: 0 0 10px; display: flex; gap: 10px; align-items: center; }
   .step h3 span { display: grid; place-items: center; width: 30px; height: 30px; background: var(--accent); border: var(--line); font-size: 15px; }
@@ -134,6 +134,26 @@
 
   footer { padding: 40px 0 56px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; color: var(--muted); font-size: 14px; }
+
+  /* Bundle builder */
+  .build { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: start; }
+  @media (min-width: 980px) { .build { grid-template-columns: minmax(0, 1fr) 340px; } .b-side { position: sticky; top: 84px; } }
+  .b-search { box-sizing: border-box; width: 100%; padding: 11px 14px; border: var(--line); background: #fff; font: 500 16px var(--body); }
+  #b-list { display: grid; gap: 14px; margin-top: 14px; }
+  #b-list [hidden] { display: none; }
+  #b-list fieldset { position: relative; min-width: 0; margin: 0; padding: 14px 16px 16px; border: var(--line); background: #fff; }
+  #b-list legend { padding: 0 8px; margin-left: -8px; font: 700 1.05rem var(--head); }
+  .b-boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 2px 14px; }
+  .b-boxes label { display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 15px; cursor: pointer; }
+  .b-boxes input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+  .b-all { display: block; margin: 0 0 6px; padding: 4px 0; border: 0; background: none; color: inherit; font: 600 13px var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .b-side { min-width: 0; }
+  .b-side p:empty { display: none; }
+  .b-side p { margin: 0; font-size: 14px; }
+  .b-side .b-size { font: 700 1.35rem/1.2 var(--head); }
+  .b-side .btn { justify-content: center; padding: 10px 14px; }
+  .b-side .btn:disabled, .b-side .btn:disabled:hover { opacity: 0.45; cursor: default; translate: none; box-shadow: var(--shadow); }
+  .b-side pre { padding: 14px; font-size: 12px; }
 </style>
 </head>
 <body>
@@ -143,6 +163,7 @@
     <a class="logo" href="#top" aria-label="TeenySlider home"><i aria-hidden="true"><b></b><b></b><b></b></i>TeenySlider</a>
     <nav aria-label="Primary">
       <a href="#playground">Playground</a>
+      <a href="#builder">Builder</a>
       <a href="#usage">Usage</a>
       <a href="#theming">Theming</a>
       <a href="https://github.com/teenycms/teenyslider">GitHub</a>
@@ -154,7 +175,7 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="tag">v1.1.1 &middot; Apache-2.0</span>
+      <span class="tag">v1.1.2 &middot; Apache-2.0</span>
       <h1>42 sliders.<br>One <em>attribute.</em></h1>
       <p class="lead">Carousels, coverflow, a 3D cube, social stories, a split-flap board, a page-turning book, a slot machine, product swatches, testimonials and full-screen galleries. Pick a style with <code>data-teeny-slider</code> and you are done. No dependencies, no build step.</p>
       <div class="cta">
@@ -184,7 +205,7 @@
 
 <section class="block" id="playground">
   <div class="wrap">
-    <h2 class="sec-title">Change one word. Get a different slider.</h2>
+    <h2 class="sec-title">Try all 42 styles here</h2>
     <p class="sec-lead">Pick a style, flip the options, then copy the HTML. What you see here is exactly what the snippet gives you.</p>
 
     <div class="chips" role="group" aria-label="Slider style" id="chips"></div>
@@ -228,9 +249,34 @@
   </div>
 </section>
 
+<section class="block" id="builder">
+  <div class="wrap">
+    <h2 class="sec-title">Take only the sliders you need.</h2>
+    <p class="sec-lead">Tick your styles and download one JS file and one CSS file with just those in them.</p>
+    <div class="build">
+      <div>
+        <input class="b-search" id="b-search" type="search" placeholder="Find a style" aria-label="Find a style">
+        <div id="b-list"></div>
+        <p id="b-none" hidden>No style by that name.</p>
+      </div>
+      <div class="panel b-side">
+        <p class="b-size" id="b-size" role="status">Nothing ticked yet</p>
+        <p id="b-tip"></p>
+        <button class="btn btn--accent" type="button" id="b-js" disabled>Download JS</button>
+        <button class="btn btn--accent" type="button" id="b-css" disabled>Download CSS</button>
+        <pre id="b-html" aria-label="HTML for your bundle">Tick a style to see its HTML here.</pre>
+        <button class="btn" type="button" id="b-copy" disabled>Copy HTML</button>
+        <button class="btn" type="button" id="b-link" disabled>Copy link to this bundle</button>
+        <p>The link brings your ticks back. It is also at the top of both files, so you can add a style later.</p>
+        <noscript><p>The builder needs JavaScript.</p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="block" id="why" style="background:var(--cream)">
   <div class="wrap">
-    <h2 class="sec-title">Small on the wire. Big on feel.</h2>
+    <h2 class="sec-title">Why it stays small and feels smooth</h2>
     <p class="sec-lead">Most slider libraries ship a physics engine. TeenySlider lets the browser do the heavy lifting, so it stays tiny and feels native on every phone.</p>
     <div class="why">
       <div class="card"><span class="ico">01</span><h3>Native touch</h3><p>Swipe styles run on CSS scroll snap, so momentum and rubber banding come from the device itself.</p></div>
@@ -245,8 +291,8 @@
 
 <section class="block" id="usage">
   <div class="wrap">
-    <h2 class="sec-title">Three steps. No build.</h2>
-    <p class="sec-lead">Download the two files from <code>dist/</code>, or load them from jsDelivr. To load less, start with Core (<code>teenyslider.core.min.css</code> and <code>.js</code>, 20 styles, 9.3 KB) and add only the packs you need after it: <code>teenyslider.shop</code>, <code>.text</code>, <code>.photo</code> or <code>.fun</code>.</p>
+    <h2 class="sec-title">How to add it to your site</h2>
+    <p class="sec-lead">Download the two files from <code>dist/</code>, or load them from jsDelivr. To load less, start with Core (<code>teenyslider.core.min.css</code> and <code>.js</code>, 20 styles, 9.3 KB) and add only the packs you need after it: <code>teenyslider.shop</code>, <code>.text</code>, <code>.photo</code> or <code>.fun</code>. Or pick single styles in the <a href="#builder">bundle builder</a>.</p>
     <div class="steps">
       <div class="step">
         <h3><span>1</span>Add the files</h3>
@@ -344,7 +390,7 @@ teenyslider.init(container); // set up sliders added later</pre>
 
 <footer>
   <div class="wrap">
-    <span>TeenySlider v1.1.1 &middot; Apache-2.0 &middot; Photos from <a href="https://picsum.photos">Lorem Picsum</a> / Unsplash</span>
+    <span>TeenySlider v1.1.2 &middot; Apache-2.0 &middot; Photos from <a href="https://picsum.photos">Lorem Picsum</a> / Unsplash</span>
     <span><a href="https://github.com/teenycms/teenyslider">GitHub</a> &middot; <a href="https://teenycms.github.io/teenykit/">TeenyKit</a> &middot; <a href="https://github.com/teenycms/teeny">Teeny CMS</a></span>
   </div>
 </footer>
@@ -443,6 +489,7 @@ teenyslider.init(container); // set up sliders added later</pre>
     b.innerHTML = `<small>${String(i + 1).padStart(2, '0')}</small>${name}`;
     b.onclick = () => { current = key; render(); };
     b.dataset.style = key;
+    b.dataset.name = name;
     chips.append(b);
   });
 
@@ -511,5 +558,6 @@ teenyslider.init(container); // set up sliders added later</pre>
   addEventListener('DOMContentLoaded', render);
 })();
 </script>
+<script defer src="builder/builder.js"></script>
 </body>
 </html>
