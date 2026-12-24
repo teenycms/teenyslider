@@ -1,0 +1,12 @@
+/* Menu: dishes and prices on a printed card */
+:where(.ts--menu) { display: flex; flex-direction: column; padding: clamp(20px, 5%, 48px) clamp(18px, 6%, 60px); border-radius: 4px; background: #fbf5e6; color: #33261a; outline: 1px solid #b59a6a; outline-offset: -10px; box-shadow: 0 10px 28px rgba(60, 40, 20, 0.18); }
+:where(.ts--menu .ts__slide) { border-radius: 0; }
+:where(.ts__nav--course) { order: -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; margin-bottom: 22px; }
+:where(.ts__course) { padding: 8px 2px; border: 0; border-bottom: 2px solid transparent; background: none; color: inherit; font: 600 1.1em/1.3 Georgia, serif; opacity: 0.75; cursor: pointer; }
+:where(.ts__course[aria-current="true"]) { border-color: currentColor; opacity: 1; }
+:where(.ts--menu ul) { margin: 0; padding: 0; list-style: none; columns: 2 280px; column-gap: 48px; }
+:where(.ts--menu li) { display: grid; grid-template-columns: auto minmax(16px, 1fr) auto; align-items: baseline; column-gap: 8px; padding-bottom: 18px; break-inside: avoid; }
+:where(.ts--menu li > span) { min-width: 0; font-weight: 600; }
+:where(.ts--menu li > b) { grid-column: 3; white-space: nowrap; }
+:where(.ts--menu li)::before { content: ""; grid-area: 1 / 2; border-bottom: 2px dotted #b59a6a; }
+:where(.ts--menu li > small) { grid-column: 1 / -1; font-size: 0.9em; opacity: 0.85; }

@@ -1,0 +1,22 @@
+/* Museum wall: framed pictures in a gallery, with a light on the one you look at */
+:where(.ts--museum-wall) { --ts-ratio: 4 / 3; }
+:where(.ts--museum-wall .ts__view) {
+  overflow: clip; padding: clamp(40px, 8cqi, 84px) 0 clamp(48px, 9cqi, 90px); border-radius: var(--ts-radius); color: #2c2a26;
+  background: radial-gradient(60% 75% at 50% 36%, rgba(255, 244, 214, 0.95), transparent), linear-gradient(#5b2f24, #5b2f24) 0 100% / 100% 26px no-repeat, #7e8a7a;
+}
+:where(.ts--museum-wall .ts__slide) {
+  width: 46%; justify-self: center; align-self: center; border-radius: 0; overflow: visible; cursor: pointer; opacity: calc(2.5 - var(--a));
+  transform: translateX(calc(var(--o) * 122%)) scale(calc(1 - min(var(--a), 1) * 0.22));
+}
+:where(.ts--museum-wall .ts__slide.is-active) { cursor: auto; }
+:where(.ts--museum-wall .ts__slide > img) {
+  box-sizing: border-box; border: clamp(8px, 1.8cqi, 18px) solid #b8893c; border-color: #d3a856 #a5762c #8e6424 #c1913f; outline: 1px solid #6f4e1c; background: #f6f1e4; padding: clamp(6px, 1.6cqi, 16px);
+  box-shadow: 0 16px 26px rgba(0, 0, 0, 0.4); transition: filter var(--ts-speed);
+}
+:where(.ts--museum-wall .ts__slide:not(.is-active) > img) { filter: brightness(0.62); }
+:where(.ts--museum-wall figcaption) {
+  position: absolute; inset: 100% auto auto 50%; box-sizing: border-box; width: max-content; max-width: 100%; margin-top: 12px; padding: 5px 14px; translate: -50% 6px;
+  background: #f3ecd9; color: inherit; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3); font: 0.85rem/1.4 Georgia, serif; text-align: center;
+}
+:where(.ts--museum-wall .is-active figcaption) { translate: -50% 0; }
+@container (max-width: 520px) { :where(.ts--museum-wall .ts__slide) { width: 62%; } }

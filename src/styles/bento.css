@@ -1,0 +1,8 @@
+/* Bento: a big tile and small ones around it */
+:where(.ts--bento) { --ts-gap: 10px; }
+:where(.ts--bento .ts__track) { grid-template-columns: repeat(4, 1fr); grid-auto-rows: calc((100cqi - 3 * var(--ts-gap)) / 4 * 0.8); grid-auto-flow: dense; gap: var(--ts-gap); }
+:where(.ts--bento .ts__slide) { grid-area: auto; cursor: pointer; transform-origin: 0 0; transition: none; }
+:where(.ts--bento .ts__slide.is-active) { grid-area: 1 / 1 / span 2 / span 2; cursor: auto; }
+:where(.ts--bento .ts__slide:not(.is-active):hover > img) { filter: brightness(1.08); }
+:where(.ts--bento .ts__slide > img) { height: 100%; aspect-ratio: auto; }
+@container (max-width: 520px) { :where(.ts--bento .ts__track) { grid-template-columns: repeat(2, 1fr); grid-auto-rows: calc((100cqi - var(--ts-gap)) / 2 * 0.8); } }

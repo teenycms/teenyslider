@@ -3,10 +3,10 @@
   const SITE = 'https://teenycms.github.io/teenyslider/';
   const GROUPS = {
     Basics: ['slide', 'fade', 'carousel', 'autoplay', 'thumbs', 'thumbs-vertical'],
-    Photo: ['filmstrip', 'zoom', 'gallery', 'compare', 'polaroid', 'pinboard', 'contact-sheet', 'stories', 'postcard', 'projector', 'magnifier'],
-    Shop: ['product', 'product-overlay', 'product-swatch', 'feature', 'device', 'product-card', 'product-hotspot', 'product-thumbs'],
-    Text: ['quote', 'typewriter', 'stats', 'ticker', 'flap', 'headline', 'news', 'timeline'],
-    '3D and fun': ['coverflow', 'stack', 'cube', 'accordion', 'page-flip', 'slot-machine', 'retro-tv', 'scratch-card', 'card-hand']
+    Photo: ['filmstrip', 'zoom', 'gallery', 'compare', 'polaroid', 'pinboard', 'contact-sheet', 'stories', 'postcard', 'projector', 'magnifier', 'scrapbook', 'museum-wall', 'compare-vertical', 'vertical', 'rows', 'video', 'parallax', 'drift', 'honeycomb', 'split-screen', 'bento', 'photo-album', 'iris', 'clock'],
+    Shop: ['product', 'product-overlay', 'product-swatch', 'feature', 'device', 'product-card', 'product-hotspot', 'product-thumbs', 'menu', 'countdown', 'coupon', 'gift-box', 'comparison', 'stores'],
+    Text: ['quote', 'typewriter', 'stats', 'ticker', 'flap', 'headline', 'news', 'timeline', 'pricing', 'steps', 'faq', 'picker', 'chat', 'team', 'schedule', 'hover-list'],
+    '3D and fun': ['coverflow', 'stack', 'cube', 'accordion', 'page-flip', 'slot-machine', 'retro-tv', 'scratch-card', 'card-hand', 'bookshelf', 'ring', 'curtain', 'blinds', 'swipe-cards', 'panorama', 'dissolve', 'particles', 'prize-wheel', 'boarding-pass', 'instant-camera', 'memory']
   };
   const $ = id => document.getElementById(id);
   const list = $('b-list'), search = $('b-search'), size = $('b-size'), tip = $('b-tip'), html = $('b-html');
@@ -41,10 +41,13 @@
   const picked = () => inputs.filter(b => b.checked).map(b => b.value);
   const link = () => `?styles=${picked().join(',')}#builder`;
 
-  const load = () => loading ||= fetch('builder/pieces.json').then(r => {
+  const load = () => loading ||= fetch('builder/pieces.json', { signal: AbortSignal.timeout(15000) }).then(r => {
     if (!r.ok) throw new Error(r.status);
     return r.json();
-  }).then(p => (pieces = p)).catch(() => { loading = null; });
+  }).then(p => {
+    if (!inputs.every(b => p.styles[b.value]) || !p.engine.js) throw new Error('incomplete');
+    pieces = p;
+  }).catch(() => { loading = null; }); // the next tick tries again
 
   // The gzipped size, as a server would send it. Old browsers without CompressionStream get the plain size.
   const weigh = async text => {

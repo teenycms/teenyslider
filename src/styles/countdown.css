@@ -1,0 +1,9 @@
+/* Countdown: offer cards with a clock */
+:where(.ts--countdown .ts__slide) { display: flex; flex-direction: column; background: var(--ts-surface); }
+:where(.ts--countdown .ts__slide > :not(img)) { margin: 0; padding: 0 22px 10px; }
+:where(.ts--countdown .ts__slide > img + :not(img), .ts--countdown .ts__slide > :first-child:not(img)) { padding-top: 20px; }
+:where(.ts--countdown .ts__slide > .ts__clock) { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding: 10px 22px 22px; }
+:where(.ts__clock span) { flex: 1; min-width: 56px; padding: 8px 4px; border-radius: 8px; background: #191919; color: #fff; font-size: 12px; text-align: center; }
+:where(.ts__clock b) { display: block; font-size: 24px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+:where(.ts--countdown .is-over > .ts__clock) { font-weight: 700; }
+:where(.ts--countdown .is-over > img) { filter: grayscale(1); opacity: 0.6; }

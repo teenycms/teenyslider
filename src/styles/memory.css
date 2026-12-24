@@ -1,0 +1,17 @@
+/* Memory cards: find the pairs */
+:where(.ts--memory) { --ts-ratio: 1; }
+:where(.ts__board-game) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(6px, 1.6cqi, 14px); }
+:where(.ts__tile) {
+  position: relative; aspect-ratio: 1; padding: 0; border: 0; border-radius: 10px; overflow: hidden; cursor: pointer; color: inherit; font: inherit;
+  background: repeating-linear-gradient(45deg, transparent 0 9px, rgba(255, 255, 255, 0.13) 9px 18px), #2f5d62; box-shadow: inset 0 0 0 5px #fff, 0 3px 9px rgba(0, 0, 0, 0.22);
+}
+:where(.ts__tile .ts__slide) { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 0; background: #fff; color: #222; visibility: hidden; }
+:where(.ts__tile .ts__slide > img) { width: 100%; height: 100%; }
+:where(.ts__tile.is-up) { cursor: default; animation: ts-tile 0.35s var(--ts-ease); }
+:where(.ts__tile.is-up .ts__slide) { visibility: visible; }
+:where(.ts__tile.is-found) { outline: 3px solid #2e7d4f; outline-offset: -3px; }
+:where(.ts__score) { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+:where(.ts__score p) { margin: 0; font-weight: 600; }
+:where(.ts__score .ts__replay) { padding: 10px 20px; border: 2px solid; border-radius: 30px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+@container (min-width: 760px) { :where(.ts__board-game) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@keyframes ts-tile { from { transform: rotateY(90deg); } }

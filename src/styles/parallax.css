@@ -1,0 +1,8 @@
+/* Parallax: layers that move at their own speed */
+:where(.ts--parallax) { --ts-gap: 0px; }
+:where(.ts--parallax .ts__track) { border-radius: var(--ts-radius); }
+:where(.ts--parallax .ts__slide) { display: grid; border-radius: 0; }
+:where(.ts--parallax .ts__slide > *) { grid-area: 1 / 1; min-width: 0; }
+:where(.ts--parallax .ts__slide > img) { scale: 1.02; transform: translateX(calc(var(--p, 0) * -45%)); }
+:where(.ts--parallax .ts__slide > :not(img, figcaption)) { place-self: center; z-index: 1; margin: 0; padding: 0 64px; color: #fff; text-align: center; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); }
+:where(.ts--parallax [data-depth]) { transform: translateX(calc(var(--p, 0) * var(--depth, 0) * 60cqi)); }

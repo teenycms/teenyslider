@@ -1,5 +1,5 @@
 /*!
- * TeenySlider v1.1.2 | Zero-dependency sliders, carousels and galleries
+ * TeenySlider v1.1.3 | Zero-dependency sliders, carousels and galleries
  * https://teenycms.github.io/teenyslider/ | License: Apache-2.0
  */
 // Core: both engines, arrows, dots, thumbnails, counter and autoplay.
@@ -15,6 +15,7 @@ const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 
 //   hide    stacked slides that are not active are invisible
 //   pile    a cyclic deck: going forward throws the top card to the back
 //   side    side slides stay visible and can be clicked
+//   foot    arrows sit below the slides, in line with the dots (for text cards)
 //   bare    no carousel region role (inline text styles)
 //   role    aria-roledescription instead of "carousel"
 //   nav, dots, arrows, loop, autoplay, progress, perView: defaults for the data-* options
@@ -39,6 +40,12 @@ const button = (cls, label, html) => {
   if (label) b.setAttribute('aria-label', label);
   return b;
 };
+// A copy for looks only. It drops every id, because an id may be on the page once.
+const twin = x => {
+  const c = x.cloneNode(true);
+  [c, ...c.querySelectorAll('[id]')].forEach(e => e.removeAttribute('id'));
+  return c;
+};
 // A bare attribute or "true" switches an option on, "false" or "0" switches it off.
 const read = (v, def) => v == null ? def : v === '' || v === 'true' ? true : v === 'false' || v === '0' ? 0 : isNaN(v) ? v : +v;
 
@@ -56,9 +63,13 @@ class Slider {
       autoplay: reduce ? 0 : read(d.autoplay, p.autoplay),
       progress: read(d.progress, p.progress),
       counter: read(d.counter, 0),
+      wheel: read(d.wheel, p.wheel),
+      free: read(d.free, 0),
+      fit: read(d.autoHeight, 0),
       perView: d.perView || p.perView
     };
-    if (o.autoplay === true) o.autoplay = 5000;
+    // Never more than one change a second: fast flashing can cause seizures.
+    if (o.autoplay) o.autoplay = o.autoplay === true ? 5000 : Math.max(1000, +o.autoplay || 5000);
     this.root = root;
     this.index = 0;
     p.pre?.(this);
@@ -74,7 +85,8 @@ class Slider {
     if (!this.slides.length) return; // nothing to show yet; init() can try again later
     root.teenySlider = this;
     root.classList.add('ts', 'ts--' + type);
-    ['fx', 'hide', 'pile'].forEach(f => p[f] && root.classList.add('ts--' + f));
+    ['fx', 'hide', 'pile', 'foot'].forEach(f => p[f] && root.classList.add('ts--' + f));
+    ['free', 'fit'].forEach(f => o[f] && root.classList.add('ts--' + f));
     if (d.gap) root.style.setProperty('--ts-gap', isNaN(d.gap) ? d.gap : d.gap + 'px');
     if (d.ratio) root.style.setProperty('--ts-ratio', d.ratio);
     if (!p.bare) {
@@ -116,8 +128,11 @@ class Slider {
     root.addEventListener('dragstart', e => e.preventDefault());
     this.rtl = getComputedStyle(root).direction === 'rtl';
     o.fx ? this.stacked() : this.scroller();
+    if (o.wheel) this.wheel();
     this.p.init?.(this);
-    new ResizeObserver(() => this.layout()).observe(root);
+    const ro = new ResizeObserver(() => this.layout());
+    ro.observe(root);
+    if (o.fit) slides.forEach(s => ro.observe(s));
     this.layout();
   }
 
@@ -127,6 +142,19 @@ class Slider {
     if (e.defaultPrevented || e.target.matches('input,textarea,select') || !/^Arrow(Left|Right)$/.test(k)) return;
     e.preventDefault();
     (k === 'ArrowRight') !== this.rtl ? this.next() : this.prev();
+  }
+
+  // data-wheel: the mouse wheel changes slides, and lets the page scroll on at both ends.
+  wheel() {
+    let last = -1e3;
+    this.view.addEventListener('wheel', e => {
+      const to = this.index + Math.sign(e.deltaY);
+      if (e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY) || to < 0 || to > this.last) return;
+      e.preventDefault();
+      if (e.timeStamp - last < 450) return; // one step per flick
+      last = e.timeStamp;
+      this.go(to);
+    }, { passive: false });
   }
 
   /* ---------- Scroll engine: native scroll-snap, so touch feels native ---------- */
@@ -142,6 +170,7 @@ class Slider {
     track.addEventListener('load', () => this.layout(), true);
     this.dragger(track, (dx, start) => {
       let i = this.nearest();
+      if (this.o.free) return this.set(i);
       if (i === start && Math.abs(dx) > 40) i += (dx < 0) !== this.rtl ? 1 : -1;
       this.go(i);
     }, (dx, start) => { track.scrollLeft = start - dx; });
@@ -213,6 +242,7 @@ class Slider {
   /* ---------- Shared ---------- */
   layout() {
     const { o, root } = this;
+    if (this.pos && !root.clientWidth) return; // hidden, in a closed tab for example: keep the place
     if (o.perView) {
       // Container breakpoints: "1 560:2 900:3" is 1 per view, 2 from 560px wide, 3 from 900px.
       let pv = 1;
@@ -220,7 +250,7 @@ class Slider {
         const [a, b] = t.split(':');
         if (b == null) pv = +a; else if (root.clientWidth >= +a) pv = +b;
       });
-      root.style.setProperty('--ts-pv', pv);
+      root.style.setProperty('--ts-pv', this.pv = pv);
     }
     if (o.fx) this.last = this.slides.length - 1;
     else {
@@ -230,10 +260,18 @@ class Slider {
     this.set(Math.min(this.index, this.last));
   }
 
+  // Any number, made into a slide that exists.
+  at(i) {
+    const n = this.last + 1;
+    i = Math.round(i) || 0;
+    return this.o.loop ? (i % n + n) % n || 0 : Math.max(0, Math.min(n - 1, i));
+  }
+
   go(i, instant) {
-    const { o, last } = this;
-    i = o.loop ? (i + last + 1) % (last + 1) : Math.max(0, Math.min(last, i));
-    if (!o.fx) this.track.scrollTo({ left: this.pos[i] * (this.rtl ? -1 : 1), behavior: instant || reduce ? 'auto' : 'smooth' });
+    const { o, track } = this;
+    if (!track) return; // a style with nothing to slide, such as gallery or ticker
+    i = this.at(i);
+    if (!o.fx) track.scrollTo({ left: this.pos[i] * (this.rtl ? -1 : 1), behavior: instant || reduce ? 'auto' : 'smooth' });
     this.set(i);
   }
   next() { this.go(this.index + 1); }
@@ -273,6 +311,11 @@ class Slider {
     if (this.prevBtn) {
       this.prevBtn.disabled = !o.loop && i === 0;
       this.nextBtn.disabled = !o.loop && i === last;
+    }
+    // data-auto-height: as tall as the slides you can see.
+    if (o.fit) {
+      const h = Math.max(...slides.slice(i, i + Math.ceil(this.pv || 1)).map(s => s.offsetHeight));
+      this.track.style.height = h ? h + 'px' : ''; // 0 while hidden
     }
     if (this.countEl) this.countEl.textContent = `${i + 1} / ${last + 1}`;
     p.set?.(this, i, old);

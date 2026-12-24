@@ -1,0 +1,13 @@
+/* Schedule: days on top, times and talks below */
+:where(.ts--schedule) { display: flex; flex-direction: column; }
+:where(.ts--schedule .ts__slide) { border-radius: 0; }
+:where(.ts__nav--day) { position: relative; order: -1; display: flex; gap: 8px; margin-bottom: 14px; padding: 3px; overflow-x: auto; scrollbar-width: none; }
+:where(.ts__day) { flex: 1 0 auto; display: grid; gap: 2px; min-width: 104px; padding: 12px 16px; border: 2px solid transparent; border-radius: 12px; background: var(--ts-surface); color: inherit; font: inherit; text-align: start; cursor: pointer; }
+:where(.ts__day span) { font-size: 0.85em; opacity: 0.85; }
+:where(.ts__day span:empty) { display: none; }
+:where(.ts__day[aria-current="true"]) { border-color: var(--ts-accent); }
+:where(.ts--schedule ul) { margin: 0; padding: 0; list-style: none; }
+:where(.ts--schedule li) { display: grid; grid-template-columns: 76px 1fr auto; align-items: baseline; gap: 4px 16px; padding: 15px 4px; border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+:where(.ts--schedule time) { font-variant-numeric: tabular-nums; font-weight: 700; }
+:where(.ts--schedule li > :nth-child(n + 3)) { font-size: 0.9em; opacity: 0.85; }
+@container (max-width: 480px) { :where(.ts--schedule li) { grid-template-columns: 62px 1fr; } :where(.ts--schedule li > :nth-child(n + 3)) { grid-column: 2; } }

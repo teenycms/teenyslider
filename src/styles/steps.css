@@ -1,0 +1,18 @@
+/* Steps: numbered progress on top, Back and Next below */
+:where(.ts--steps) { display: flex; flex-direction: column; }
+:where(.ts--steps .ts__view) { overflow: clip; }
+:where(.ts--steps .ts__slide) { border-radius: 0; transform: translateX(calc(clamp(-1, var(--o), 1) * 32px)); }
+:where(.ts__nav--step) { order: -1; display: flex; margin-bottom: 22px; }
+:where(.ts__step) { position: relative; flex: 1; display: grid; justify-items: center; align-content: start; gap: 8px; min-width: 0; padding: 4px; border: 0; background: none; color: inherit; font: inherit; font-size: 0.9em; cursor: pointer; }
+:where(.ts__step b) {
+  z-index: 1; display: grid; place-items: center; box-sizing: border-box; width: 34px; height: 34px; border-radius: 50%;
+  border: 2px solid var(--ts-accent); background: Canvas; color: CanvasText; transition: background 0.3s, color 0.3s;
+}
+:where(.ts__step + .ts__step)::before { content: ""; position: absolute; top: 20px; inset-inline: -50% 50%; height: 2px; background: currentColor; opacity: 0.2; }
+:where(.ts__step[aria-current="true"] b, .ts__step:has(~ [aria-current="true"]) b) { background: var(--ts-accent); color: #111; }
+:where(.ts__step[aria-current="true"]) { font-weight: 700; }
+:where(.ts__foot) { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; }
+:where(.ts__go) { padding: 11px 24px; border: 2px solid; border-radius: 30px; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+:where(.ts__go:last-child:not(:disabled)) { border-color: var(--ts-accent); background: var(--ts-accent); color: #111; }
+:where(.ts__go:disabled) { opacity: 0.35; cursor: default; }
+@container (max-width: 480px) { :where(.ts__step:not([aria-current="true"]) span) { display: none; } }

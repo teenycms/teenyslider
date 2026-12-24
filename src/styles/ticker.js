@@ -5,7 +5,7 @@ add('ticker', {
     const view = el('div', 'ts__view');
     const track = el('div', 'ts__track');
     track.append(...slides, ...slides.map(x => {
-      const c = x.cloneNode(true);
+      const c = twin(x);
       c.setAttribute('aria-hidden', 'true');
       c.inert = true;
       return c;

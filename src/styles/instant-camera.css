@@ -1,0 +1,13 @@
+/* Instant camera: photos that slide out and develop */
+:where(.ts--instant-camera) { --ts-ratio: 1; --cam: min(86cqi, 350px); }
+:where(.ts__camera) { position: relative; z-index: 2; width: var(--cam); height: calc(var(--cam) * 0.5); margin: 0 auto; border-radius: 26px 26px 12px 12px; background: linear-gradient(#e9e4d8 68%, #37545c 68%); box-shadow: inset 0 -7px 0 #1f3238, 0 12px 20px rgba(0, 0, 0, 0.28); }
+:where(.ts__camera i) { position: absolute; top: 14%; left: 50%; width: 36%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #9fc3cf 0 7%, transparent 8%), radial-gradient(circle, #0d1518 0 30%, #2b3d44 31% 52%, #121a1d 53% 68%, #55676d 69%); }
+:where(.ts__camera i + i) { top: 13%; left: 84%; width: 17%; border-radius: 6px; background: linear-gradient(135deg, #fff, #cfd8da); box-shadow: inset 0 0 0 3px #55676d; }
+:where(.ts--instant-camera .ts__track) { width: calc(var(--cam) * 0.8); margin: -8px auto 0; padding: 0 14px 18px; overflow: clip; }
+:where(.ts--instant-camera .ts__slide) { box-sizing: border-box; padding: 12px 12px 42px; border-radius: 3px; background: #fff; color: #2b2b2b; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24); transition: none; }
+:where(.ts--instant-camera .ts__slide.is-active) { animation: ts-eject calc(var(--ts-speed) * 2.2) cubic-bezier(0.3, 0.6, 0.5, 1); }
+:where(.ts--instant-camera .is-active img) { animation: ts-develop 3.2s ease-in both; }
+:where(.ts--instant-camera .ts__slide:has(figcaption)) { padding-bottom: 0; }
+:where(.ts--instant-camera figcaption) { position: static; padding: 9px 2px 12px; background: none; color: inherit; opacity: 1; translate: 0; font: 1rem/1.3 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; text-align: center; }
+@keyframes ts-eject { from { transform: translateY(-102%); } }
+@keyframes ts-develop { from { filter: brightness(0.28) contrast(0.5) saturate(0.2) sepia(0.6); } }

@@ -1,11 +1,11 @@
 # TeenySlider
 
-**42 sliders, carousels and galleries from one HTML attribute. Zero dependencies. The 20 core styles are under 10 KB gzipped.**
+**82 sliders, carousels and galleries from one HTML attribute. Zero dependencies. The 20 core styles are under 10 KB gzipped.**
 
 Built for [Teeny CMS](https://github.com/teenycms/teeny), static sites and blogs, as a companion to [TeenyKit](https://github.com/teenycms/teenykit).
 
 - **Website and playground:** [teenycms.github.io/teenyslider](https://teenycms.github.io/teenyslider/). Pick a style, flip the options and copy the HTML.
-- **Demo page:** [teenycms.github.io/teenyslider/demo](https://teenycms.github.io/teenyslider/demo/). All 42 styles, sorted into tabs.
+- **Demo page:** [teenycms.github.io/teenyslider/demo](https://teenycms.github.io/teenyslider/demo/). All 82 styles, sorted into tabs.
 
 ---
 
@@ -16,7 +16,7 @@ Built for [Teeny CMS](https://github.com/teenycms/teeny), static sites and blogs
 - **Accessible.** Keyboard arrows, labelled controls, a pause button for autoplay, `inert` hidden slides, and `prefers-reduced-motion` is respected.
 - **Container aware.** Breakpoints follow the slider's own width, not the window.
 - **Easy to theme.** Every selector sits in `:where()`, so your theme overrides anything without `!important`.
-- **Tiny.** Core (the 20 styles from v1.0) is 9.3 KB gzipped, JS and CSS together. All 42 styles are 17 KB.
+- **Tiny.** Core (the 20 styles from v1.0) is 9.9 KB gzipped, JS and CSS together. All 82 styles are 31 KB.
 
 ## Quick start
 
@@ -36,7 +36,7 @@ Built for [Teeny CMS](https://github.com/teenycms/teeny), static sites and blogs
 
 Or download `dist/teenyslider.min.css` and `dist/teenyslider.min.js` and host them yourself. To load less, see [Core and packs](#core-and-packs). Each child of the element becomes a slide: an image, a figure, a link or any block of HTML.
 
-See all 42 styles on the [demo page](https://teenycms.github.io/teenyslider/demo/), or open `demo/index.html` from a download.
+See all 82 styles on the [demo page](https://teenycms.github.io/teenyslider/demo/), or open `demo/index.html` from a download.
 
 ## Core and packs
 
@@ -51,19 +51,19 @@ See all 42 styles on the [demo page](https://teenycms.github.io/teenyslider/demo
 
 | File | Styles | JS + CSS, gzipped |
 | --- | --- | --- |
-| `teenyslider.core` | The 20 styles from v1.0, and the engine every pack needs | 9.3 KB |
-| `teenyslider.shop` | `product-overlay`, `product-swatch`, `product-card`, `product-hotspot`, `product-thumbs`, `device` | 2.9 KB |
-| `teenyslider.text` | `quote`, `typewriter`, `stats`, `headline`, `news`, `timeline` | 3.3 KB |
-| `teenyslider.photo` | `pinboard`, `contact-sheet`, `postcard`, `projector`, `magnifier` | 3.4 KB |
-| `teenyslider.fun` | `page-flip`, `slot-machine`, `retro-tv`, `scratch-card`, `card-hand` | 3.2 KB |
+| `teenyslider.core` | The 20 styles from v1.0, and the engine every pack needs | 9.9 KB |
+| `teenyslider.shop` | `product-overlay`, `product-swatch`, `product-card`, `product-hotspot`, `product-thumbs`, `device`, `menu`, `countdown`, `coupon`, `gift-box`, `comparison`, `stores` | 5.7 KB |
+| `teenyslider.text` | `quote`, `typewriter`, `stats`, `headline`, `news`, `timeline`, `pricing`, `steps`, `faq`, `picker`, `chat`, `team`, `schedule`, `hover-list` | 6.6 KB |
+| `teenyslider.photo` | `pinboard`, `contact-sheet`, `postcard`, `projector`, `magnifier`, `scrapbook`, `museum-wall`, `compare-vertical`, `vertical`, `rows`, `video`, `parallax`, `drift`, `honeycomb`, `split-screen`, `bento`, `photo-album`, `iris`, `clock` | 8.2 KB |
+| `teenyslider.fun` | `page-flip`, `slot-machine`, `retro-tv`, `scratch-card`, `card-hand`, `bookshelf`, `ring`, `curtain`, `blinds`, `swipe-cards`, `panorama`, `dissolve`, `particles`, `prize-wheel`, `boarding-pass`, `instant-camera`, `memory` | 9.0 KB |
 
 Don't load a pack next to the full `teenyslider.min.*`: it already has them all.
 
 ### Only the styles you pick
 
-The [bundle builder](https://teenycms.github.io/teenyslider/#builder) makes one JS file and one CSS file with just the styles you tick. Carousel alone is 5.6 KB gzipped. The top of both files has a link that brings your picks back, so you can add a style later.
+The [bundle builder](https://teenycms.github.io/teenyslider/#builder) makes one JS file and one CSS file with just the styles you tick. Carousel alone is 6.1 KB gzipped. The top of both files has a link that brings your picks back, so you can add a style later.
 
-## The 42 styles
+## The 82 styles
 
 | # | `data-teeny-slider` | What it is |
 | --- | --- | --- |
@@ -109,6 +109,46 @@ The [bundle builder](https://teenycms.github.io/teenyslider/#builder) makes one 
 | 40 | `retro-tv` | A wooden TV with static between channels |
 | 41 | `scratch-card` | Rub the silver off to see each slide |
 | 42 | `card-hand` | A fan of cards to pick from |
+| 43 | `pricing` | Plan cards, with one that stands out (`data-featured`) |
+| 44 | `steps` | Numbered steps with Back and Next |
+| 45 | `faq` | Question cards that open to show the answer |
+| 46 | `scrapbook` | One to three taped photos and a note on paper pages |
+| 47 | `museum-wall` | Framed pictures, with a light on the one you look at |
+| 48 | `compare-vertical` | Before and after, with a line that moves up and down |
+| 49 | `bookshelf` | Book spines, the chosen one shows its cover |
+| 50 | `ring` | Photos in a circle that turns |
+| 51 | `curtain` | The slide changes behind a velvet curtain |
+| 52 | `blinds` | The next slide opens in strips |
+| 53 | `vertical` | Slides that move up and down |
+| 54 | `rows` | A carousel two or more rows high (`data-rows`) |
+| 55 | `video` | One video per slide, stopped when you leave it |
+| 56 | `parallax` | A photo and layers that move at their own speed |
+| 57 | `drift` | Photos that float slowly past |
+| 58 | `picker` | A wheel to choose from, for times, dates or sizes |
+| 59 | `swipe-cards` | A deck you sort into yes and no |
+| 60 | `panorama` | A curved wall of photos |
+| 61 | `dissolve` | The next slide grows out of a pattern of dots |
+| 62 | `particles` | The photo you leave breaks into small squares |
+| 63 | `menu` | Restaurant menu pages with prices lined up |
+| 64 | `countdown` | Offer cards with a clock that runs to a real date |
+| 65 | `coupon` | Tickets with a tear-off stub and a copy button |
+| 66 | `gift-box` | Wrapped slides with a lid that lifts off |
+| 67 | `chat` | A conversation that arrives message by message |
+| 68 | `team` | People cards with a bio on the back |
+| 69 | `schedule` | Days, times and talks |
+| 70 | `honeycomb` | Six-sided photo tiles, the one you pick grows |
+| 71 | `prize-wheel` | A wheel to spin that picks a slide |
+| 72 | `boarding-pass` | Travel cards whose stub tears off |
+| 73 | `split-screen` | Photo and text that slide in opposite directions |
+| 74 | `bento` | A big tile with small ones around it |
+| 75 | `hover-list` | Big names that bring up their photo |
+| 76 | `comparison` | A product table with row names that stay in view |
+| 77 | `stores` | Branch cards with address, hours and directions |
+| 78 | `photo-album` | An open book with a photo on each page |
+| 79 | `instant-camera` | Photos that slide out of a camera and develop |
+| 80 | `iris` | The next slide opens from a circle |
+| 81 | `clock` | The next slide sweeps round like a clock hand |
+| 82 | `memory` | A game of finding pairs, made from your slides |
 
 ### Product slides
 
@@ -227,6 +267,51 @@ The first element of each slide is the number (or mark it with `data-count`). Te
 
 `data-device="phone"` or `"laptop"` picks the frame (a browser window if left out). `data-url` fills the browser's address bar.
 
+### Swipe cards
+
+Each answer sends an event, so you decide what happens with it:
+
+```js
+deck.addEventListener('teenyslider:choice', e => {
+  console.log(e.detail.index, e.detail.choice); // 0 'yes'
+});
+```
+
+### Picker
+
+```html
+<div data-teeny-slider="picker" data-label="Size" data-value="M" data-name="size">
+  <span>S</span><span>M</span><span>L</span>
+</div>
+```
+
+### Comparison
+
+Give every product the same rows in the same order. The row names come from the first one.
+
+```html
+<div data-teeny-slider="comparison">
+  <div><h3>City</h3><dl><dt>Weight</dt><dd>16 kg</dd><dt>Battery</dt><dd>60 km</dd></dl></div>
+  <div><h3>Tour</h3><dl><dt>Weight</dt><dd>21 kg</dd><dt>Battery</dt><dd>120 km</dd></dl></div>
+</div>
+```
+
+### Button and label text
+
+Some styles come with words of their own. Set these on the slider to change them:
+
+| Style | Attributes |
+| --- | --- |
+| `countdown` | `data-units="days,hours,minutes,seconds"`, `data-ended` |
+| `coupon` | `data-show`, `data-copy`, `data-copied` |
+| `gift-box` | `data-open` |
+| `team` | `data-more`, `data-close` |
+| `prize-wheel` | `data-spin` |
+| `stores` | `data-directions` |
+| `memory` | `data-card`, `data-moves`, `data-done`, `data-again` |
+
+The code of a `coupon` is in the page's HTML, so anyone can find it. The `prize-wheel` picks in the visitor's browser: check real prizes on your server.
+
 ### Split-flap titles
 
 The board spells `data-title`, or else the slide's caption, heading or image alt text (up to 24 letters).
@@ -254,6 +339,22 @@ The board spells `data-title`, or else the slide's caption, heading or image alt
 | `data-device` | `device` frame: `"phone"` or `"laptop"`. |
 | `data-url` | Address bar text for the `device` browser frame. |
 | `data-badge` | On a `product-card` slide: a corner label such as "Sale". |
+| `data-wheel` | The mouse wheel changes slides. At both ends the page scrolls on. |
+| `data-free` | Sliding styles scroll freely, without snapping to a slide. |
+| `data-auto-height` | The slider grows and shrinks to fit its slide. |
+| `data-rows` | How many rows `rows` has (default 2). |
+| `data-depth` | On an element in a `parallax` slide: how fast it moves (1 is normal, 2 is faster, 0.5 lags behind). |
+| `data-play` | `video` starts the slide you are on by itself, without sound. |
+| `data-value`, `data-name` | The first choice of a `picker`, and the form field that sends it. |
+| `data-yes`, `data-no`, `data-done`, `data-again` | The words on `swipe-cards`. |
+| `data-address` | On a `stores` slide: shows the address and adds a link to directions. Nothing from a map service loads on your page. |
+| `data-ends` | On a `countdown` slide: when the offer ends, like `"2027-01-31T23:59"` (the visitor's own time) or `"2027-01-31T23:59+08:00"` (a fixed time zone). |
+| `data-code` | On a `coupon` slide: the code behind the stub. |
+| `data-me`, `data-name` | On a `chat` message: puts it on your side, or shows who wrote it. |
+| `data-bio` | Inside a `team` slide: the element for the back of the card. |
+| `data-from`, `data-to` | On a `boarding-pass` slide: the route. |
+| `data-featured` | On a `pricing` slide: the plan that stands out. A value such as "Most popular" becomes its label. |
+| `data-back`, `data-next` | The button text for `steps`. |
 | `data-tag` | The label in front of `news`. |
 | `data-cover` | The words on the `scratch-card` silver. |
 | `data-zoom` | `magnifier` strength (default 2.5). |
@@ -322,6 +423,14 @@ sh build.sh
 ```
 
 The style modules are not standalone scripts: they share the core's scope, so always use a built bundle. The style lists at the top of `build.sh` decide which pack each one goes in. The build also writes `builder/pieces.json`, which the website's bundle builder reads.
+
+## Testing
+
+```sh
+node tests/run.mjs
+```
+
+This opens a real Chrome in the background and tries every style: starting, keyboard, phone width, right to left, reduced motion, bad input, broken photos and lots of clicks. It takes about a minute and a half and needs Node 22 and Chrome, but no packages. Add part of a name to run only those tests, like `node tests/run.mjs picker`. If Chrome is somewhere unusual, set `CHROME` to its path. Run `sh build.sh` first, because the tests use the files in `dist/`.
 
 ## License
 

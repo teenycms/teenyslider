@@ -1,0 +1,13 @@
+/* FAQ: question cards that open */
+:where(.ts--faq .ts__slide) { box-sizing: border-box; min-height: 150px; background: var(--ts-surface); }
+:where(.ts--faq .ts__slide > :first-child) { margin: 0; font-size: 1.1em; line-height: 1.35; }
+:where(.ts__ask) {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; box-sizing: border-box; width: 100%; padding: 22px;
+  border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-align: start; cursor: pointer;
+}
+:where(.ts__ask)::after { content: "+"; flex: none; width: 1em; color: var(--ts-accent); font: 700 1.5em/0.9 system-ui, sans-serif; text-align: center; transition: rotate 0.25s var(--ts-ease); }
+:where(.ts__ask[aria-expanded="true"])::after { rotate: 45deg; }
+:where(.ts .ts__ask:focus-visible) { outline-offset: -4px; }
+:where(.ts__answer) { padding: 0 22px 22px; line-height: 1.6; }
+:where(.ts__answer > :first-child) { margin-top: 0; }
+:where(.ts__answer > :last-child) { margin-bottom: 0; }

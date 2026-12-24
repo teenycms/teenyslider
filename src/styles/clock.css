@@ -1,0 +1,8 @@
+/* Clock wipe: the next slide sweeps round like a clock hand */
+@property --ts-hand { syntax: "<angle>"; inherits: false; initial-value: 360deg; }
+:where(.ts--clock .ts__slide) { transition: opacity 0s calc(var(--ts-speed) * 1.8); } /* the old slide stays until the hand has gone round */
+:where(.ts--clock .ts__slide.is-active) {
+  transition: none; animation: ts-clock calc(var(--ts-speed) * 1.8) ease-in-out;
+  mask-image: conic-gradient(#000 var(--ts-hand), transparent calc(var(--ts-hand) + 0.4deg));
+}
+@keyframes ts-clock { from { --ts-hand: 0deg; } }

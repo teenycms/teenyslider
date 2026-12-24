@@ -1,0 +1,7 @@
+/* Rows: a carousel two or more rows high */
+:where(.ts--rows) { --ts-ratio: 4 / 3; --ts-gap: 12px; }
+:where(.ts__col) { display: grid; align-content: start; gap: var(--ts-gap); }
+:where(.ts--rows .ts__slide) { border-radius: 0; overflow: visible; }
+:where(.ts__col > *) { position: relative; box-sizing: border-box; width: 100%; min-width: 0; margin: 0; border-radius: var(--ts-radius); overflow: hidden; }
+:where(.ts__col img) { display: block; width: 100%; aspect-ratio: var(--ts-ratio); object-fit: cover; user-select: none; -webkit-user-drag: none; }
+:where(.ts__col figcaption) { padding: 30px 14px 10px; font-size: 0.9em; opacity: 1; translate: 0; }

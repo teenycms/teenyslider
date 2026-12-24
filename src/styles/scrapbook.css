@@ -1,0 +1,24 @@
+/* Scrapbook: taped photos on kraft paper pages. A slide can hold one to three photos and a note */
+:where(.ts--scrapbook) { --ts-ratio: 4 / 3; }
+:where(.ts--scrapbook .ts__view) { overflow: clip; border-radius: 6px; box-shadow: 0 12px 30px rgba(60, 40, 20, 0.25); }
+:where(.ts--scrapbook .ts__slide) {
+  box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; align-items: center; gap: clamp(18px, 4cqi, 40px);
+  min-height: clamp(300px, 58cqi, 540px); padding: clamp(28px, 5cqi, 56px) clamp(20px, 9cqi, 80px); border-radius: 0; color: #3b2c1e;
+  background: linear-gradient(90deg, rgba(70, 45, 20, 0.28), transparent 5%), repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.09) 0 1px, transparent 1px 5px), #cfae83;
+  transform: translateX(calc(clamp(-1, var(--o), 1) * 60px)) rotate(calc(clamp(-1, var(--o), 1) * 2deg));
+}
+:where(.ts__snap) { position: relative; box-sizing: border-box; width: min(72cqi, 420px); border: 10px solid #fdfaf3; box-shadow: 0 6px 16px rgba(50, 30, 10, 0.35); rotate: -2.5deg; }
+:where(.ts__snap + .ts__snap) { rotate: 3deg; }
+:where(.ts__snap + .ts__snap + .ts__snap) { rotate: -1deg; }
+:where(.ts--scrapbook .ts__slide:has(> .ts__snap + .ts__snap) > .ts__snap) { width: min(36cqi, 300px); }
+:where(.ts__snap img) { display: block; width: 100%; aspect-ratio: var(--ts-ratio); object-fit: cover; user-select: none; -webkit-user-drag: none; }
+:where(.ts--scrapbook .ts__slide > :not(.ts__snap)) {
+  position: relative; max-width: 260px; margin: 0; padding: 14px 18px; opacity: 1; translate: 0; rotate: 1.5deg; color: inherit;
+  background: #fdf3b4; box-shadow: 0 4px 10px rgba(50, 30, 10, 0.25); font: 1.1rem/1.45 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+}
+:where(.ts--scrapbook .ts__slide > *)::before { /* tape */
+  content: ""; position: absolute; top: -21px; left: 50%; z-index: 1; width: 84px; height: 24px; margin-left: -42px; rotate: -3deg;
+  background: rgba(240, 232, 200, 0.78); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+:where(.ts--scrapbook .ts__slide > :not(.ts__snap))::before { top: -11px; }
+@container (max-width: 480px) { :where(.ts--scrapbook .ts__slide > :not(.ts__snap)) { font-size: 0.95rem; } }

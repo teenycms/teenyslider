@@ -1,0 +1,17 @@
+/* Chat: a conversation in bubbles */
+:where(.ts__chat) { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+:where(.ts__chat .ts__slide) { box-sizing: border-box; max-width: min(80%, 460px); margin: 0; padding: 11px 17px; border-radius: 20px 20px 20px 5px; background: var(--ts-surface); line-height: 1.5; }
+:where(.ts__chat .ts__slide[data-me]) { align-self: flex-end; border-radius: 20px 20px 5px 20px; background: var(--ts-accent); color: #111; }
+:where(.ts__chat [data-name])::before { content: attr(data-name); display: block; font-size: 0.8em; font-weight: 700; opacity: 0.8; }
+:where(.ts__chat .ts__slide > img) { width: 100%; border-radius: 12px; }
+:where(.is-live .ts__slide:not(.is-active)) { opacity: 0; }
+:where(.is-live .ts__slide.is-active) { animation: ts-pop 0.35s var(--ts-ease); }
+/* While someone types, the bubble shows three dots in place of its text. */
+:where(.is-live .ts__slide.is-typing) { opacity: 1; color: transparent; }
+:where(.is-live .ts__slide.is-typing > *) { visibility: hidden; }
+:where(.ts__slide.is-typing)::after {
+  content: ""; position: absolute; top: 50%; left: 20px; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: #777; color: #777;
+  box-shadow: 14px 0, 28px 0; animation: ts-typing 0.7s ease-in-out infinite alternate;
+}
+@keyframes ts-pop { from { transform: scale(0.92); } }
+@keyframes ts-typing { to { opacity: 0.35; } }

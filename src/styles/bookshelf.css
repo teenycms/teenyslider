@@ -1,0 +1,29 @@
+/* Bookshelf: spines you pull out to see the cover */
+:where(.ts--bookshelf) { --h: var(--ts-h, clamp(220px, 44cqi, 340px)); --ts-radius: 3px; }
+:where(.ts--bookshelf .ts__view) {
+  padding: 34px clamp(14px, 8cqi, 70px) 26px; border-radius: 8px; background: linear-gradient(#a8713f, #8a5930) 0 100% / 100% 26px no-repeat, linear-gradient(#4c2f1b, #6a4427);
+  box-shadow: inset 0 0 0 10px #8a5930, inset 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+:where(.ts--bookshelf .ts__track) { display: flex; justify-content: center; align-items: flex-end; gap: 3px; height: var(--h); }
+:where(.ts--bookshelf .ts__slide) {
+  --c: #7d2e2e; flex: 0 1 54px; height: 92%; background: var(--c); color: #f7ead0; cursor: pointer; box-shadow: inset 5px 0 8px rgba(255, 255, 255, 0.14), inset -5px 0 8px rgba(0, 0, 0, 0.3);
+  transition: flex-basis var(--ts-speed) var(--ts-ease), height var(--ts-speed) var(--ts-ease);
+}
+:where(.ts--bookshelf .ts__slide:nth-child(5n + 2)) { --c: #2d4a5e; height: 84%; }
+:where(.ts--bookshelf .ts__slide:nth-child(5n + 3)) { --c: #39573c; height: 96%; }
+:where(.ts--bookshelf .ts__slide:nth-child(5n + 4)) { --c: #8a5a1c; height: 88%; }
+:where(.ts--bookshelf .ts__slide:nth-child(5n)) { --c: #4e3a63; height: 80%; }
+:where(.ts--bookshelf .ts__slide:not(.is-active):hover) { height: 100%; }
+:where(.ts--bookshelf .ts__slide.is-active) { flex: 0 0 calc(var(--h) * 0.68); height: 100%; cursor: auto; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5); }
+:where(.ts__spine) {
+  position: absolute; inset: 14px 0; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; overflow: hidden; white-space: nowrap;
+  font: 600 clamp(12px, 2.2cqi, 17px)/1 Georgia, serif; border-block: 2px solid rgba(247, 234, 208, 0.45);
+}
+:where(.ts--bookshelf .ts__slide > :not(.ts__spine)) { opacity: 0; transition: opacity var(--ts-speed); }
+:where(.ts--bookshelf .ts__slide > img) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+:where(.ts--bookshelf .is-active > :not(.ts__spine)) { opacity: 1; }
+:where(.ts--bookshelf .is-active > .ts__spine) { visibility: hidden; }
+@container (max-width: 560px) {
+  :where(.ts--bookshelf .ts__view:has(.ts__arrow)) { margin-bottom: 56px; }
+  :where(.ts--bookshelf .ts__arrow) { top: auto; bottom: -54px; translate: 0; } /* off the books */
+}

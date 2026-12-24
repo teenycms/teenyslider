@@ -1,0 +1,10 @@
+/* Prize wheel: spin it to pick a slide */
+:where(.ts--prize-wheel) { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px clamp(24px, 5%, 60px); overflow-x: clip; } /* the corners of a turning disc stick out */
+:where(.ts--prize-wheel .ts__view) { flex: 1 1 260px; min-width: 0; transition: opacity 0.3s; }
+:where(.ts--prize-wheel.is-spinning .ts__view) { opacity: 0.25; }
+:where(.ts__stand) { position: relative; flex: 0 1 340px; min-width: 250px; }
+:where(.ts__stand)::before { content: ""; position: absolute; top: -8px; left: 50%; z-index: 2; margin-left: -13px; border: solid transparent; border-width: 26px 13px 0; border-top-color: #222; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3)); }
+:where(.ts__disc) { position: relative; aspect-ratio: 1; border: 9px solid #2b2b2b; border-radius: 50%; color: #222; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25); transition: rotate 0.5s var(--ts-ease); }
+:where(.is-spinning .ts__disc) { transition: rotate 4s cubic-bezier(0.12, 0.7, 0.1, 1); }
+:where(.ts__disc span) { position: absolute; inset: 0; display: grid; justify-items: center; padding-top: 9%; font: 700 clamp(11px, 3.6cqi, 15px)/1.1 system-ui, sans-serif; writing-mode: horizontal-tb; }
+:where(.ts__whirl) { position: absolute; inset: 0; margin: auto; width: 82px; height: 82px; padding: 0; border: 5px solid #fff; border-radius: 50%; background: #222; color: #fff; font: 700 17px/1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }

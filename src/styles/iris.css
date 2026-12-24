@@ -1,0 +1,5 @@
+/* Iris: the next slide opens from a circle */
+:where(.ts--iris .ts__view) { overflow: clip; border-radius: var(--ts-radius); }
+:where(.ts--iris .ts__slide) { border-radius: 0; transition: opacity 0s calc(var(--ts-speed) * 1.6); } /* the old slide stays until the circle has covered it */
+:where(.ts--iris .ts__slide.is-active) { transition: none; animation: ts-iris calc(var(--ts-speed) * 1.6) cubic-bezier(0.6, 0, 0.4, 1); }
+@keyframes ts-iris { from { clip-path: circle(0); } to { clip-path: circle(72%); } }

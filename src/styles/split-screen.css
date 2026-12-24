@@ -1,0 +1,13 @@
+/* Split screen: photo and text that move in opposite directions */
+:where(.ts--split-screen .ts__view) { overflow: clip; border-radius: var(--ts-radius); }
+:where(.ts--split-screen .ts__slide) { display: grid; border-radius: 0; transition: none; }
+:where(.ts--split-screen .ts__slide > *) { min-width: 0; margin: 0; transform: translateX(calc(clamp(-1, var(--o), 1) * -100%)); transition: transform var(--move, calc(var(--ts-speed) * 1.4)) cubic-bezier(0.7, 0, 0.2, 1); }
+:where(.ts--split-screen .ts__slide > :first-child) { transform: translateX(calc(clamp(-1, var(--o), 1) * 100%)); }
+:where(.ts--split-screen .ts__slide > :not(img)) { display: grid; align-content: center; padding: clamp(24px, 6cqi, 64px); background: var(--ts-paper, #f0ede6); color: var(--ts-paper-fg, #222); }
+:where(.ts--split-screen .ts__slide > :not(img) > *) { margin: 0 0 12px; }
+@container (min-width: 600px) {
+  :where(.ts--split-screen .ts__slide) { grid-template-columns: 1fr 1fr; }
+  :where(.ts--split-screen .ts__slide > img) { height: 100%; aspect-ratio: 1; }
+  :where(.ts--split-screen .ts__slide > *) { transform: translateY(calc(clamp(-1, var(--o), 1) * -100%)); }
+  :where(.ts--split-screen .ts__slide > :first-child) { transform: translateY(calc(clamp(-1, var(--o), 1) * 100%)); }
+}

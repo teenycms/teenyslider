@@ -1,0 +1,13 @@
+/* 3D ring: photos in a circle that turns */
+:where(.ts--ring) { --ts-ratio: 3 / 4; --w: min(34cqi, 260px); --step: calc(360deg / var(--n)); --rad: calc(var(--w) * 0.56 / tan(180deg / max(var(--n), 5))); }
+:where(.ts--ring .ts__view) { overflow: clip; padding: 30px 0 40px; perspective: 1300px; }
+:where(.ts--ring .ts__track) {
+  isolation: auto; transform-style: preserve-3d; transition: transform calc(var(--ts-speed) * 1.4) var(--ts-ease);
+  transform: translateZ(calc(var(--rad) * -1)) rotateX(-6deg) rotateY(calc(var(--turn, 0) * var(--step) * -1));
+}
+:where(.ts--ring .ts__slide) {
+  width: var(--w); justify-self: center; cursor: pointer; transform: rotateY(calc(var(--k) * var(--step))) translateZ(var(--rad));
+  filter: brightness(calc(1.08 - min(var(--a), 4) * 0.16)); transition: filter var(--ts-speed);
+}
+:where(.ts--ring .ts__slide.is-active) { cursor: auto; }
+:where(.ts--ring .ts__arrow) { z-index: 6; }

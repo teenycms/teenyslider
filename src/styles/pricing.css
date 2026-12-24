@@ -1,0 +1,19 @@
+/* Pricing: plan cards, with one that stands out */
+:where(.ts--pricing .ts__track) { padding-block: 18px 6px; }
+:where(.ts--pricing .ts__slide) {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 28px 24px 24px; overflow: visible;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+:where(.ts--pricing .ts__slide > *) { margin: 0; }
+:where(.ts--pricing .ts__slide > :last-child) { margin-top: auto; }
+:where(.ts--pricing ul) { display: grid; gap: 8px; padding: 0 0 8px; list-style: none; }
+:where(.ts--pricing li) { position: relative; padding-inline-start: 26px; }
+:where(.ts--pricing li)::before {
+  content: ""; position: absolute; top: 0.35em; inset-inline-start: 3px; width: 6px; height: 11px; rotate: 45deg;
+  border: solid var(--ts-accent); border-width: 0 2.5px 2.5px 0;
+}
+:where(.ts--pricing [data-featured]) { border: 2px solid var(--ts-accent); background: var(--ts-surface); }
+:where(.ts--pricing [data-featured]:not([data-featured=""]))::before {
+  content: attr(data-featured); position: absolute; top: -14px; inset-inline-start: 22px; padding: 4px 12px; border-radius: 20px;
+  background: var(--ts-accent); color: #111; font: 700 12px/1.5 system-ui, sans-serif;
+}

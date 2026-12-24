@@ -1,0 +1,8 @@
+/* Dissolve: the next slide grows out of a pattern of dots */
+@property --ts-dot { syntax: "<length>"; inherits: false; initial-value: 26px; }
+:where(.ts--dissolve .ts__slide) { transition: opacity 0s calc(var(--ts-speed) * 1.7); } /* the old slide stays until the dots have covered it */
+:where(.ts--dissolve .ts__slide.is-active) {
+  transition: none; animation: ts-dissolve calc(var(--ts-speed) * 1.7) ease-in;
+  mask: radial-gradient(circle, #000 var(--ts-dot), transparent calc(var(--ts-dot) + 1px)) 50% 50% / 30px 30px;
+}
+@keyframes ts-dissolve { from { --ts-dot: 0px; } }

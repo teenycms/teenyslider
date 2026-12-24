@@ -16,7 +16,7 @@ add('gallery', {
         inner.dataset.counter = '';
         inner.dataset.label = root.getAttribute('aria-label');
         inner.append(...slides.map(x => {
-          const c = x.cloneNode(true);
+          const c = twin(x);
           ['tabindex', 'role', 'aria-label', 'class'].forEach(a => c.removeAttribute(a));
           return c;
         }));

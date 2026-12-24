@@ -1,0 +1,22 @@
+/* Boarding pass: travel cards with a stub */
+:where(.ts--boarding-pass .ts__view) { padding-top: 6px; }
+:where(.ts--boarding-pass .ts__slide) {
+  box-sizing: border-box; width: min(100%, 720px); justify-self: center; padding: 38px clamp(18px, 4cqi, 34px) 22px; border-radius: 16px; overflow: visible; background: linear-gradient(#1f5f8b 12px, #fff 12px); color: #1d2b3a;
+  box-shadow: 0 10px 30px rgba(20, 40, 60, 0.18); transition: opacity 0.3s 0.45s; /* wait for the stub to tear */
+}
+:where(.ts--boarding-pass .ts__slide:has(> .ts__tail)) { padding-inline-end: calc(clamp(110px, 25cqi, 176px) + 20px); }
+:where(.ts__route) { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font-size: clamp(1.5rem, 6.4cqi, 2.6rem); line-height: 1; }
+:where(.ts__route svg) { flex: none; width: 0.8em; fill: #1f5f8b; }
+:where(.ts--boarding-pass:dir(rtl) .ts__route svg) { scale: -1 1; }
+:where(.ts--boarding-pass dl) { display: flex; flex-wrap: wrap; gap: 14px clamp(16px, 4cqi, 32px); margin: 0; }
+:where(.ts--boarding-pass dl > div) { display: grid; }
+:where(.ts--boarding-pass dt) { font-size: 12px; opacity: 0.8; }
+:where(.ts--boarding-pass dd) { margin: 0; font-weight: 700; }
+:where(.ts--boarding-pass .ts__slide > p:not(.ts__route)) { margin: 14px 0 0; }
+:where(.ts__tail) {
+  position: absolute; inset-block: 0; inset-inline-end: 0; display: grid; align-content: center; justify-items: center; gap: 14px; box-sizing: border-box; width: clamp(110px, 25cqi, 176px); padding: 24px 10px 12px;
+  border-start-end-radius: 16px; border-end-end-radius: 16px; background: repeating-linear-gradient(#9db3c4 0 6px, transparent 6px 11px) 0 12px / 2px 100% no-repeat, linear-gradient(#1f5f8b 12px, #fff 12px); transform-origin: 0 100%;
+}
+:where(.ts__tail .ts__route) { gap: 6px; margin: 0; font-size: clamp(0.9rem, 3cqi, 1.2rem); }
+:where(.ts__tail i) { width: 74%; height: 54px; background: repeating-linear-gradient(90deg, #1d2b3a 0 2px, transparent 2px 5px, #1d2b3a 5px 6px, transparent 6px 10px, #1d2b3a 10px 13px, transparent 13px 15px); }
+:where(.ts--boarding-pass:dir(rtl) .ts__tail) { background-position: 100% 12px, 0 0; }

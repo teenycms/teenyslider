@@ -1,0 +1,20 @@
+/* Photo album: a book with a photo on each page */
+:where(.ts--photo-album) { --ts-ratio: 4 / 5; --turn: calc(var(--ts-speed) * 1.9); }
+:where(.ts--photo-album .ts__view) { padding: 12px; border-radius: 10px; background: #4a3328; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3); }
+:where(.ts--photo-album .ts__track) { grid-template-columns: 1fr 1fr; perspective: 2400px; }
+/* The spreads step aside, so all pages stack and turn in one space. */
+:where(.ts--photo-album .ts__slide) { display: contents; }
+:where(.ts__page) {
+  position: relative; grid-area: 1 / 1; z-index: calc(50 + var(--o)); display: grid; box-sizing: border-box; min-width: 0; padding: clamp(8px, 3cqi, 30px); background: #f6f0e2; color: #3a2c20; backface-visibility: hidden;
+  transform-origin: 100% 50%; transform: rotateY(calc(clamp(0, var(--o), 1) * 180deg)); transition: transform var(--turn) cubic-bezier(0.5, 0, 0.3, 1);
+}
+:where(.ts__page + .ts__page) { grid-area: 1 / 2; z-index: calc(50 - var(--o)); transform-origin: 0 50%; transform: rotateY(calc(clamp(-1, var(--o), 0) * 180deg)); }
+:where(.ts__page)::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(270deg, rgba(60, 35, 15, 0.32), transparent 14%); }
+:where(.ts__page + .ts__page)::after { background: linear-gradient(90deg, rgba(60, 35, 15, 0.32), transparent 14%); }
+:where(.ts__page > *) { min-width: 0; margin: 0; }
+:where(.ts__page img) { display: block; box-sizing: border-box; width: 100%; aspect-ratio: var(--ts-ratio); object-fit: cover; border: clamp(3px, 0.8cqi, 7px) solid #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); user-select: none; -webkit-user-drag: none; }
+:where(.ts__page figcaption) { position: static; padding: 10px 2px 0; background: none; color: inherit; opacity: 1; translate: 0; font: clamp(0.75rem, 2.2cqi, 1.05rem)/1.35 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; text-align: center; }
+:where(.ts--photo-album:dir(rtl) .ts__page) { transform-origin: 0 50%; transform: rotateY(calc(clamp(0, var(--o), 1) * -180deg)); }
+:where(.ts--photo-album:dir(rtl) .ts__page + .ts__page) { transform-origin: 100% 50%; transform: rotateY(calc(clamp(-1, var(--o), 0) * -180deg)); }
+:where(.ts--photo-album:dir(rtl) .ts__page)::after { background: linear-gradient(90deg, rgba(60, 35, 15, 0.32), transparent 14%); }
+:where(.ts--photo-album:dir(rtl) .ts__page + .ts__page)::after { background: linear-gradient(270deg, rgba(60, 35, 15, 0.32), transparent 14%); }

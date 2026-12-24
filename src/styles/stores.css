@@ -1,0 +1,8 @@
+/* Stores: branch cards with address, hours and directions */
+:where(.ts--stores) { --ts-ratio: 3 / 2; }
+:where(.ts--stores .ts__slide) { display: flex; flex-direction: column; align-items: flex-start; background: var(--ts-surface); }
+:where(.ts--stores .ts__slide > :not(img)) { margin: 0; padding: 0 20px 10px; }
+:where(.ts--stores .ts__slide > img + :not(img), .ts--stores .ts__slide > :first-child:not(img)) { padding-top: 18px; }
+:where(.ts--stores address) { font-style: normal; line-height: 1.5; }
+:where(.ts--stores .ts__slide > .ts__way) { margin: auto 20px 20px; padding: 10px 18px; border: 2px solid; border-radius: 30px; color: inherit; font-weight: 700; text-decoration: none; }
+:where(.ts__way:hover) { text-decoration: underline; }

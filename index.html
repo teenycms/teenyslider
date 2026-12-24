@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TeenySlider: 42 sliders, carousels and galleries from one attribute</title>
-<meta name="description" content="TeenySlider is a zero-dependency slider, carousel and gallery library. 42 styles from one HTML attribute, accessible and smooth on touch. The 20 core styles are under 10 KB gzipped.">
+<title>TeenySlider: 82 sliders, carousels and galleries from one attribute</title>
+<meta name="description" content="TeenySlider is a zero-dependency slider, carousel and gallery library. 82 styles from one HTML attribute, accessible and smooth on touch. The 20 core styles are under 10 KB gzipped.">
 <meta property="og:title" content="TeenySlider">
-<meta property="og:description" content="42 sliders, carousels and galleries from one HTML attribute. Zero dependencies, core under 10 KB.">
+<meta property="og:description" content="82 sliders, carousels and galleries from one HTML attribute. Zero dependencies, core under 10 KB.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -103,6 +103,8 @@
   .logo-item { font: 700 26px var(--head); letter-spacing: -0.03em; white-space: nowrap; opacity: 0.75; }
   .logo-item:nth-child(3n) { font-family: Georgia, serif; font-style: italic; }
   .logo-item:nth-child(4n) { font-family: var(--mono); font-size: 21px; }
+  .stage .ts--picker { max-width: 220px; margin: auto; }
+  .stage .ts--parallax h3 { font-size: clamp(2rem, 6vw, 3.6rem); }
   .stage :is(.ts--typewriter, .ts--headline) { display: block; font: 700 clamp(2rem, 5vw, 3.2rem)/1.2 var(--head); }
   .p-stat { font: 700 1em var(--head); } .p-stat + span { color: var(--muted); }
 
@@ -175,17 +177,17 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="tag">v1.1.2 &middot; Apache-2.0</span>
-      <h1>42 sliders.<br>One <em>attribute.</em></h1>
+      <span class="tag">v1.1.3 &middot; Apache-2.0</span>
+      <h1>82 sliders.<br>One <em>attribute.</em></h1>
       <p class="lead">Carousels, coverflow, a 3D cube, social stories, a split-flap board, a page-turning book, a slot machine, product swatches, testimonials and full-screen galleries. Pick a style with <code>data-teeny-slider</code> and you are done. No dependencies, no build step.</p>
       <div class="cta">
         <a class="btn btn--accent" href="#playground">Try the playground</a>
         <a class="btn" href="https://github.com/teenycms/teenyslider">View on GitHub</a>
       </div>
       <div class="stats">
-        <span><b>9.3 KB</b> core, gzipped</span>
+        <span><b>9.9 KB</b> core, gzipped</span>
         <span><b>0</b> dependencies</span>
-        <span><b>42</b> styles</span>
+        <span><b>82</b> styles</span>
         <span>Keyboard &amp; screen readers</span>
       </div>
     </div>
@@ -205,7 +207,7 @@
 
 <section class="block" id="playground">
   <div class="wrap">
-    <h2 class="sec-title">Try all 42 styles here</h2>
+    <h2 class="sec-title">Try all 82 styles here</h2>
     <p class="sec-lead">Pick a style, flip the options, then copy the HTML. What you see here is exactly what the snippet gives you.</p>
 
     <div class="chips" role="group" aria-label="Slider style" id="chips"></div>
@@ -237,6 +239,9 @@
           <select><option value="">Auto</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
         <label class="opt" data-k="masonry">Masonry <input type="checkbox"></label>
         <label class="opt" data-k="reverse">Reverse <input type="checkbox"></label>
+        <label class="opt" data-k="wheel">Mouse wheel <input type="checkbox"></label>
+        <label class="opt" data-k="free">Free scroll <input type="checkbox"></label>
+        <label class="opt" data-k="autoHeight">Auto height <input type="checkbox"></label>
         <label class="opt" data-k="device">Device
           <select><option value="">Browser</option><option value="phone">Phone</option><option value="laptop">Laptop</option></select></label>
         <hr style="width:100%;border:0;border-top:2px solid var(--ink);margin:4px 0">
@@ -292,7 +297,7 @@
 <section class="block" id="usage">
   <div class="wrap">
     <h2 class="sec-title">How to add it to your site</h2>
-    <p class="sec-lead">Download the two files from <code>dist/</code>, or load them from jsDelivr. To load less, start with Core (<code>teenyslider.core.min.css</code> and <code>.js</code>, 20 styles, 9.3 KB) and add only the packs you need after it: <code>teenyslider.shop</code>, <code>.text</code>, <code>.photo</code> or <code>.fun</code>. Or pick single styles in the <a href="#builder">bundle builder</a>.</p>
+    <p class="sec-lead">Download the two files from <code>dist/</code>, or load them from jsDelivr. To load less, start with Core (<code>teenyslider.core.min.css</code> and <code>.js</code>, 20 styles, 9.9 KB) and add only the packs you need after it: <code>teenyslider.shop</code>, <code>.text</code>, <code>.photo</code> or <code>.fun</code>. Or pick single styles in the <a href="#builder">bundle builder</a>.</p>
     <div class="steps">
       <div class="step">
         <h3><span>1</span>Add the files</h3>
@@ -330,7 +335,7 @@
       <table>
         <thead><tr><th>Attribute</th><th>What it does</th></tr></thead>
         <tbody>
-          <tr><td><code>data-teeny-slider</code></td><td>The style: <code>slide</code>, <code>fade</code>, <code>carousel</code>, <code>filmstrip</code>, <code>thumbs</code>, <code>thumbs-vertical</code>, <code>autoplay</code>, <code>zoom</code>, <code>product</code>, <code>feature</code>, <code>coverflow</code>, <code>stack</code>, <code>compare</code>, <code>ticker</code>, <code>gallery</code>, <code>flap</code>, <code>stories</code>, <code>cube</code>, <code>accordion</code>, <code>polaroid</code>, <code>product-overlay</code>, <code>product-swatch</code>, <code>quote</code>, <code>typewriter</code>, <code>stats</code>, <code>pinboard</code>, <code>contact-sheet</code>, <code>device</code>, <code>page-flip</code>, <code>slot-machine</code>, <code>product-card</code>, <code>product-hotspot</code>, <code>product-thumbs</code>, <code>headline</code>, <code>news</code>, <code>timeline</code>, <code>postcard</code>, <code>projector</code>, <code>magnifier</code>, <code>retro-tv</code>, <code>scratch-card</code>, <code>card-hand</code></td></tr>
+          <tr><td><code>data-teeny-slider</code></td><td>The style: <code>slide</code>, <code>fade</code>, <code>carousel</code>, <code>filmstrip</code>, <code>thumbs</code>, <code>thumbs-vertical</code>, <code>autoplay</code>, <code>zoom</code>, <code>product</code>, <code>feature</code>, <code>coverflow</code>, <code>stack</code>, <code>compare</code>, <code>ticker</code>, <code>gallery</code>, <code>flap</code>, <code>stories</code>, <code>cube</code>, <code>accordion</code>, <code>polaroid</code>, <code>product-overlay</code>, <code>product-swatch</code>, <code>quote</code>, <code>typewriter</code>, <code>stats</code>, <code>pinboard</code>, <code>contact-sheet</code>, <code>device</code>, <code>page-flip</code>, <code>slot-machine</code>, <code>product-card</code>, <code>product-hotspot</code>, <code>product-thumbs</code>, <code>headline</code>, <code>news</code>, <code>timeline</code>, <code>postcard</code>, <code>projector</code>, <code>magnifier</code>, <code>retro-tv</code>, <code>scratch-card</code>, <code>card-hand</code>, <code>pricing</code>, <code>steps</code>, <code>faq</code>, <code>scrapbook</code>, <code>museum-wall</code>, <code>compare-vertical</code>, <code>bookshelf</code>, <code>ring</code>, <code>curtain</code>, <code>blinds</code>, <code>vertical</code>, <code>rows</code>, <code>video</code>, <code>parallax</code>, <code>drift</code>, <code>picker</code>, <code>swipe-cards</code>, <code>panorama</code>, <code>dissolve</code>, <code>particles</code>, <code>menu</code>, <code>countdown</code>, <code>coupon</code>, <code>gift-box</code>, <code>chat</code>, <code>team</code>, <code>schedule</code>, <code>honeycomb</code>, <code>prize-wheel</code>, <code>boarding-pass</code>, <code>split-screen</code>, <code>bento</code>, <code>hover-list</code>, <code>comparison</code>, <code>stores</code>, <code>photo-album</code>, <code>instant-camera</code>, <code>iris</code>, <code>clock</code>, <code>memory</code></td></tr>
           <tr><td><code>data-autoplay</code></td><td>Turn on autoplay. A number sets the delay in ms. <code>"false"</code> turns it off.</td></tr>
           <tr><td><code>data-loop</code></td><td>Wrap from the last slide back to the first.</td></tr>
           <tr><td><code>data-per-view</code></td><td>Slides per view, with optional container breakpoints: <code>"1 560:2 900:3"</code>.</td></tr>
@@ -344,12 +349,27 @@
           <tr><td><code>data-masonry</code></td><td>Masonry layout for the gallery.</td></tr>
           <tr><td><code>data-device</code>, <code>data-url</code></td><td>The device frame: <code>"phone"</code> or <code>"laptop"</code> (a browser window if left out), and the browser's address bar text.</td></tr>
           <tr><td><code>data-badge</code></td><td>On a <code>product-card</code> slide: a corner label such as "Sale".</td></tr>
+          <tr><td><code>data-wheel</code></td><td>The mouse wheel changes slides. At both ends the page scrolls on.</td></tr>
+          <tr><td><code>data-free</code></td><td>Sliding styles scroll freely, without snapping to a slide.</td></tr>
+          <tr><td><code>data-auto-height</code></td><td>The slider grows and shrinks to fit its slide.</td></tr>
+          <tr><td><code>data-rows</code>, <code>data-depth</code></td><td>How many rows <code>rows</code> has, and how fast a <code>parallax</code> layer moves (1 is normal).</td></tr>
+          <tr><td><code>data-play</code></td><td><code>video</code> starts the slide you are on by itself, without sound.</td></tr>
+          <tr><td><code>data-value</code>, <code>data-name</code></td><td>The first choice of a <code>picker</code>, and the form field that sends it.</td></tr>
+          <tr><td><code>data-yes</code>, <code>data-no</code>, <code>data-done</code>, <code>data-again</code></td><td>The words on <code>swipe-cards</code>.</td></tr>
+          <tr><td><code>data-address</code></td><td>On a <code>stores</code> slide: shows the address and adds a directions link.</td></tr>
+          <tr><td><code>data-ends</code></td><td>On a <code>countdown</code> slide: when the offer ends, such as <code>"2027-01-31T23:59"</code>.</td></tr>
+          <tr><td><code>data-code</code></td><td>On a <code>coupon</code> slide: the code behind the stub.</td></tr>
+          <tr><td><code>data-me</code>, <code>data-name</code></td><td>On a <code>chat</code> message: puts it on your side, or shows who wrote it.</td></tr>
+          <tr><td><code>data-bio</code></td><td>Inside a <code>team</code> slide: the element for the back of the card.</td></tr>
+          <tr><td><code>data-from</code>, <code>data-to</code></td><td>On a <code>boarding-pass</code> slide: the route.</td></tr>
+          <tr><td><code>data-featured</code></td><td>On a <code>pricing</code> slide: the plan that stands out, with an optional label such as "Most popular".</td></tr>
+          <tr><td><code>data-back</code>, <code>data-next</code></td><td>The button text for <code>steps</code>.</td></tr>
           <tr><td><code>data-pin="30 45"</code></td><td>Inside a <code>product-hotspot</code> slide: pins the element 30% from the left and 45% from the top.</td></tr>
           <tr><td><code>data-info</code></td><td>On one child of <code>product-thumbs</code>: the details column beside the photos.</td></tr>
           <tr><td><code>data-tag</code>, <code>data-cover</code></td><td>The label in front of <code>news</code>, and the words on the <code>scratch-card</code> silver.</td></tr>
           <tr><td><code>data-zoom</code>, <code>data-large</code></td><td>The <code>magnifier</code> strength (default 2.5), and on a slide a bigger photo for the lens.</td></tr>
           <tr><td><code>data-color</code></td><td>On a <code>product-swatch</code> slide: the colour of its swatch button.</td></tr>
-          <tr><td><code>data-title</code>, <code>data-text</code>, <code>data-thumb</code></td><td>On a slide: the feature tab text, swatch name or timeline date, or a smaller thumbnail image.</td></tr>
+          <tr><td><code>data-title</code>, <code>data-text</code>, <code>data-thumb</code></td><td>On a slide: the feature tab text, swatch name, timeline date, step name or book title, or a smaller thumbnail image.</td></tr>
         </tbody>
       </table>
     </div>
@@ -390,7 +410,7 @@ teenyslider.init(container); // set up sliders added later</pre>
 
 <footer>
   <div class="wrap">
-    <span>TeenySlider v1.1.2 &middot; Apache-2.0 &middot; Photos from <a href="https://picsum.photos">Lorem Picsum</a> / Unsplash</span>
+    <span>TeenySlider v1.1.3 &middot; Apache-2.0 &middot; Photos from <a href="https://picsum.photos">Lorem Picsum</a> / Unsplash</span>
     <span><a href="https://github.com/teenycms/teenyslider">GitHub</a> &middot; <a href="https://teenycms.github.io/teenykit/">TeenyKit</a> &middot; <a href="https://github.com/teenycms/teeny">Teeny CMS</a></span>
   </div>
 </footer>
@@ -402,10 +422,10 @@ teenyslider.init(container); // set up sliders added later</pre>
 
   // Each style: name, one-line pitch, which options apply, and its sample slides.
   const STYLES = {
-    slide: ['Slide', 'The classic. One photo at a time with captions.', 'arrows dots loop counter peek autoplay progress ratio',
+    slide: ['Slide', 'The classic. One photo at a time with captions.', 'arrows dots loop counter peek autoplay progress ratio wheel autoHeight',
       () => ['Golden hour', 'Quiet streets', 'By the water', 'Into the hills'].map((c, i) => `<figure><img src="${pic(i + 1)}" alt="${c}"><figcaption>${c}</figcaption></figure>`)],
     fade: ['Fade', 'Soft cross-fades between photos. Great for hero banners.', 'arrows dots loop counter autoplay progress ratio', () => imgs(5, 4)],
-    carousel: ['Carousel', 'Several slides per view, responsive to its own width.', 'arrows dots loop counter peek autoplay progress ratio perView', () => imgs(9, 8, 800, 600)],
+    carousel: ['Carousel', 'Several slides per view, responsive to its own width.', 'arrows dots loop counter peek autoplay progress ratio perView wheel free', () => imgs(9, 8, 800, 600)],
     filmstrip: ['Filmstrip', 'A strip of mixed-width photos. Drag it with the mouse.', 'arrows loop', () => [[600, 400], [400, 600], [700, 420], [500, 500], [620, 400], [420, 600], [700, 420]].map(([w, h], i) => `<img src="${pic(20 + i, w, h)}" alt="Film frame ${i + 1}">`)],
     thumbs: ['Thumbnails', 'Main photo with a thumbnail strip that follows along.', 'arrows loop counter autoplay progress ratio', () => imgs(30, 8)],
     'thumbs-vertical': ['Vertical thumbnails', 'Thumbnails in a column beside the photo.', 'arrows loop counter autoplay progress ratio', () => imgs(40, 7)],
@@ -444,7 +464,7 @@ teenyslider.init(container); // set up sliders added later</pre>
     typewriter: ['Typewriter', 'Types each word, then the next. Put it inside a heading.', 'loop',
       () => ['websites.', 'online shops.', 'blogs.', 'portfolios.'].map(w => `<span>${w}</span>`)],
     stats: ['Stats', 'Number cards that count up when they come into view.', 'arrows',
-      () => [['12,500+', 'Sites built'], ['9.3 KB', 'Core size'], ['42', 'Slider styles'], ['99.9%', 'Uptime']].map(([n, t]) => `<div><strong class="p-stat">${n}</strong><span>${t}</span></div>`)],
+      () => [['12,500+', 'Sites built'], ['9.9 KB', 'Core size'], ['82', 'Slider styles'], ['99.9%', 'Uptime']].map(([n, t]) => `<div><strong class="p-stat">${n}</strong><span>${t}</span></div>`)],
     pinboard: ['Pinboard', 'Prints pinned to a cork board. Click one to lift it.', 'arrows loop ratio',
       () => ['Market', 'Harbour', 'Rooftops', 'Tea farm', 'Night bus', 'Waterfall'].map((c, i) => `<figure><img src="${pic(144 + i, 600, 600)}" alt="${c}"><figcaption>${c}</figcaption></figure>`)],
     'contact-sheet': ['Contact sheet', 'Numbered film frames, the chosen one circled in red pencil.', 'arrows loop counter autoplay progress ratio', () => imgs(150, 6)],
@@ -472,7 +492,82 @@ teenyslider.init(container); // set up sliders added later</pre>
     magnifier: ['Magnifier', 'A lens over the photo. Hover, or press Magnify.', 'arrows loop counter ratio', () => imgs(197, 4, 1600, 900)],
     'retro-tv': ['Retro TV', 'Change the channel and get a burst of static.', 'arrows loop autoplay progress ratio', () => imgs(201, 5, 1000, 750)],
     'scratch-card': ['Scratch card', 'Rub the silver off to see the photo.', 'arrows dots loop counter ratio', () => imgs(206, 3)],
-    'card-hand': ['Hand of cards', 'Pick a card from the fan.', 'arrows dots loop counter ratio', () => imgs(209, 7, 500, 700)]
+    'card-hand': ['Hand of cards', 'Pick a card from the fan.', 'arrows dots loop counter ratio', () => imgs(209, 7, 500, 700)],
+    pricing: ['Pricing', 'Plan cards, with one that stands out.', 'arrows dots loop perView',
+      () => [['Starter', 'RM 0', ['One site', 'Community help']], ['Shop', 'RM 39 a month', ['Five sites', 'Online orders', 'Email help'], 'Most popular'], ['Studio', 'RM 99 a month', ['Twenty sites', 'Client logins', 'Phone help']]]
+        .map(([t, p, l, f]) => `<div class="p-info"${f ? ` data-featured="${f}"` : ''}><h3>${t}</h3><p class="price">${p}</p><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul><a href="#playground">Choose ${t}</a></div>`)],
+    steps: ['Steps', 'Numbered steps with Back and Next.', 'arrows',
+      () => [['Sign up', 'You only need an email address.'], ['Pick a look', 'You can change it later without losing anything.'], ['Go live', 'Send the link to a friend first.']]
+        .map(([t, d]) => `<div data-title="${t}"><h3>${t}</h3><p>${d}</p></div>`)],
+    faq: ['FAQ', 'Question cards. Press one to read the answer.', 'arrows dots loop perView',
+      () => [['Do you deliver on Sundays?', 'Yes, in Kuala Lumpur and Petaling Jaya.'], ['Can I change my order?', 'Call us any time before it leaves the shop.'], ['Are the boxes recyclable?', 'All of them are paper.'], ['Do you make sugar-free cakes?', 'We have two. Both need a day of notice.']]
+        .map(([q, a]) => `<div><h3>${q}</h3><p>${a}</p></div>`)],
+    scrapbook: ['Scrapbook', 'Taped photos and notes on paper pages.', 'arrows dots loop counter autoplay progress ratio',
+      () => ['Our first picnic. We forgot the plates.', 'Best noodles in town!', 'It rained all day.'].map((t, i) => `<div><img src="${pic(220 + i * 2, 800, 600)}" alt="Scrapbook photo ${i * 2 + 1}"><img src="${pic(221 + i * 2, 800, 600)}" alt="Scrapbook photo ${i * 2 + 2}"><p>${t}</p></div>`)],
+    'museum-wall': ['Museum wall', 'Framed pictures, with a light on the one you look at.', 'arrows loop counter autoplay progress ratio',
+      () => ['Still water, 1962', 'The long road, 1971', 'Morning, 1958', 'Harbour lights, 1980'].map((c, i) => `<figure><img src="${pic(228 + i, 1000, 750)}" alt="${c}"><figcaption>${c}</figcaption></figure>`)],
+    'compare-vertical': ['Before / after, up and down', 'Drag the line up or down, or use the arrow keys.', 'ratio', () => [`<img src="${pic(233, 1200, 675, '?grayscale')}" alt="Before">`, `<img src="${pic(233)}" alt="After">`]],
+    bookshelf: ['Bookshelf', 'Pick a spine to see the cover.', 'arrows loop counter',
+      () => ['Salt and Smoke', 'The Quiet Hill', 'Night Ferry', 'Paper Boats', 'A Year of Rain', 'Small Gardens'].map((t, i) => `<img data-title="${t}" src="${pic(234 + i, 500, 740)}" alt="${t}, book cover">`)],
+    ring: ['3D ring', 'Photos in a circle that turns.', 'arrows dots counter autoplay progress ratio', () => imgs(241, 8, 600, 800)],
+    curtain: ['Curtain', 'The slide changes behind a velvet curtain.', 'arrows dots loop counter autoplay progress ratio', () => imgs(250, 4)],
+    blinds: ['Blinds', 'The next photo opens in strips.', 'arrows dots loop counter autoplay progress ratio', () => imgs(255, 4)],
+    vertical: ['Vertical', 'Slides move up and down.', 'arrows dots loop counter autoplay progress ratio', () => imgs(260, 4)],
+    rows: ['Rows', 'A carousel two rows high.', 'arrows dots loop counter ratio perView', () => imgs(265, 12, 800, 600)],
+    video: ['Video', 'One video per slide. It stops when you leave.', 'arrows dots loop counter ratio',
+      () => ['flower', 'friday'].map((v, i) => `<video data-title="${v}" src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/${v}.mp4" poster="${pic(278 + i)}" preload="none"></video>`)],
+    parallax: ['Parallax', 'Layers that move at their own speed.', 'arrows dots loop counter autoplay progress ratio',
+      () => ['Go higher', 'Go further', 'Get lost'].map((t, i) => `<div><img src="${pic(281 + i, 1400, 788)}" alt="${t}"><h3 data-depth="1.6">${t}</h3></div>`)],
+    drift: ['Drift', 'Photos that float slowly past.', '', () => [[700, 500], [500, 600], [700, 500], [600, 600], [700, 480], [500, 620]].map(([w, h], i) => `<img src="${pic(285 + i, w, h)}" alt="Drifting photo ${i + 1}">`)],
+    picker: ['Picker', 'A wheel to choose one thing.', '', () => ['Extra small', 'Small', 'Medium', 'Large', 'Extra large'].map(t => `<span>${t}</span>`)],
+    'swipe-cards': ['Swipe cards', 'Answer yes or no to each card.', 'ratio',
+      () => ['Nasi lemak', 'Durian pancake', 'Laksa', 'Cendol'].map((t, i) => `<figure><img src="${pic(292 + i, 600, 750)}" alt="${t}"><figcaption>${t}</figcaption></figure>`)],
+    panorama: ['Panorama', 'A curved wall of photos around you.', 'arrows dots loop counter autoplay progress ratio', () => imgs(297, 8, 600, 800)],
+    dissolve: ['Dissolve', 'The next photo grows out of dots.', 'arrows dots loop counter autoplay progress ratio', () => imgs(306, 4)],
+    particles: ['Particles', 'The photo you leave breaks into squares.', 'arrows dots loop counter autoplay progress ratio', () => imgs(311, 4)],
+    menu: ['Restaurant menu', 'One page per course, with prices lined up.', '',
+      () => [['Starters', [['Prawn fritters', 'RM 14', 'Chilli and lime dip'], ['Corn soup', 'RM 11', 'With toasted bread']]], ['Mains', [['Beef rendang', 'RM 28', 'Slow cooked, with rice'], ['Grilled sea bass', 'RM 34', 'Tamarind sauce']]], ['Drinks', [['Iced lime tea', 'RM 7', 'Less sugar if you ask']]]]
+        .map(([t, l]) => `<div data-title="${t}"><ul>${l.map(([n, p, w]) => `<li><span>${n}</span><b>${p}</b><small>${w}</small></li>`).join('')}</ul></div>`)],
+    countdown: ['Countdown deal', 'Offer cards with a clock that runs to a real date.', 'arrows dots ratio perView',
+      () => [['Two bags for one', 'All our single-origin beans.', 3], ['Tea set, 30% off', 'Teapot and four cups.', 9]]
+        .map(([t, p, days], i) => `<div data-ends="${new Date(Date.now() + days * 864e5 - 5e6).toISOString().slice(0, 16)}Z"><img src="${pic(316 + i)}" alt="${t}"><h3>${t}</h3><p>${p}</p></div>`)],
+    coupon: ['Coupon', 'Tear off the stub to see the code.', 'arrows dots loop perView',
+      () => [['COFFEE20', '20% off coffee', 'Any two bags.'], ['HELLO10', 'RM 10 off', 'Your first order over RM 60.'], ['FREESHIP', 'Free delivery', 'Anywhere in Malaysia.']]
+        .map(([c, t, p]) => `<div data-code="${c}"><h3>${t}</h3><p>${p}</p></div>`)],
+    'gift-box': ['Gift box', 'Every slide is wrapped until you open it.', 'arrows dots loop counter ratio', () => imgs(319, 3, 900, 675)],
+    chat: ['Chat', 'Messages arrive one by one.', '',
+      () => [['data-name="Mei"', 'Hi! Do you still have the blue one?'], ['data-me', 'We do, two left. Shall I keep one for you?'], ['data-name="Mei"', 'Yes please. I can pick it up on Saturday.']].map(([a, t]) => `<p ${a}>${t}</p>`)],
+    team: ['Team', 'People cards with a short bio on the back.', 'arrows dots loop ratio perView',
+      () => [['Aina Yusof', 'Baker', 'Starts at four every morning.'], ['Marcus Lee', 'Head of coffee', 'Roasts on Tuesdays.'], ['Devi Nair', 'Shop manager', 'Knows most customers by name.']]
+        .map(([n, r, b], i) => `<div><img src="${pic(323 + i, 600, 600)}" alt="${n}"><h3>${n}</h3><p>${r}</p><div data-bio><p>${b}</p></div></div>`)],
+    schedule: ['Schedule', 'Pick a day and see what is on.', '',
+      () => [['Friday', '14 May', [['09:00', 'Doors open', 'Main hall'], ['10:00', 'Small shops, big ideas', 'Room 1']]], ['Saturday', '15 May', [['11:00', 'Ask us anything', 'Main hall']]]]
+        .map(([t, x, l]) => `<div data-title="${t}" data-text="${x}"><ul>${l.map(([a, n, r]) => `<li><time>${a}</time><b>${n}</b><span>${r}</span></li>`).join('')}</ul></div>`)],
+    honeycomb: ['Honeycomb', 'Six-sided photos. Pick one and it grows.', 'arrows loop counter', () => imgs(327, 9, 500, 580)],
+    'prize-wheel': ['Prize wheel', 'Spin it to pick a slide.', '',
+      () => [['Laksa', 'Get the noodles ready.'], ['Pizza', 'Somebody has to knead.'], ['Curry', 'Low heat, long time.'], ['Soup', 'Good for a rainy night.'], ['Tacos', 'Everyone fills their own.']].map(([t, p]) => `<div data-title="${t}"><h3>${t}</h3><p>${p}</p></div>`)],
+    'boarding-pass': ['Boarding pass', 'The stub tears off as you move on.', 'arrows dots loop counter autoplay progress',
+      () => [['KUL', 'PEN', 'B4', '12A'], ['PEN', 'BKI', 'A2', '7C'], ['BKI', 'KUL', 'C1', '3F']]
+        .map(([a, b, g, t]) => `<div data-from="${a}" data-to="${b}"><dl><div><dt>Gate</dt><dd>${g}</dd></div><div><dt>Seat</dt><dd>${t}</dd></div></dl></div>`)],
+    'split-screen': ['Split screen', 'Photo and text slide in opposite directions.', 'arrows dots loop counter autoplay progress',
+      () => [['Made by hand', 'Every cup is thrown, trimmed and glazed in our own workshop.'], ['Local clay', 'It comes from a riverbank forty minutes away.'], ['Fired twice', 'Once for strength, and once more for the colour.']]
+        .map(([t, p], i) => `<div><img src="${pic(337 + i, 900, 900)}" alt="${t}"><div><h3>${t}</h3><p>${p}</p></div></div>`)],
+    bento: ['Bento', 'Pick a tile and it trades places with the big one.', 'arrows loop counter autoplay progress', () => imgs(341, 5, 900, 720)],
+    'hover-list': ['Hover list', 'Point at a name and its photo appears.', 'autoplay ratio',
+      () => ['Harbour house', 'Tea museum', 'Night school', 'Forest cabin'].map((t, i) => `<img data-title="${t}" src="${pic(347 + i, 900, 675)}" alt="${t}">`)],
+    comparison: ['Comparison', 'Products side by side, with row names that stay put.', 'arrows dots loop perView',
+      () => [['City', 'RM 2,900', '16 kg', '60 km'], ['Tour', 'RM 4,400', '21 kg', '120 km'], ['Cargo', 'RM 5,800', '32 kg', '90 km'], ['Mini', 'RM 2,100', '12 kg', '35 km']]
+        .map(([n, p, w, b]) => `<div><h3>${n}</h3><dl><dt>Price</dt><dd>${p}</dd><dt>Weight</dt><dd>${w}</dd><dt>Battery</dt><dd>${b}</dd></dl></div>`)],
+    stores: ['Stores', 'Branch cards with a directions link.', 'arrows dots loop ratio perView',
+      () => [['Ipoh', 'Jalan Panglima, 30000 Ipoh', 'Every day, 9 am to 6 pm'], ['George Town', 'Lebuh Armenian, 10200 George Town', 'Closed on Tuesdays'], ['Melaka', 'Jalan Hang Jebat, 75200 Melaka', 'Friday to Sunday']]
+        .map(([n, a, h], i) => `<div data-address="${a}"><img src="${pic(352 + i, 900, 600)}" alt="${n} shop"><h3>${n}</h3><p>${h}</p></div>`)],
+    'photo-album': ['Photo album', 'A book with a photo on each page.', 'arrows dots counter autoplay progress ratio',
+      () => ['The old house', 'Grandma, 1974', 'First day of school', 'Ipoh station', 'Low tide', 'Four cousins'].map((t, i) => `<figure><img src="${pic(356 + i, 600, 750)}" alt="${t}"><figcaption>${t}</figcaption></figure>`)],
+    'instant-camera': ['Instant camera', 'Each photo slides out and slowly develops.', 'arrows dots loop counter autoplay progress ratio',
+      () => ['Rooftop party', 'Lost again', 'Best seat'].map((t, i) => `<figure><img src="${pic(363 + i, 600, 600)}" alt="${t}"><figcaption>${t}</figcaption></figure>`)],
+    iris: ['Iris', 'The next photo opens from a circle.', 'arrows dots loop counter autoplay progress ratio', () => imgs(367, 4)],
+    clock: ['Clock wipe', 'The next photo sweeps round like a clock hand.', 'arrows dots loop counter autoplay progress ratio', () => imgs(372, 4)],
+    memory: ['Memory cards', 'Every slide becomes a pair to find.', '', () => ['Lighthouse', 'Bicycle', 'Pineapple', 'Kite', 'Teapot', 'Umbrella'].map((t, i) => `<img src="${pic(377 + i, 400, 400)}" alt="${t}">`)]
   };
 
   const chips = document.getElementById('chips');

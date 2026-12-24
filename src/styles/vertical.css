@@ -1,0 +1,12 @@
+/* Vertical: slides that move up and down */
+:where(.ts--vertical .ts__track) { flex-direction: column; aspect-ratio: var(--ts-ratio); overflow: hidden auto; overscroll-behavior: auto; scroll-snap-type: y mandatory; border-radius: var(--ts-radius); }
+:where(.ts--vertical .ts__slide) { flex: 0 0 100%; }
+:where(.ts--vertical .ts__slide > img, .ts--vertical .ts__slide > :is(a, picture) img) { height: 100%; aspect-ratio: auto; }
+:where(.ts--vertical .ts__arrow) { inset-inline: 0; margin-inline: auto; translate: 0; }
+:where(.ts--vertical .ts__arrow--prev) { top: 12px; }
+:where(.ts--vertical .ts__arrow--next) { top: auto; bottom: 12px; }
+:where(.ts--vertical .ts__arrow svg) { rotate: 90deg; }
+:where(.ts--vertical .ts__arrow--next svg) { rotate: -90deg; }
+:where(.ts--vertical .ts__nav--dot) { position: absolute; inset-block: 0; inset-inline-end: 14px; z-index: 5; flex-direction: column; margin: 0; color: #fff; }
+:where(.ts--vertical .ts__dot) { background: rgba(255, 255, 255, 0.75); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); transition: height 0.4s var(--ts-ease), background 0.4s; }
+:where(.ts--vertical .ts__dot[aria-current="true"]) { width: 8px; height: 30px; background: var(--ts-accent); }

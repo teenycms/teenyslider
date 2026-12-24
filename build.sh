@@ -10,10 +10,10 @@ set -e
 cd "$(dirname "$0")"
 VERSION=$(sed -n 's/.*TeenySlider v\([0-9.]*\).*/\1/p' src/core.js | head -1)
 CORE="slide fade carousel filmstrip thumbs thumbs-vertical autoplay zoom product feature coverflow stack compare ticker gallery flap stories cube accordion polaroid"
-SHOP="product-overlay product-swatch product-card product-hotspot product-thumbs device"
-TEXT="quote typewriter stats headline news timeline"
-PHOTO="pinboard contact-sheet postcard projector magnifier"
-FUN="page-flip slot-machine retro-tv scratch-card card-hand"
+SHOP="product-overlay product-swatch product-card product-hotspot product-thumbs device menu countdown coupon gift-box comparison stores"
+TEXT="quote typewriter stats headline news timeline pricing steps faq picker chat team schedule hover-list"
+PHOTO="pinboard contact-sheet postcard projector magnifier scrapbook museum-wall compare-vertical vertical rows video parallax drift honeycomb split-screen bento photo-album iris clock"
+FUN="page-flip slot-machine retro-tv scratch-card card-hand bookshelf ring curtain blinds swipe-cards panorama dissolve particles prize-wheel boarding-pass instant-camera memory"
 ALL="$CORE $SHOP $TEXT $PHOTO $FUN"
 
 # Every module must be in exactly one list.
@@ -35,7 +35,7 @@ bundle() { # bundle <name> <styles...>
 QUEUE='if (!window.teenyslider?.use) window.teenyslider = { q: [], use(pack) { this.q.push(pack); } };'
 use() { # use <styles...>: the modules inside teenyslider.use(), asking only for the helpers they need
   need=""
-  for h in add el button reduce ICON Slider; do if js "$@" | grep -v '^//' | grep -qw "$h"; then need="$need $h,"; fi; done
+  for h in add el button twin reduce ICON Slider; do if js "$@" | grep -v '^//' | grep -qw "$h"; then need="$need $h,"; fi; done
   echo "teenyslider.use(({$need }) => {"; js "$@"; echo '});'
 }
 pack() { # pack <name> <styles...>
@@ -57,8 +57,9 @@ bundle parts/_engine
 echo "$QUEUE" > "$tmp/parts/_queue.js"
 for s in $ALL; do use "$s" > "$tmp/parts/$s.js"; css "$s" > "$tmp/parts/$s.css"; done
 
-npx -y esbuild@0.28.2 "$tmp"/*.js "$tmp"/*.css "$tmp"/parts/*.js "$tmp"/parts/*.css --minify --format=iife --target=es2020 \
-  --legal-comments=inline --log-level=warning --outbase="$tmp" --outdir="$tmp/out" --out-extension:.js=.min.js --out-extension:.css=.min.css
+# Short relative names in groups of 100: Windows has a limit on how long a command can be.
+(cd "$tmp" && printf '%s\n' *.js *.css parts/*.js parts/*.css | xargs -n 100 npx -y esbuild@0.28.2 --minify --format=iife --target=es2020 \
+  --legal-comments=inline --log-level=warning --outbase=. --outdir=out --out-extension:.js=.min.js --out-extension:.css=.min.css)
 cp "$tmp"/out/*.min.js "$tmp"/out/*.min.css dist/
 node builder/pieces.mjs "$tmp/out" "$VERSION" "$CORE" "$ALL"
 

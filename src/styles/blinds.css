@@ -1,0 +1,8 @@
+/* Blinds: the next slide opens in strips over the last one */
+@property --ts-slat { syntax: "<percentage>"; inherits: false; initial-value: 10%; }
+:where(.ts--blinds .ts__slide) { transition: opacity 0s calc(var(--ts-speed) * 1.5); } /* the old slide stays until the strips have closed over it */
+:where(.ts--blinds .ts__slide.is-active) {
+  transition: none; animation: ts-blinds calc(var(--ts-speed) * 1.5) ease-in-out;
+  mask-image: repeating-linear-gradient(90deg, #000 0 var(--ts-slat), transparent var(--ts-slat) 10%);
+}
+@keyframes ts-blinds { from { --ts-slat: 0%; } }

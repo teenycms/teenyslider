@@ -1,0 +1,24 @@
+/* Swipe cards: a deck you sort into yes and no */
+:where(.ts--swipe-cards) { --ts-ratio: 4 / 5; }
+:where(.ts--swipe-cards .ts__view) { overflow-x: clip; padding: 8px 0 52px; }
+:where(.ts--swipe-cards .ts__slide) {
+  width: min(82%, 340px); justify-self: center; background: #fff; color: #222; cursor: grab; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2); opacity: calc(3.5 - var(--a));
+  transform-origin: 50% 100%; transform: translateY(calc(min(var(--a), 3) * 11px)) scale(calc(1 - min(var(--a), 3) * 0.045));
+}
+:where(.ts--swipe-cards .ts__slide > :not(img)) { margin: 0; padding: 14px 18px; }
+:where(.ts--swipe-cards figcaption) { position: static; background: none; color: inherit; opacity: 1; translate: 0; }
+:where(.ts--swipe-cards .ts__slide.is-active) { transform: translateX(calc(var(--ts-drag, 0) * 1px)) rotate(calc(var(--ts-drag, 0) * 0.06deg)); }
+:where(.ts--swipe-cards.is-dragging .ts__slide.is-active) { transition: none; cursor: grabbing; }
+:where(.ts--swipe-cards .ts__slide.is-yes) { transform: translateX(140%) rotate(24deg); opacity: 0; }
+:where(.ts--swipe-cards .ts__slide.is-no) { transform: translateX(-140%) rotate(-24deg); opacity: 0; }
+:where(.ts__stamp) {
+  position: absolute; top: 44px; left: 50%; z-index: 4; padding: 4px 16px; border: 4px solid; border-radius: 10px; background: #fff; pointer-events: none;
+  color: #14713a; font: 800 30px/1.2 system-ui, sans-serif; translate: -50% 0; rotate: -10deg; opacity: clamp(0, var(--ts-drag, 0) / 90, 1);
+}
+:where(.ts__stamp--no) { color: #b3261e; rotate: 10deg; opacity: clamp(0, var(--ts-drag, 0) / -90, 1); }
+:where(.ts__answers) { display: flex; justify-content: center; gap: 14px; }
+:where(.ts__no, .ts__yes, .ts__again) { min-width: 104px; padding: 12px 22px; border: 2px solid; border-radius: 40px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+:where(.ts__yes) { border-color: var(--ts-accent); background: var(--ts-accent); color: #111; }
+:where(.ts__no:disabled, .ts__yes:disabled) { opacity: 0.35; cursor: default; }
+:where(.ts__done) { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; }
+:where(.ts__done[hidden]) { display: none; }

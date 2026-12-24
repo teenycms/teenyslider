@@ -1,0 +1,5 @@
+/* Particles: photos that break into squares */
+:where(.ts--particles .ts__view) { overflow: clip; border-radius: var(--ts-radius); }
+:where(.ts--particles .ts__track) { position: relative; }
+:where(.ts--particles .ts__slide) { border-radius: 0; transition: none; }
+:where(.ts__dust) { position: absolute; inset: 0; z-index: 99; display: grid; grid-template-columns: repeat(16, 1fr); grid-template-rows: repeat(9, 1fr); pointer-events: none; }

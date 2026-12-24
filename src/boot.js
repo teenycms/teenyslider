@@ -5,14 +5,21 @@ const init = (scope = document) => {
   if (scope.matches?.('[data-teeny-slider]')) found.unshift(scope);
   // Until the page is ready, an unknown style waits: its pack may still be loading.
   // After that it falls back to a plain slide.
-  found.forEach(r => r.teenySlider || ((ready || STYLES[r.dataset.teenySlider]) && new Slider(r)));
+  found.forEach(r => {
+    if (r.teenySlider || !(ready || STYLES[r.dataset.teenySlider])) return;
+    try {
+      new Slider(r);
+    } catch (e) {
+      console.error('TeenySlider: this slider could not start', r, e); // the others still do
+    }
+  });
 };
 const start = () => { if (document.readyState !== 'loading') init(); };
 const late = () => { ready = true; init(); };
 
 // use() is how a pack adds its styles: it gets the core's helpers and registers with add().
 // A pack that loads before the core leaves its styles in a small queue (q), picked up here.
-const kit = { add, el, button, reduce, ICON, Slider };
+const kit = { add, el, button, twin, reduce, ICON, Slider };
 const queue = window.teenyslider?.q || [];
 window.teenyslider = {
   init,

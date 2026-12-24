@@ -1,0 +1,10 @@
+/* Panorama: a curved wall of photos */
+:where(.ts--panorama) { --ts-ratio: 3 / 4; --w: 34cqi; --rad: calc(var(--w) / 2 / tan(13deg)); }
+:where(.ts--panorama .ts__view) { overflow: clip; padding: clamp(24px, 6cqi, 64px) 0; }
+:where(.ts--panorama .ts__track) { perspective: 72cqi; }
+:where(.ts--panorama .ts__slide) {
+  width: var(--w); justify-self: center; border-radius: 4px; cursor: pointer; opacity: clamp(0, calc(3.6 - var(--a)), 1);
+  transform: translateZ(var(--rad)) rotateY(calc(var(--o) * -26.6deg)) translateZ(calc(var(--rad) * -1));
+}
+:where(.ts--panorama .ts__slide.is-active) { cursor: auto; }
+@container (max-width: 560px) { :where(.ts--panorama .ts__view) { --w: 52cqi; --rad: calc(var(--w) / 2 / tan(13deg)); } :where(.ts--panorama .ts__track) { perspective: 110cqi; } }

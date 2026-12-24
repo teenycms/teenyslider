@@ -1,0 +1,10 @@
+/* Comparison: a table of products with row names that stay put */
+:where(.ts--comparison) { --ts-gap: 0px; --names: clamp(92px, 26cqi, 190px); }
+:where(.ts--comparison .ts__track) { display: grid; grid-auto-flow: column; grid-template-columns: var(--names); grid-auto-columns: calc((100% - var(--names)) / var(--ts-pv)); scroll-padding-inline-start: var(--names); }
+:where(.ts--comparison .ts__rows, .ts--comparison .ts__slide) { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; border-radius: 0; }
+:where(.ts__rows) { position: sticky; inset-inline-start: 0; z-index: 2; width: var(--names); background: Canvas; font-weight: 700; }
+:where(.ts--comparison dl) { display: contents; }
+:where(.ts--comparison dt) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:where(.ts__rows > *, .ts--comparison .ts__slide > :not(dl), .ts--comparison dd) { box-sizing: border-box; min-width: 0; margin: 0; padding: 13px 14px; border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+:where(.ts__rows > *) { padding-inline-start: 2px; }
+:where(.ts--comparison .ts__slide > :first-child) { align-self: stretch; font-size: 1.15em; }

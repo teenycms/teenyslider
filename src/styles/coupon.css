@@ -1,0 +1,18 @@
+/* Coupon: tickets with a tear-off stub */
+:where(.ts--coupon .ts__slide) { --cut: 11px; display: grid; align-content: start; box-sizing: border-box; min-height: 176px; padding: 24px 24px 24px 26px; border-radius: 0; background: #ffe2d3; color: #3a1a10; }
+:where(.ts--coupon .ts__slide > *) { margin: 0 0 6px; }
+:where(.ts--coupon .ts__slide:has(> .ts__stub)) {
+  padding-inline-end: 206px;
+  /* two round notches where the stub joins */
+  mask: radial-gradient(circle var(--cut) at calc(100% - 182px) 0, transparent 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--cut) at calc(100% - 182px) 100%, transparent 98%, #000) 0 100% / 100% 51% no-repeat;
+}
+:where(.ts--coupon:dir(rtl) .ts__slide:has(> .ts__stub)) {
+  mask: radial-gradient(circle var(--cut) at 182px 0, transparent 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--cut) at 182px 100%, transparent 98%, #000) 0 100% / 100% 51% no-repeat;
+}
+:where(.ts--coupon .ts__slide > .ts__stub) { position: absolute; inset-block: 0; inset-inline-end: 0; display: grid; align-content: center; justify-items: center; gap: 10px; box-sizing: border-box; width: 182px; margin: 0; padding: 14px; border-inline-start: 2px dashed #c46a4a; }
+:where(.ts__stub b) { font: 700 1.3rem/1.2 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; text-align: center; }
+:where(.ts__copy) { padding: 8px 14px; border: 2px solid; border-radius: 30px; background: none; color: inherit; font: 600 14px/1.3 system-ui, sans-serif; cursor: pointer; }
+:where(.ts__stub [hidden]) { display: none; }
+:where(.ts__tear) { position: absolute; inset: 0; padding: 14px; border: 0; background: var(--ts-accent); color: #111; font: 700 16px/1.35 system-ui, sans-serif; cursor: pointer; transform-origin: 0 100%; transition: transform 0.6s ease-in, opacity 0.6s ease-in, visibility 0s 0.6s; }
+:where(.ts__tear.is-torn) { transform: translate(30%, 90%) rotate(28deg); opacity: 0; visibility: hidden; }
+:where(.ts .ts__tear:focus-visible) { outline-color: #111; outline-offset: -6px; }

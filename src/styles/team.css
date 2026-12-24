@@ -1,0 +1,13 @@
+/* Team: people cards that turn round */
+:where(.ts--team) { --ts-ratio: 1; }
+:where(.ts--team .ts__slide) { display: grid; overflow: visible; perspective: 1200px; }
+:where(.ts__flip) { display: grid; transform-style: preserve-3d; transition: transform calc(var(--ts-speed) * 1.2) var(--ts-ease); }
+:where(.ts--team .is-turned > .ts__flip) { transform: rotateY(180deg); }
+:where(.ts__flip > *) { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; box-sizing: border-box; min-width: 0; margin: 0; border-radius: var(--ts-radius); overflow: hidden; backface-visibility: hidden; background: #f1efea; color: #222; }
+:where(.ts__flip > [data-bio]) { padding: 22px; overflow: auto; transform: rotateY(180deg); background: #26302c; color: #fff; }
+:where(.ts__front > img) { display: block; width: 100%; aspect-ratio: var(--ts-ratio); object-fit: cover; user-select: none; -webkit-user-drag: none; }
+:where(.ts__front > :not(img)) { margin: 0; padding: 0 18px 4px; }
+:where(.ts__front > img + *) { padding-top: 14px; }
+:where(.ts__flip .ts__more) { margin: auto 0 0; padding: 12px 18px 18px; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+:where(.ts__flip [data-bio] .ts__more) { margin: auto -14px -14px; padding: 12px 14px; }
+:where(.ts .ts__more:focus-visible) { outline-offset: -5px; }
