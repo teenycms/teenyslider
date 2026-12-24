@@ -402,12 +402,75 @@ test('scratch card and both compares work with a mouse', { url: DEMO }, async p 
 
 test('playground shows every style', { url: SITE }, async p => {
   const r = await p.run(async () => {
-    const chips = [...document.querySelectorAll('.chip')], wrong = [];
-    for (const c of chips) { c.click(); await wait(30); if (document.querySelector('#stage > div').teenySlider?.o.type !== c.dataset.style) wrong.push(c.dataset.style); }
-    return { wrong, count: chips.length, boxes: document.querySelectorAll('#b-list input').length };
+    const options = [...document.querySelectorAll('#pick-list [role="option"]')], wrong = [];
+    for (const o of options) {
+      o.click();
+      await wait(30);
+      if (document.querySelector('#stage > div').teenySlider?.o.type !== o.dataset.style || !location.search.includes('style=' + o.dataset.style)) wrong.push(o.dataset.style);
+    }
+    return { wrong, count: options.length, boxes: document.querySelectorAll('#b-list input').length };
   });
   assert.deepEqual(r, { wrong: [], count: COUNT, boxes: COUNT });
 });
+
+test('playground: search, keys, categories and arrows', { url: SITE }, async p => {
+  const state = () => p.run(() => ({
+    style: document.querySelector('#stage > div').dataset.teenySlider, name: document.getElementById('pick-open').innerText, count: document.getElementById('pick-count').textContent,
+    open: !document.getElementById('pick-pop').hidden, shown: [...document.querySelectorAll('#pick-list [role="option"]')].filter(o => o.offsetHeight).length, focus: document.activeElement.id
+  }));
+  const type = text => p.run(text => { const f = document.getElementById('pick-find'); f.value = text; f.dispatchEvent(new Event('input')); }, text);
+  assert.deepEqual(await state(), { style: 'slide', name: 'Slide', count: `1 of ${COUNT}`, open: false, shown: 0, focus: '' });
+
+  await p.run(() => document.getElementById('pick-open').click());
+  assert.deepEqual(await state().then(({ focus, shown }) => [focus, shown]), ['pick-find', COUNT]);
+  await type('RESTAURANT menu');
+  assert.equal((await state()).shown, 1);
+  await p.key('Enter');
+  assert.deepEqual(await state().then(({ style, open, focus }) => [style, open, focus]), ['menu', false, 'pick-open']);
+
+  await p.key('Enter');
+  await type('no such <b>style</b>');
+  assert.equal((await state()).shown, 0);
+  await p.key('Enter');
+  assert.equal((await state()).style, 'menu', 'Enter with nothing found must change nothing');
+  await p.key('Escape');
+  assert.deepEqual(await state().then(({ open, focus }) => [open, focus]), [false, 'pick-open']);
+
+  // A category limits the list and the arrows, and the arrows go round.
+  await p.run(() => document.querySelector('[data-cat="Text"]').click());
+  const first = await state();
+  assert.deepEqual([first.style, first.count.split(' ')[0]], ['quote', '1']);
+  await p.run(() => document.getElementById('pick-prev').click());
+  const last = await state();
+  assert.equal(last.count, last.count.replace(/^(\d+) of \d+$/, '$1 of $1'), 'going back from the first must land on the last');
+  await p.run(() => document.getElementById('pick-next').click());
+  assert.equal((await state()).style, 'quote');
+  await p.run(() => document.getElementById('pick-open').click());
+  await type('carousel');
+  assert.equal((await state()).shown, 0);
+  await p.run(() => document.getElementById('pick-all').click());
+  assert.ok((await state()).shown > 0, 'looking in every category must find it');
+  await p.key('ArrowDown');
+  await p.key('ArrowUp');
+  await p.key('Enter');
+  assert.equal((await state()).open, false);
+});
+
+for (const [name, query, style] of [['a real one', '?style=menu&styles=ring,fade', 'menu'], ['a made-up one', '?style=__proto__', 'slide'], ['code', '?style=%22%3E%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E', 'slide']]) {
+  test('playground: a link to a style, ' + name, { url: SITE + query + '#playground' }, async p => {
+    const r = await p.run(async () => {
+      const before = document.querySelector('#stage > div').dataset.teenySlider, ticks = document.querySelectorAll('#b-list input:checked').length;
+      document.getElementById('pick-next').click();
+      return { before, ticks, address: location.search, images: document.querySelectorAll('img[src="x"]').length };
+    });
+    assert.equal(r.before, style);
+    assert.equal(r.images, 0);
+    if (style === 'menu') {
+      assert.equal(r.ticks, 2);
+      assert.match(r.address, /^\?styles=ring,fade&style=/, 'choosing a style must keep the ticks in the address');
+    }
+  });
+}
 
 test('bundle builder: 200 quick ticks give the right file', { url: SITE }, async p => {
   const r = await p.run(async () => {

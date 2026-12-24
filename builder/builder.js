@@ -1,13 +1,6 @@
 // Bundle builder: joins the engine and the ticked styles into two files, right in the browser.
 (() => {
   const SITE = 'https://teenycms.github.io/teenyslider/';
-  const GROUPS = {
-    Basics: ['slide', 'fade', 'carousel', 'autoplay', 'thumbs', 'thumbs-vertical'],
-    Photo: ['filmstrip', 'zoom', 'gallery', 'compare', 'polaroid', 'pinboard', 'contact-sheet', 'stories', 'postcard', 'projector', 'magnifier', 'scrapbook', 'museum-wall', 'compare-vertical', 'vertical', 'rows', 'video', 'parallax', 'drift', 'honeycomb', 'split-screen', 'bento', 'photo-album', 'iris', 'clock'],
-    Shop: ['product', 'product-overlay', 'product-swatch', 'feature', 'device', 'product-card', 'product-hotspot', 'product-thumbs', 'menu', 'countdown', 'coupon', 'gift-box', 'comparison', 'stores'],
-    Text: ['quote', 'typewriter', 'stats', 'ticker', 'flap', 'headline', 'news', 'timeline', 'pricing', 'steps', 'faq', 'picker', 'chat', 'team', 'schedule', 'hover-list'],
-    '3D and fun': ['coverflow', 'stack', 'cube', 'accordion', 'page-flip', 'slot-machine', 'retro-tv', 'scratch-card', 'card-hand', 'bookshelf', 'ring', 'curtain', 'blinds', 'swipe-cards', 'panorama', 'dissolve', 'particles', 'prize-wheel', 'boarding-pass', 'instant-camera', 'memory']
-  };
   const $ = id => document.getElementById(id);
   const list = $('b-list'), search = $('b-search'), size = $('b-size'), tip = $('b-tip'), html = $('b-html');
   const buttons = ['b-js', 'b-css', 'b-copy', 'b-link'].map($);
@@ -19,11 +12,11 @@
     return n;
   };
 
-  // One fieldset per group. The names come from the playground's buttons, so they always match.
-  Object.entries(GROUPS).forEach(([group, styles]) => {
+  // One fieldset per group (groups.js). The names come from the playground's list, so they always match.
+  Object.entries(STYLE_GROUPS).forEach(([group, styles]) => {
     const all = make('button', { type: 'button', className: 'b-all' }, 'Tick all');
     const boxes = make('div', { className: 'b-boxes' }, ...styles.map(id => {
-      const name = document.querySelector(`.chip[data-style="${id}"]`).dataset.name;
+      const name = document.querySelector(`#pick-list [data-style="${id}"]`).dataset.name;
       const label = make('label', {}, make('input', { type: 'checkbox', value: id }), name);
       label.dataset.find = `${name} ${id}`.toLowerCase();
       return label;
@@ -115,7 +108,7 @@
 
   // Keep the picks in the address, so the page can be bookmarked or shared.
   function changed() {
-    history.replaceState(null, '', picked().length ? link() : location.pathname + '#builder');
+    setAddress('styles', picked().join(','), '#builder');
     update();
   }
 

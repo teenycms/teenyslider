@@ -71,11 +71,33 @@
   .sec-lead { color: var(--muted); max-width: 640px; margin: 0 0 40px; font-size: 1.05rem; }
 
   /* Playground */
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-  .chip { padding: 8px 14px; border: var(--line); background: #fff; font: 600 14px var(--body); cursor: pointer; transition: background 0.15s; }
-  .chip:hover { background: var(--cream); }
-  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
-  .chip small { font: 500 11px var(--mono); opacity: 0.6; margin-right: 6px; }
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .cat { padding: 8px 14px; border: var(--line); background: #fff; font: 600 14px var(--body); color: var(--ink); cursor: pointer; transition: background 0.15s; }
+  .cat:hover { background: var(--cream); }
+  .cat[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .cat small { margin-left: 5px; font: 500 12px var(--mono); opacity: 0.75; }
+  .pick { position: relative; display: flex; align-items: center; gap: 8px; max-width: 620px; margin-bottom: 22px; }
+  .pick button { flex: none; height: 48px; border: var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+  .pick button:hover { background: var(--cream); }
+  .pick-step { width: 48px; font: 700 20px/1 var(--body); }
+  .pick .pick-open { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; padding: 0 16px; font: 700 17px var(--body); text-align: start; }
+  .pick-open span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick-open::after { content: ""; flex: none; width: 9px; height: 9px; margin-top: -5px; border: solid; border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
+  .pick-open[aria-expanded="true"]::after { margin-top: 5px; rotate: 225deg; }
+  .pick-count { min-width: 66px; font: 500 13px var(--mono); color: var(--muted); }
+  .pick-pop { position: absolute; inset: calc(100% + 6px) 0 auto; z-index: 40; border: var(--line); background: #fff; box-shadow: var(--shadow); }
+  .pick-pop[hidden], .pick-pop [hidden] { display: none; }
+  .pick-pop input { box-sizing: border-box; width: 100%; padding: 13px 16px; border: 0; border-bottom: var(--line); background: #fff; color: var(--ink); font: 500 16px var(--body); outline-offset: -4px; }
+  #pick-list { max-height: min(380px, 55vh); overflow-y: auto; overscroll-behavior: contain; padding: 4px 0 8px; }
+  .pick-group { padding: 12px 16px 4px; font: 700 13px var(--head); color: var(--muted); }
+  #pick-list [role="option"] { display: grid; padding: 8px 16px; cursor: pointer; font-size: 15px; font-weight: 600; line-height: 1.35; }
+  #pick-list [role="option"] small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  #pick-list .is-on { background: var(--cream); }
+  #pick-list [aria-selected="true"] { box-shadow: inset 5px 0 0 var(--accent); }
+  #pick-list [hidden] { display: none !important; }
+  .pick-none { margin: 0; padding: 14px 16px; font-size: 15px; }
+  .pick .pick-all { height: auto; padding: 0; border: 0; background: none; font: 600 15px var(--body); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 520px) { .pick { flex-wrap: wrap; } .pick-count { order: 1; width: 100%; } .pick-pop { top: 54px; } }
   .play { display: grid; gap: 22px; }
   @media (min-width: 980px) { .play { grid-template-columns: minmax(0, 1fr) 300px; } }
   .play > *, .stage > * { min-width: 0; }
@@ -210,12 +232,23 @@
     <h2 class="sec-title">Try all 82 styles here</h2>
     <p class="sec-lead">Pick a style, flip the options, then copy the HTML. What you see here is exactly what the snippet gives you.</p>
 
-    <div class="chips" role="group" aria-label="Slider style" id="chips"></div>
+    <div class="cats" role="group" aria-label="Category" id="cats"></div>
+    <div class="pick" id="pick">
+      <button class="pick-step" type="button" id="pick-prev" aria-label="Previous style">&lsaquo;</button>
+      <button class="pick-open" type="button" id="pick-open" aria-expanded="false" aria-controls="pick-pop" aria-describedby="pick-count"><span></span></button>
+      <button class="pick-step" type="button" id="pick-next" aria-label="Next style">&rsaquo;</button>
+      <span class="pick-count" id="pick-count"></span>
+      <div class="pick-pop" id="pick-pop" hidden>
+        <input type="text" id="pick-find" role="combobox" aria-expanded="true" aria-controls="pick-list" aria-autocomplete="list" aria-label="Find a style" placeholder="Find a style" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <div id="pick-list" role="listbox" aria-label="Styles"></div>
+        <p class="pick-none" id="pick-none" hidden><span role="status"></span> <button class="pick-all" type="button" id="pick-all">Look in every category</button></p>
+      </div>
+    </div>
 
     <div class="play">
       <div>
         <div class="stage">
-          <p class="stage-info" id="info"></p>
+          <p class="stage-info" id="info" role="status"></p>
           <div id="stage"></div>
         </div>
         <div class="code">
@@ -415,6 +448,7 @@ teenyslider.init(container); // set up sliders added later</pre>
   </div>
 </footer>
 
+<script src="builder/groups.js"></script>
 <script>
 (() => {
   const pic = (n, w = 1200, h = 675, extra = '') => `https://picsum.photos/seed/tsp${n}/${w}/${h}${extra}`;
@@ -493,7 +527,7 @@ teenyslider.init(container); // set up sliders added later</pre>
     'retro-tv': ['Retro TV', 'Change the channel and get a burst of static.', 'arrows loop autoplay progress ratio', () => imgs(201, 5, 1000, 750)],
     'scratch-card': ['Scratch card', 'Rub the silver off to see the photo.', 'arrows dots loop counter ratio', () => imgs(206, 3)],
     'card-hand': ['Hand of cards', 'Pick a card from the fan.', 'arrows dots loop counter ratio', () => imgs(209, 7, 500, 700)],
-    pricing: ['Pricing', 'Plan cards, with one that stands out.', 'arrows dots loop perView',
+    pricing: ['Pricing', 'Plans and their price, with one that stands out.', 'arrows dots loop perView',
       () => [['Starter', 'RM 0', ['One site', 'Community help']], ['Shop', 'RM 39 a month', ['Five sites', 'Online orders', 'Email help'], 'Most popular'], ['Studio', 'RM 99 a month', ['Twenty sites', 'Client logins', 'Phone help']]]
         .map(([t, p, l, f]) => `<div class="p-info"${f ? ` data-featured="${f}"` : ''}><h3>${t}</h3><p class="price">${p}</p><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul><a href="#playground">Choose ${t}</a></div>`)],
     steps: ['Steps', 'Numbered steps with Back and Next.', 'arrows',
@@ -570,23 +604,125 @@ teenyslider.init(container); // set up sliders added later</pre>
     memory: ['Memory cards', 'Every slide becomes a pair to find.', '', () => ['Lighthouse', 'Bicycle', 'Pineapple', 'Kite', 'Teapot', 'Umbrella'].map((t, i) => `<img src="${pic(377 + i, 400, 400)}" alt="${t}">`)]
   };
 
-  const chips = document.getElementById('chips');
   const stage = document.getElementById('stage');
   const info = document.getElementById('info');
   const code = document.getElementById('code');
   const opts = [...document.querySelectorAll('#panel .opt[data-k]')];
-  let current = 'slide';
+  const ORDER = Object.values(STYLE_GROUPS).flat();
+  const asked = new URLSearchParams(location.search).get('style'); // a link such as ?style=menu#playground
+  let current = ORDER.includes(asked) ? asked : 'slide', category = 'All';
 
-  Object.entries(STYLES).forEach(([key, [name]], i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'chip';
-    b.innerHTML = `<small>${String(i + 1).padStart(2, '0')}</small>${name}`;
-    b.onclick = () => { current = key; render(); };
-    b.dataset.style = key;
-    b.dataset.name = name;
-    chips.append(b);
+  /* ---------- Choosing a style: categories, a list you can search, and two arrows ---------- */
+  const $ = id => document.getElementById(id);
+  const cats = $('cats'), opener = $('pick-open'), pop = $('pick-pop'), find = $('pick-find'), pickList = $('pick-list'), none = $('pick-none');
+  const make = (tag, props, ...kids) => {
+    const n = Object.assign(document.createElement(tag), props);
+    n.append(...kids);
+    return n;
+  };
+  const inCategory = () => category === 'All' ? ORDER : STYLE_GROUPS[category];
+
+  Object.entries({ All: ORDER, ...STYLE_GROUPS }).forEach(([name, styles]) => {
+    const b = make('button', { type: 'button', className: 'cat' }, name, make('small', {}, styles.length));
+    b.dataset.cat = name;
+    b.onclick = () => {
+      category = name;
+      if (!inCategory().includes(current)) choose(inCategory()[0]);
+      showPick();
+    };
+    cats.append(b);
   });
+  Object.entries(STYLE_GROUPS).forEach(([group, styles], g) => {
+    const head = make('div', { className: 'pick-group', id: 'pick-group-' + g }, group);
+    const box = make('div', {}, head, ...styles.map(key => {
+      const [name, pitch] = STYLES[key];
+      const o = make('div', { id: 'pick-' + key }, name, make('small', {}, pitch));
+      o.setAttribute('role', 'option');
+      Object.assign(o.dataset, { style: key, name, find: `${name} ${key} ${pitch} ${group}`.toLowerCase() });
+      return o;
+    }));
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-labelledby', head.id);
+    pickList.append(box);
+  });
+  const options = [...pickList.querySelectorAll('[role="option"]')];
+  let on; // the option the arrow keys are at
+
+  const shown = () => options.filter(o => !o.hidden);
+  const mark = o => {
+    on?.classList.remove('is-on');
+    on = o;
+    if (!o) return find.removeAttribute('aria-activedescendant');
+    o.classList.add('is-on');
+    find.setAttribute('aria-activedescendant', o.id);
+    // Scroll the list only, never the page.
+    const top = o.offsetTop - pickList.offsetTop, bottom = top + o.offsetHeight;
+    if (top < pickList.scrollTop + 34) pickList.scrollTop = top - 34; // room for the group's name
+    else if (bottom > pickList.scrollTop + pickList.clientHeight) pickList.scrollTop = bottom - pickList.clientHeight + 8;
+  };
+  const filter = () => {
+    const words = find.value.toLowerCase().split(/\s+/), here = inCategory();
+    options.forEach(o => (o.hidden = !here.includes(o.dataset.style) || !words.every(w => o.dataset.find.includes(w))));
+    pickList.querySelectorAll('[role="group"]').forEach(g => (g.hidden = !g.querySelector('[role="option"]:not([hidden])')));
+    const found = shown();
+    pickList.hidden = !found.length;
+    none.hidden = !!found.length;
+    none.firstElementChild.textContent = found.length ? '' : category === 'All' ? 'No style matches that.' : `Nothing in ${category} matches that.`;
+    $('pick-all').hidden = category === 'All';
+    mark(found.find(o => o.dataset.style === current) || found[0]);
+  };
+  const toggle = (open, focus) => {
+    pop.hidden = !open;
+    opener.setAttribute('aria-expanded', open);
+    if (open) {
+      find.value = '';
+      filter();
+      find.focus({ preventScroll: true });
+    } else if (focus) opener.focus({ preventScroll: true });
+  };
+  const showPick = () => {
+    const here = inCategory();
+    [...cats.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === category));
+    options.forEach(o => o.setAttribute('aria-selected', o.dataset.style === current));
+    opener.firstElementChild.textContent = STYLES[current][0];
+    $('pick-count').textContent = `${here.indexOf(current) + 1} of ${here.length}`;
+    if (!pop.hidden) filter();
+  };
+  function choose(key) {
+    current = key;
+    setAddress('style', key, '#playground');
+    render();
+    showPick();
+  }
+  const step = d => {
+    const here = inCategory();
+    choose(here[(here.indexOf(current) + d + here.length) % here.length]);
+  };
+
+  $('pick-prev').onclick = () => step(-1);
+  $('pick-next').onclick = () => step(1);
+  opener.onclick = () => toggle(pop.hidden);
+  $('pick-all').onclick = () => { category = 'All'; showPick(); find.focus({ preventScroll: true }); };
+  find.oninput = filter;
+  find.onkeydown = e => {
+    const all = shown(), at = all.indexOf(on);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (all.length) mark(all[(at + (e.key === 'ArrowDown' ? 1 : -1) + all.length) % all.length]);
+    } else if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      if (on) { choose(on.dataset.style); toggle(false, true); }
+    }
+  };
+  pickList.onpointerdown = e => e.preventDefault(); // keep the cursor in the search box
+  pickList.onclick = e => {
+    const o = e.target.closest('[role="option"]');
+    if (o) { choose(o.dataset.style); toggle(false, true); }
+  };
+  $('pick').addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { e.stopPropagation(); toggle(false, true); } });
+  $('pick').addEventListener('focusout', e => { if (e.relatedTarget && !pop.contains(e.relatedTarget) && e.relatedTarget !== opener) toggle(false); });
+  document.addEventListener('pointerdown', e => { if (!pop.hidden && !$('pick').contains(e.target) && !cats.contains(e.target)) toggle(false); });
+  showPick();
 
   const value = o => {
     const f = o.querySelector('input,select');
@@ -614,7 +750,6 @@ teenyslider.init(container); // set up sliders added later</pre>
 
   function render() {
     const [name, pitch, , slides] = STYLES[current];
-    [...chips.children].forEach(c => c.setAttribute('aria-pressed', c.dataset.style === current));
     info.innerHTML = `<strong>${name}</strong>${pitch}`;
     const a = attrs();
     if (current === 'device') a.push(['data-url', 'example.com']); // fills the address bar
